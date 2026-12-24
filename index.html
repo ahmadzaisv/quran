@@ -1162,6 +1162,8 @@ function sources(){
     ['د پښتو معنا غږ','عمر خطاب (Omar Khatab)، د قیام الدین کشاف ژباړه. سرچینه: ',link('https://kabirstori.com/quran-sharif-pa-pakhto/','kabirstori.com'),' او ',link('https://pushtodictionary.com','Pushto Dictionary'),'.'],
     ['لیکلې معنا','د رواد الترجمة مرکز او المختصر في التفسیر، له ',link('https://quranenc.com','QuranEnc.com'),' څخه. ټکی په ټکی معنا Claude برابره کړې او لا کوم عالم نه ده کتلې.'],
     ['د دعاګانو غږ','د حصن المسلم د عربي دعاګانو غږ د یوه انسان دی، له ',link('https://www.hisnmuslim.com','hisnmuslim.com'),' څخه.'],
+    ['د تجوید درسونه','قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې، د ',link('https://tajweed.quranpedia.net','quranpedia.net'),' له قاعدو سره پرتله شوې. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه.'],
+    ['د آیت مایک','تلاوت پر خپله ټلیفون پېژندل کېږي، د ',link('https://github.com/yazinsai/tilawa','Tilawa'),' په وسیله (MIT). دا وسیله د لومړي ځل لپاره له tilawa.dev څخه راکښته کېږي. د لټون متن: ',link('https://tanzil.net','Tanzil.net'),'.'],
     ['لمونځ، اودس او نور احکام','د حنفي مذهب له دوو کتابونو: نور الایضاح (شرنبلالي) او مختصر القدوري، د ',link('https://github.com/OpenITI','OpenITI'),' له عربي متن څخه. نسب له صحیح البخاري. د دعاګانو عربي متن له حصن المسلم. پښتو لیکنه Claude برابره کړې او لا کوم عالم نه ده کتلې. د خپل ځانګړي حالت لپاره له عالم وپوښتئ.'],
     ['د لمانځه وختونه',link('https://github.com/batoulapps/adhan-js','adhan-js'),' (MIT). د خپل جومات له وخت سره یې پرتله کړئ.'],
     ['لیکبڼې','Vazirmatn او Amiri (SIL Open Font License).']]));
@@ -1265,8 +1267,8 @@ const G={q:[],i:-1,on:false,el:new Audio,name:'',n:0,t:0};
 G.el.preload='auto';G.el.preservesPitch=true;
 G.el.onended=()=>{if(!G.on)return;G.len=G.el.duration-(G.q[G.i]?.a||0);hear(G.i+1)};
 G.el.onerror=()=>{if(!G.on||!G.el.src)return;const c=G.q[G.i];if(c?.u&&++G.n<c.u.length)return sound_(c);if(!G.bad)says('ځینې غږونه را نه غلل. انټرنېټ وګورئ.',4e3);G.bad=1;hear(G.i+1)};
-G.el.ontimeupdate=()=>{const c=G.q[G.i];if(G.on&&c?.z&&!c.wait&&G.el.currentTime>=c.z-.03){G.len=c.z-(c.a||0);G.el.pause();hear(G.i+1)}};
-G.el.onplaying=()=>{const c=G.q[G.i];if(!c?.z)return;clearTimeout(G.t);G.t=setTimeout(()=>G.el.ontimeupdate(),Math.max(20,(c.z-G.el.currentTime)*1e3))};
+G.el.ontimeupdate=()=>{const c=G.q[G.i];if(G.on&&c?.z&&!c.wait&&G.el.currentTime>=c.z-.08){G.len=c.z-(c.a||0);G.el.pause();hear(G.i+1)}};
+G.el.onplaying=()=>{const c=G.q[G.i];if(!c?.z)return;clearTimeout(G.t);G.t=setTimeout(()=>G.el.ontimeupdate(),Math.max(15,(c.z-G.el.currentTime)*1e3-70))};
 function sound_(c){
   if(c.wait){G.el.pause();G.t=setTimeout(()=>G.on&&G.q[G.i]===c&&hear(G.i+1),Math.min(9e3,(G.len||1.2)*1250+700));return}      // the listener's turn
   try{speechSynthesis.cancel()}catch(e){}
@@ -1419,10 +1421,10 @@ async function hearOwn(){
 function judge(){
   let last=[],bis=0;const born=performance.now();
   return{born,take(o){const l=o.observed.map(x=>[x.word.surah,x.word.ayah,x.confidence]);if(!l.length)return null;
-      last=[...new Map(l.map(x=>[x[0]+':'+x[1],x])).values()];const[s,a,c]=last[0];
+      last=[...new Map(l.map(x=>[x[0]+':'+x[1],x])).values()];const[s,a,c]=last[0];if(last.some(x=>x[0]===1&&x[1]===1))bis||=performance.now();
       if(o.state!=='locked'||last.length>1)return null;if(s===1&&a===1||s===27&&a===30){bis||=performance.now();return performance.now()-bis>6000?[s,a]:null}
       return c>=.6?[s,a]:null},
-    rest:()=>last.length&&(last.length===1||last[0][2]>=.5)?last:null};
+    rest:()=>bis&&last.some(x=>x[0]===1)?[[1,1]]:last.length&&(last.length===1||last[0][2]>=.5)?last:null};
 }
 function hearSys(){
   EAR.way='sys';let r,done=false,text='';
