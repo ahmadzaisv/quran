@@ -7,6 +7,8 @@ A 16-line colour-coded tajweed mushaf in the browser: 20 reciters, spoken Pashto
 ## Sources and credits
 
 - **Recitations:** the reciters named in the app, streamed unchanged. Reading straight on plays whole surahs from [mp3quran.net](https://mp3quran.net) (with its ayah timings) or, if that fails, [quran.com](https://quran.com) / quranicaudio.com. Single ayahs come from [everyayah.com](https://everyayah.com), with the [Maqra](https://github.com/Abdalla-Eldoumani/maqra) mirror as a second address. For listening and study, not for sale.
+- **Spoken duas:** the Arabic of the Hisn al-Muslim duas is read by a person and streamed unchanged from [hisnmuslim.com](https://www.hisnmuslim.com).
+- **Pictures:** drawn for this app, people without faces.
 - **Spoken Pashto meaning:** read by Omar Khatab (عمر خطاب), source [kabirstori.com](https://kabirstori.com/quran-sharif-pa-pakhto/), streamed from [Pushto Dictionary](https://pushtodictionary.com) ([Pashto Quran Open API](https://github.com/Aziz0346/pashto-quran-open-api)). Text read there: Qiyamuddin Kashaf.
 - **Written meaning:** Rowwad Translation Center (Pashto 1.0.1, English 1.0.21) and Al-Mukhtasar in Pashto 1.0.0, from [QuranEnc.com](https://quranenc.com), unchanged.
 - **Word times:** [cpfair/quran-align](https://github.com/cpfair/quran-align), CC BY 4.0.
