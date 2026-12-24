@@ -220,7 +220,7 @@ svg.ic{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke
 
 <style>
 .heard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px 0 4px}.heard details{align-self:stretch}.heard .pill{display:inline-flex;align-items:center;gap:8px}.voice.opt{border:0;padding:0;margin:0 0 14px}#play .voice.opt{margin:6px 0 0}.opt>b small{font-size:13px;font-weight:400;opacity:.72}
-#now .said{font-size:19px;line-height:1.9;color:#fff}
+#now p{max-height:26vh;overflow-y:auto;overscroll-behavior:contain}#now .words{max-height:24vh}#now .said{font-size:19px;line-height:1.9;color:#fff}
 </style>
 <style>
 @media(max-height:430px) and (orientation:landscape){
@@ -633,8 +633,8 @@ const toggle=(t,sub,v,f)=>el('button',{className:'sw',role:'switch','aria-checke
 const talkStar=()=>el('i',{className:'star',css:'--c:#1f6b66'},'ع');
 const VOICE=[['q','تلاوت'],['qm','تلاوت او معنا'],['m','یوازې معنا']];
 // recitation, recitation with the Pashto meaning after each ayah, or the meaning alone
-const voiceSeg=()=>BUILTIN?null:el('div',{className:'opt voice'},el('b',{},'څه واورئ؟ ',el('small',{},'معنا د '+TALK.of+' په غږ')),
-  seg(VOICE,P.usual||P.voice,v=>{S.voice=v;keep();setVoice(v)},'څه واورئ'));
+const voiceSeg=()=>BUILTIN?null:el('div',{className:'opt voice'},el('b',{},'د اورېدو ډول ',el('small',{},'معنا د '+TALK.of+' په غږ')),
+  seg(VOICE,P.usual||P.voice,v=>{S.voice=v;keep();setVoice(v)},'د اورېدو ډول'));
 const whoRow=()=>el('button',{className:'who',on:()=>qariSheet()},star(P.rec),el('span',{},el('b',{},P.rec.name),el('small',{},STYLE[P.rec.style]+'، '+P.rec.from)),el('u',{},'بدلول'));
 
 // ---- home: continue, search, lists
