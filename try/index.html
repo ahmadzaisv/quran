@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>try</title><pre id="o" role="log">start
+</pre><script type="module">
+const o=document.getElementById('o'),say=t=>{o.textContent+=t+'\n'};
+const L=await import('../js/listen.js');let t=performance.now();say('ready '+await L.ready());
+try{await L.load(new URL('../js/ort/',location.href).href);say('loaded '+Math.round(performance.now()-t)+' ms');
+for(const f of ['036013-clean','067003-noisy','018028-noisy','059022-clean','093001-noisy','112001-noisy','078031-clean','113001-noisy','024035-noisy','031017-noisy']){
+  const c=new OfflineAudioContext(1,16000,16000),b=await c.decodeAudioData(await(await fetch(f+'.mp3')).arrayBuffer()),x=b.getChannelData(0),s=await L.session();let first=null,last=null,at=0,hist=[];
+  t=performance.now();for(let i=0;i<x.length;i+=4800){const ev=await s.pushAudio(x.slice(i,i+4800),16000);at=(i+4800)/16000;for(const e of ev)if(e.type==='position'){const w=e.observed[0],k=e.state+(w?' '+w.word.surah+':'+w.word.ayah+' '+w.confidence.toFixed(2)+' n'+e.observed.length:'');if(hist.at(-1)?.split('@')[0]!==k.split(' ').slice(0,2).join(' '))hist.push(k.split(' ').slice(0,2).join(' ')+'@'+at.toFixed(1)+' '+k.split(' ').slice(2).join(' '));if(e.state==='locked'&&!first)first=k+' @'+at.toFixed(1)}}
+  const cpu=performance.now()-t;say(f+' | '+b.duration.toFixed(0)+'s in '+Math.round(cpu)+'ms | first '+first+' | '+hist.slice(0,9).join(' ; '));s.dispose()}
+say('done')}catch(e){say('ERR '+e+' '+(e.cause||''))}
+</script>
