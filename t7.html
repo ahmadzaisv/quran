@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>t7</title><pre id=o style="white-space:pre-wrap"></pre><script>
+const R=[
+["afasy","مشاري راشد العفاسي","کوېټ","m","Alafasy_128kbps","mishari-alafasy-128kbps",1,123,"mishary-alafasy/r1",7],
+["basit","عبدالباسط عبدالصمد","مصر","m","Abdul_Basit_Murattal_192kbps","abdul-basit-murattal-192kbps",1,53,"abdulbasit-abdulsamad/r3",2],
+["basitmj","عبدالباسط عبدالصمد","مصر","j","Abdul_Basit_Mujawwad_128kbps","abdul-basit-mujawwad-128kbps",1,51,"abdulbasit-abdulsamad/r1",1],
+["husary","محمود خلیل الحصري","مصر","m","Husary_128kbps","mahmoud-al-husary-murattal-128kbps",1,118,"mahmoud-husary/r1",6],
+["minsh","محمد صدیق المنشاوي","مصر","m","Minshawy_Murattal_128kbps","mohamed-siddiq-al-minshawi-murattal-128kbps",1,112,"muhammad-minshawi/r1",9],
+["minshmj","محمد صدیق المنشاوي","مصر","j","Minshawy_Mujawwad_192kbps","mohamed-siddiq-al-minshawi-mujawwad-192kbps",1,113,"muhammad-minshawi/r2",0],
+["sudais","عبدالرحمن السدیس","مسجد الحرام، مکه","m","Abdurrahmaan_As-Sudais_192kbps","abdurrahman-as-sudais-192kbps",1,54,"abdulrahman-sudais/r1",3],
+["shuraim","سعود الشریم","مسجد الحرام، مکه","m","Saood_ash-Shuraym_128kbps","saud-ash-shuraim-128kbps",1,31,"saud-shuraim/r1",10],
+["maher","ماهر المعیقلي","مسجد الحرام، مکه","m","MaherAlMuaiqly128kbps","maher-al-muaiqly-128kbps",0,102,"maher-muaiqly/r1",0],
+["dosari","یاسر الدوسري","مسجد الحرام، مکه","m","Yasser_Ad-Dussary_128kbps","yasser-ad-dossari-128kbps",0,92,"yasser-dosari/r1",97],
+["hudhaifi","علي الحذیفي","مسجد نبوي، مدینه","m","Hudhaify_128kbps","ali-al-hudhaifi-128kbps",0,74,"ali-hudhaifi/r1",0],
+["ayyub","محمد ایوب","مسجد نبوي، مدینه","m","Muhammad_Ayyoub_128kbps","muhammad-ayyub-128kbps",0,109,"muhammad-ayyub/r1",0],
+["jaber","علي جابر","مسجد الحرام، مکه","m","Ali_Jaber_64kbps","ali-jaber-64kbps",0,76,"ali-jaber/r1",158],
+["ghamdi","سعد الغامدي","سعودي عربستان","m","Ghamadi_40kbps","saad-al-ghamdi-40kbps",0,30,"saad-ghamdi/r1",13],
+["qatami","ناصر القطامي","سعودي عربستان","m","Nasser_Alqatami_128kbps","nasser-al-qatami-128kbps",0,86,"nasser-qatami/r1",0],
+["shatri","ابوبکر الشاطري","سعودي عربستان","m","Abu_Bakr_Ash-Shaatree_128kbps","abu-bakr-ash-shatri-128kbps",1,4,"abubakr-shatri/r1",4],
+["ajmi","احمد العجمي","سعودي عربستان","m","Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net","ahmed-al-ajmi-128kbps-ketaballah",0,5,"ahmad-ajmi/r1",0],
+["rifai","هاني الرفاعي","سعودي عربستان","m","Hani_Rifai_192kbps","hani-ar-rifai-192kbps",1,89,"hani-rifai/r1",5],
+["jibril","محمد جبریل","مصر","m","Muhammad_Jibreel_128kbps","muhammad-jibril-128kbps",0,111,"muhammad-jibreel/r1",0],
+["muallim","محمود خلیل الحصري","مصر","t","Husary_Muallim_128kbps","mahmoud-al-husary-muallim-128kbps",1,332,"mahmoud-husary/r6",12]
+];const out=[];let line='';const say=t=>{out.push(t);draw()},draw=()=>o.textContent=out.join('\n')+'\n'+line;
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+const MAX=12e6;
+async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error('http '+r.status);const g=r.body.getReader(),a=[];let n=0;for(;;){const x=await g.read();if(x.done)break;a.push(x.value);n+=x.value.length;if(n>MAX){g.cancel();break}}const b=new Uint8Array(n);let p=0;for(const x of a){b.set(x,p);p+=x.length}return b.buffer}
+async function check(url,T){
+  const c=new OfflineAudioContext(1,8000,8000),a=await c.decodeAudioData(await bytes(url)),d=a.getChannelData(0),sr=a.sampleRate,w=Math.round(sr*.06);
+  const rms=t=>{const i=Math.round((t-.03)*sr);if(i<0||i+w>d.length)return NaN;let s=0;for(let k=i;k<i+w;k+=2)s+=d[k]*d[k];return Math.sqrt(s/w*2)};
+  const all=[];for(let t=.1;t<a.duration;t+=.5){const v=rms(t);if(v===v)all.push(v)}all.sort((x,y)=>x-y);const mid=all[Math.floor(all.length*.6)]||1;
+  const B=T.slice(1).map(x=>x[0]).filter(b=>b<a.duration-3);if(!B.length)return null;
+  const f=x=>{let s=0,n=0;for(const b of B){const v=rms(b+x);if(v===v){s+=Math.min(1.5,v/mid);n++}}return s/n};
+  let best=9,at=0;for(let x=-2;x<=2.001;x+=.05){const v=f(x);if(v<best){best=v;at=x}}
+  const zero=Math.min(f(-.05),f(0),f(-.1));return{at,best,zero,n:B.length};
+}
+async function one(r,set,s){const p=String(s).padStart(3,'0');
+  if(set==='m'){const j=(await J('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+r[7])).filter(x=>x.ayah).sort((a,b)=>a.ayah-b.ayah);return check('https://cdn.mp3quran.net/audio/'+r[8]+'/'+p+'.mp3',j.map(x=>[x.start_time/1e3]))}
+  const j=(await J('https://api.qurancdn.com/api/qdc/audio/reciters/'+r[9]+'/audio_files?chapter='+s+'&segments=true')).audio_files[0];return check(j.audio_url,j.verse_timings.map(x=>[x.timestamp_from/1e3]))}
+(async()=>{for(const set of['m','q'])for(const r of R){if(set==='q'&&!r[9])continue;const bad=[],fail=[];let sum=0,n=0,next=1;
+  const work=async()=>{while(next<=114){const s=next++;try{const x=await one(r,set,s);if(x){sum+=x.zero;n++;if(x.zero-x.best>.12&&Math.abs(x.at)>.12)bad.push([s,x])}}catch(e){fail.push(s+':'+String(e.message).slice(0,20))}line=set+' '+r[0]+' '+s;draw()}};
+  await Promise.all([work(),work(),work(),work()]);bad.sort((a,b)=>a[0]-b[0]);
+  say(set+' '+r[0]+' mean '+(sum/n).toFixed(2)+' n '+n+' shifted '+bad.length+': '+bad.map(([s,x])=>s+(x.at>0?'+':'')+x.at.toFixed(2)+'('+x.zero.toFixed(1)+'>'+x.best.toFixed(1)+')').join(' ')+(fail.length?' FAIL '+fail.join(','):''))}
+say('DONE')})();
+</script>
