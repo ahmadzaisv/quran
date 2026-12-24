@@ -195,14 +195,35 @@ details.more summary::-webkit-details-marker{display:none}details.more summary::
 .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 
 /* ---- meaning, settings, notes */
-#mean{height:80dvh}#mean header h2{text-align:center;font-size:17px;padding:0}
-#mean h3{margin:22px 0 6px;font-size:15px;color:var(--link);font-weight:700}#mean h3:first-child{margin-top:4px}
-#mean .in p{margin:0 0 10px;font-size:calc(17px*var(--z,1));line-height:2;white-space:pre-line;overflow-wrap:anywhere}
-#mean .en{direction:ltr;text-align:left}#mean .in p.en{line-height:1.7}
-#mean .in p.note{font-size:14.5px;line-height:1.8;color:var(--dim)}
-#mean summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-#mean .from{border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
-.heard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px 0 4px}.heard details{align-self:stretch}
+#mean{height:90dvh}#mean>header{padding-inline:14px 8px;gap:8px}#mean>header div{flex:1;line-height:1.35}#mean>header h2{font-size:20px;font-weight:800;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mean>header small{display:block;font-size:13.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nNo{--c:var(--main);width:46px;height:46px;font-size:15px;color:var(--on)}
+#nTabs{margin:4px 14px 0;flex:none}#nTabs button{min-height:44px;padding:0 2px;font-size:15.5px;color:var(--dim)}#nTabs [aria-selected=true]{color:var(--link)}
+#mBody{margin-top:8px;padding:8px 16px 20px;outline-offset:-4px}
+#mBody .verse{position:relative;background:light-dark(#fbfaf4,#121117);border-radius:20px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent);padding:12px 10px;margin-bottom:16px;overflow:hidden}.verse .ln{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px}.verse canvas{display:block;max-width:100%}
+:root[data-theme=calm] #mBody .verse{background:#f8f0de}
+.verse.cut{max-height:212px;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.open_{display:flex;align-items:center;gap:4px;min-height:44px;margin:-14px auto 6px;padding:0 14px;font-size:14.5px;font-weight:600;color:var(--link)}.open_ svg{width:18px;height:18px;transform:rotate(-90deg);transition:transform .2s}.open_.up svg{transform:rotate(90deg)}
+#mBody .tx{font-size:calc(17.5px*var(--z,1));line-height:2.05;margin:0 2px 16px;white-space:pre-line;overflow-wrap:anywhere}#mBody .tx.big{font-size:calc(19px*var(--z,1))}
+#mBody .fn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin:0 1px 0 3px;border-radius:11px;background:var(--soft);color:var(--link);font-size:12px;font-weight:700;line-height:1;vertical-align:.35em;position:relative}#mBody .fn::after{content:"";position:absolute;inset:-9px -5px}
+.notes{background:var(--soft);border-radius:18px;padding:12px 14px 6px;margin-bottom:14px}.notes h3{font-size:14.5px;font-weight:700;color:var(--link);margin-bottom:6px}
+.notes p{display:flex;gap:10px;font-size:calc(15.5px*var(--z,1));line-height:1.85;padding:4px 0 8px;overflow-wrap:anywhere;border-radius:10px}.notes p+p{border-top:1px solid var(--line);padding-top:8px}.notes i{font-style:normal;font-weight:700;font-size:12.5px;color:var(--link);flex:none;min-width:26px;line-height:2.3}.notes p span{flex:1}
+.notes .hit_{animation:hit 1.8s}@keyframes hit{0%,60%{background:color-mix(in srgb,var(--gold) 45%,transparent)}}
+.fold{border-top:1px solid var(--line);margin-bottom:6px}.fold summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--link);list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:6px;transition:transform .2s}.fold[open] summary::after{transform:rotate(225deg)}
+.fold p{font-size:calc(16.5px*var(--z,1));line-height:2;padding-bottom:12px;overflow-wrap:anywhere}
+#mBody .from{border-top:1px solid var(--line);padding-top:10px;margin-top:8px;font-size:13.5px;line-height:1.8;color:var(--dim)}#mBody .from+.from{border:0;padding-top:0}
+#mBody .words{gap:8px;margin-bottom:16px}#mBody .words div{border-radius:16px;padding:4px 10px 8px;min-width:64px;justify-content:space-between}#mBody .words span{font-size:calc(15.5px*var(--z,1));font-weight:500}#mBody .words .end{background:none;min-width:0;justify-content:flex-start;padding:4px 0}
+/* English: every word can be tapped, and its meaning stands below */
+.eng{text-align:left}#mBody .eng .tx{line-height:1.95;margin-inline:0}
+.eng .w{padding:.28em .1em;margin:0 -.1em;border-radius:.4em;cursor:pointer;-webkit-touch-callout:none}.eng .w.on{background:var(--gold);color:#24142e}@media(hover:hover){.eng .w:not(.on):hover{background:color-mix(in srgb,var(--gold) 32%,transparent)}}
+.tip{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--gold) 22%,var(--card));border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:15px;line-height:1.7}.tip svg{color:var(--link)}
+#wCard{flex:none;position:relative;z-index:1;max-height:min(46%,330px);overflow-y:auto;overscroll-behavior:contain;margin:0 10px 8px;padding:12px;border-radius:22px;background:var(--card);box-shadow:0 0 0 1.5px var(--gold),var(--shade);animation:pop .2s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{transform:translateY(16px);opacity:0}}
+#wCard header{display:flex;align-items:center;gap:10px}#wCard header div{flex:1;line-height:1.35}#wCard header b{display:block;font-size:24px;font-weight:800;text-align:right;overflow-wrap:anywhere}#wCard header small{font-size:13.5px;color:var(--dim);display:block}
+#wCard .cl{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--dim);flex:none;align-self:flex-start;margin:-4px 0 0 -4px}
+.wm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.wm div{background:var(--soft);border-radius:16px;padding:7px 12px 10px;line-height:1.6}.wm small{display:block;font-size:12.5px;font-weight:600;color:var(--link)}.wm b{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.wn{font-size:15px;line-height:1.75;padding:9px 4px 0}
+.wr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:var(--dim);padding:8px 4px 0}.wr button{min-height:36px;padding:0 12px;border-radius:18px;background:var(--soft);color:var(--ink);font-size:14px;position:relative}.wr button::after{content:"";position:absolute;inset:-4px 0}
+#mean>footer{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px calc(10px + var(--bot));border-top:1px solid var(--line)}#mean>footer button:not(.pill){width:50px;height:50px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}#mean>footer button:disabled{opacity:.35;cursor:default}#mean>footer .pill{flex:1;min-height:50px;border-radius:25px;padding:0 8px;font-size:15.5px;white-space:nowrap;gap:6px}#mean>footer .pill svg{width:20px;height:20px}
+@media(max-height:640px) and (orientation:portrait){#mean{height:94dvh}#nTabs button{min-height:40px}#wCard{max-height:42%;padding:8px 10px}#mean>footer button:is(.pill,:not(.pill)){min-height:46px;height:46px}#mean>footer{padding-top:6px}}
+@media(max-width:350px){#nTabs button{font-size:14px}#mean>footer{gap:6px;padding-inline:8px}#mean>footer .pill{font-size:14px;padding:0 4px}#wCard header b{font-size:21px}.wm b{font-size:16.5px}}
 #notice .in p{margin-bottom:12px;font-size:16.5px;line-height:1.9}#notice h3{font-size:16px;color:var(--link)}
 #more p{font-size:14.5px;line-height:1.85;color:var(--dim);margin:8px 0}
 
@@ -270,7 +291,7 @@ details.more summary::-webkit-details-marker{display:none}details.more summary::
   #foot>*{flex:1}#mini{padding-block:4px}#dock,.box{padding:3px;max-width:560px;margin-inline:auto;width:100%}
   #dock button{height:46px}#dock .big{width:52px;height:52px;margin:-8px auto -4px}.acts button{height:46px}
   #top{padding-top:2px}#top button{height:40px}
-  .sheet{max-height:96dvh}#mean{height:96dvh}
+  .sheet{max-height:96dvh}#mean{height:98dvh;max-width:900px;display:grid;grid-template:"h t" auto "b b" 1fr "f f" auto/1fr 1.15fr}#mean.open{grid-template:"h t" auto "b c" 1fr "f f" auto/1fr 1fr}#mean>header{grid-area:h;padding-top:12px}#nTabs{grid-area:t;align-self:end;margin-inline-start:0}#mBody{grid-area:b;min-height:0}#wCard{grid-area:c;max-height:none;margin:8px 0 8px 12px;min-height:0}#mean>footer{grid-area:f;padding-block:4px}#mean>footer :is(button,.pill){min-height:44px;height:44px!important}
   #tabs button{height:44px;flex-direction:row;gap:6px}.low-bar #mini{margin-block:4px}.screen{padding-inline:env(safe-area-inset-right,0px) env(safe-area-inset-left,0px)}
   #cont .thumb{height:104px;width:68px}#cont .thumb canvas{width:68px!important;height:auto!important}
 }
@@ -317,7 +338,10 @@ details.more summary::-webkit-details-marker{display:none}details.more summary::
 <div id="scrim" hidden></div>
 <section class="sheet" id="play" hidden aria-label="غږ"><header><h2></h2><button data-x aria-label="تړل"></button></header><div class="in"></div></section>
 <section class="sheet" id="qari" hidden aria-label="قاریان"><header><h2>قاري غوره کړئ</h2><button data-x aria-label="تړل"></button></header><div class="in"></div></section>
-<section class="sheet" id="mean" hidden aria-label="د آیت معنا"><header><button id="nPrev" aria-label="مخکینی آیت"></button><button id="nPlay" aria-label="دا آیت واورئ"></button><h2></h2><button data-x aria-label="تړل"></button><button id="nNext" aria-label="بل آیت"></button></header><div class="in" tabindex="-1"></div></section>
+<section class="sheet" id="mean" hidden aria-label="د آیت معنا"><header><i class="star" id="nNo" aria-hidden="true"></i><div><h2></h2><small id="nSub"></small></div><button id="nSize" aria-label="د لیک اندازه"></button><button data-x aria-label="تړل"></button></header>
+  <div id="nTabs" class="seg" role="tablist" aria-label="د معنا برخې"></div><div class="in" id="mBody" role="tabpanel" tabindex="-1"></div>
+  <section id="wCard" hidden aria-live="polite" aria-label="د کلمې معنا"></section>
+  <footer><button id="nPrev" aria-label="مخکینی آیت"></button><button class="pill" id="nPlay"></button><button class="pill lite" id="nSay"></button><button id="nNext" aria-label="بل آیت"></button></footer></section>
 <section class="sheet" id="more" hidden aria-label="تنظیمات"><header><h2>تنظیمات</h2><button data-x aria-label="تړل"></button></header><div class="in"></div></section>
 <section class="sheet" id="eye" hidden aria-label="د سترګو ارام"><header><h2>د سترګو ارام</h2><button data-x aria-label="تړل"></button></header><div class="in"></div></section>
 <section class="sheet" id="hear" hidden aria-label="مایک"><header><h2>آیت ووایئ</h2><button data-x aria-label="تړل"></button></header><div class="in"></div></section>
@@ -789,6 +813,7 @@ const ICON={
   star:'M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17l-5.300 3 1.100-6L3.400 9.800l6-.8z',road:'M8 4L4 20.500M16 4l4 16.500M12 5v2.500M12 11v2.500M12 17v3',tree:'M12 3.500v5M12 8.500H6v4M12 8.500h6v4M12 8.500v4M4 12.500h4v4H4zM10 12.500h4v4h-4zM16 12.500h4v4h-4z',home2:'M8.500 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM16.500 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3.500 19c0-3.500 2-6 5-6s5 2.500 5 6M15 13.500c3 0 5 2 5 5.500',
   heart:'M12 20C6 16 3.500 12.800 3.500 9.300A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.500 1.800C20.500 12.800 18 16 12 20z',names:'M12 3l2.600 2.600h3.800v3.800L21 12l-2.600 2.600v3.800h-3.800L12 21l-2.600-2.600H5.600v-3.800L3 12l2.600-2.600V5.600h3.800zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',soap:'M5 12.500h14a1.500 1.500 0 0 1 1.500 1.500v3a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-3A1.500 1.500 0 0 1 5 12.500zM9 7a1.800 1.800 0 1 0 0 .1M14.500 5a2.200 2.200 0 1 0 0 .1',
   mic:'M12 3.500a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M8.500 21h7',
+  touch:'M9 12.500V5.800a1.700 1.700 0 0 1 3.400 0v5.200l5 1a2.200 2.200 0 0 1 1.700 2.500l-.7 3.500a3.600 3.600 0 0 1-3.500 3h-2.600a4 4 0 0 1-3.200-1.600L5.500 14.800a1.500 1.500 0 0 1 2.200-2zM5.500 7.500a5.300 5.300 0 0 1 10.300-1.400',
   flower:'M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM12 9.500c-3-3-1.500-6 0-6s3 3 0 6M12 14.500c3 3 1.500 6 0 6s-3-3 0-6M9.500 12c-3 3-6 1.500-6 0s3-3 6 0M14.500 12c3-3 6-1.500 6 0s-3 3-6 0',people:'M12 5a2.600 2.600 0 1 0 0 5.200A2.600 2.600 0 0 0 12 5zM6 7.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 7.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.500 19c0-3.500 1.800-5.800 4.500-5.800s4.500 2.300 4.500 5.800M2.500 18c0-2.500 1.300-4 3.500-4M21.500 18c0-2.500-1.300-4-3.500-4',
   qibla:'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM15.500 8.500l-2 5-5 2 2-5z',pin:'M12 21c4.500-5 6.500-8.200 6.500-11a6.500 6.500 0 0 0-13 0c0 2.800 2 6 6.500 11zM12 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
 };
@@ -799,7 +824,7 @@ const el=(tag,o={},...kids)=>{const e=document.createElement(tag);for(const[k,v]
 const lab=(id,icon,t,full)=>{$(id).innerHTML=ic(icon,full);$(id).append(t)};
 
 // ---- settings and bookmarks, kept in this browser
-const S=Object.assign({theme:store.get('tq-night')==='1'?'night':'auto',rec:'afasy',rate:1,each:1,all:1,follow:true,word:true,z:1,voice:'q',big:0,dim:0,rest:true,ww:true,city:'',method:''},(()=>{try{return JSON.parse(store.get('tq-set'))||{}}catch(e){return{}}})());
+const S=Object.assign({theme:store.get('tq-night')==='1'?'night':'auto',rec:'afasy',rate:1,each:1,all:1,follow:true,word:true,z:1,voice:'q',big:0,dim:0,rest:true,ww:true,mt:'ps',city:'',method:''},(()=>{try{return JSON.parse(store.get('tq-set'))||{}}catch(e){return{}}})());
 const keep=()=>store.set('tq-set',JSON.stringify(S));
 let marks=(()=>{try{return JSON.parse(store.get('tq-marks'))||[]}catch(e){return[]}})();   // ['p',page] or ['a',surah,ayah]
 const isMarked=m=>marks.some(x=>x.join()===m.join());
@@ -1035,6 +1060,7 @@ function tell(){
   lab('dPlay',icon,'',icon==='play');$('dPlay').firstChild.classList.toggle('spin',P.busy);$('dPlay').setAttribute('aria-label',P.on?'ودروئ':live?'دوام ورکړئ':'له دې مخه واورئ');
   put_('mPlay',ic(icon,icon==='play'));$('mPlay').firstChild.classList.toggle('spin',P.busy);$('mPlay').setAttribute('aria-label',P.on?'ودروئ':'دوام ورکړئ');
   stayOn(P.on||G.on);
+  meanState();
   if(!live){if(lit.run){lit.run='';lit.word=-1;relight()}shown='';if(P.kind==='try'&&P.rec.id!==S.rec)P.rec=qari(S.rec);backState();if(top_()==='play')playSheet();return}
   const m=$('mOpen');m.firstElementChild.replaceWith(it.m?talkStar():star(P.rec));const[b,s]=m.lastElementChild.children;
   b.textContent=nowName(it);s.textContent=[placed()?P.scope:'',placed()||(it.m?TALK.name:P.rec.name)].filter(Boolean).join('، ');
@@ -1115,31 +1141,8 @@ async function nowCard(){
 function wordCard(){cells.forEach((c,i)=>c.classList.toggle('on',i===lit.word));if(lit.word>0)cells[lit.word]?.scrollIntoView({block:'nearest'})}
 const timesState=()=>lab('sTimes','again',P.all===0?'پرله پسې':fa(P.all)+' ځله');
 
-// ---- meaning of one ayah
+// ---- meaning of one ayah: js/mean.js
 let meanAt=null;
-function heard(s,a){ // the same ayah in the recorded meaning, with the text that is read there
-  const d=el('details',{},el('summary',{},'د غږ متن'),el('p',{className:'note'},'…'));
-  d.ontoggle=()=>{if(d.open)spoken(s,a).then(t=>d.lastChild.textContent=t+' (ژباړه: قیام الدین کشاف)',()=>{})};
-  return el('div',{className:'heard'},el('button',{className:'pill',on:()=>play_([[s,a]],aName(s,a),'one','m')},el('span',{svg:['play',1]}),`معنا د ${TALK.of} په غږ`),d);
-}
-async function meaning(s,a){
-  lift('mean');meanAt=[s,a];const same_=()=>meanAt&&meanAt[0]===s&&meanAt[1]===a;touch(s,a);$('ayahCard').hidden=true;dockState();
-  $('mean').querySelector('h2').textContent=aName(s,a);const b=inOf('mean');b.style.setProperty('--z',S.z);
-  try{
-    const[all,m]=await Promise.all([pieces(s,a),text(juzOf(s,a))]);if(!same_())return;
-    const[wbw,ps,tf,en,pn,nn]=m[s+':'+a],g=wbw.split('|'),box=el('div',{className:'words'});let n=0;
-    for(const[,p,h]of all)for(let i=0;i<h.length-6;i++){const c=el('div',{},wordCanvas(p,h,i));if(n<g.length)c.append(el('span',{},g[n]));else c.style.background='none';n++;box.append(c)}
-    const note=(t,cls,l)=>el('details',{className:cls},el('summary',{},l),el('p',{className:'note '+cls},t));
-    b.replaceChildren(el('h3',{},'روانه معنا'),el('p',{},ps),heard(s,a),...pn?[note(pn,'','د ترجمې لمنلیک')]:[],el('h3',{},'ټکی په ټکی معنا'),box,el('h3',{},'تشریح'),el('p',{},tf),el('h3',{},'انګلیسي معنا'),el('p',{className:'en'},en),...nn?[note(nn,'en','Notes')]:[],
-      el('div',{className:'from'},...s===1?[el('p',{className:'note'},'د الفاتحې په متن کې د آیتونو نښې له «الحمد لله» پیلېږي. دلته «بسم الله» لومړی آیت شمېرل شوی، ځکه ترجمه او تشریح همداسې وېشل شوې دي.')]:[],
-        el('p',{className:'note'},'روانه پښتو او انګلیسي ترجمه: د رواد الترجمة مرکز (پښتو ۱.۰.۱، انګلیسي ۱.۰.۲۱). تشریح: المختصر في تفسیر القرآن الکریم، پښتو ژباړه ۱.۰.۰، د قرآني تفسیر مرکز. ټولې له QuranEnc.com څخه، بې له بدلون.'),
-        el('p',{className:'note'},'ټکی په ټکی معنا Claude برابره کړې ده او لا کوم عالم نه ده کتلې. د آیت د مطلب لپاره روانه معنا او تشریح معیار وبولئ.')));b.scrollTop=0;
-  }catch(e){if(same_())b.replaceChildren(el('p',{},'معنا را نه غله. انټرنېټ وګورئ او بیا یې وازمویئ.'))}
-}
-function step(d){
-  let[s,a]=meanAt;a+=d;if(a<1){if(s===1)return;s--;a=ix.surahs[s-1][2]}else if(a>ix.surahs[s-1][2]){if(s===114)return;s++;a=1}
-  const n=ix.ap[s-1][a-1];if(n!==now)jump(n,Math.abs(n-now)===1);meaning(s,a);
-}
 
 // ---- settings and help
 function moreSheet(){
@@ -1153,14 +1156,14 @@ function moreSheet(){
     el('button',{className:'sw',on:help},el('span',{},'د اپ کارول')),el('button',{className:'sw',on:sources},el('span',{},'سرچینې او مننه')));
   lift('more');
 }
-const sized=()=>$('body').style.setProperty('--z',S.z);
+const sized=()=>{for(const x of['body','mean'])$(x).style.setProperty('--z',S.z)},sizeOn=()=>{const o=[.9,1,1.2,1.45];S.z=o[(o.indexOf(S.z)+1)%4];keep();sized()};
 function notice(t,...k){$('notice').querySelector('h2').textContent=t;inOf('notice').replaceChildren(...real(k));lift('notice')}
 const paras=l=>l.flatMap(([a,...b])=>[el('h3',{},a),el('p',{},...b)]);
 function sources(){
   notice('سرچینې او مننه',...paras([
     ['تلاوتونه','د نوموړو قاریانو تلاوتونه بې له بدلون د ',link('https://mp3quran.net','mp3quran.net'),'، ',link('https://quran.com','quran.com'),' او ',link('https://everyayah.com/','everyayah.com'),' څخه غږېږي. یوازې د اورېدو او زده کړې لپاره، نه د سوداګرۍ. د کلمو وختونه: ',link('https://github.com/cpfair/quran-align','quran-align'),' (CC BY 4.0).'],
     ['د پښتو معنا غږ','عمر خطاب (Omar Khatab)، د قیام الدین کشاف ژباړه. سرچینه: ',link('https://kabirstori.com/quran-sharif-pa-pakhto/','kabirstori.com'),' او ',link('https://pushtodictionary.com','Pushto Dictionary'),'.'],
-    ['لیکلې معنا','د رواد الترجمة مرکز او المختصر في التفسیر، له ',link('https://quranenc.com','QuranEnc.com'),' څخه. ټکی په ټکی معنا Claude برابره کړې او لا کوم عالم نه ده کتلې.'],
+    ['لیکلې معنا','د رواد الترجمة مرکز او المختصر في التفسیر، له ',link('https://quranenc.com','QuranEnc.com'),' څخه. ټکی په ټکی معنا او د انګلیسي کلمو پښتو او دري قاموس Claude برابر کړي او لا کوم عالم نه دي کتلي.'],
     ['د دعاګانو غږ','د حصن المسلم د عربي دعاګانو غږ د یوه انسان دی، له ',link('https://www.hisnmuslim.com','hisnmuslim.com'),' څخه.'],
     ['د تجوید درسونه','قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې، د ',link('https://tajweed.quranpedia.net','quranpedia.net'),' له قاعدو سره پرتله شوې. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه.'],
     ['د آیت مایک','تلاوت پر خپله ټلیفون پېژندل کېږي، د ',link('https://github.com/yazinsai/tilawa','Tilawa'),' په وسیله (MIT). دا وسیله د لومړي ځل لپاره له tilawa.dev څخه راکښته کېږي. د لټون متن: ',link('https://tanzil.net','Tanzil.net'),'.'],
@@ -1173,6 +1176,7 @@ function help(){
     ['لوستل','صفحه په ګوته ښي یا کیڼ لور ته واړوئ. پر سورت نوم چې ګوته کېږدئ، بل سورت یا صفحه لټولای شئ.'],
     ['یو آیت','پر آیت ګوته کېږدئ: معنا، هماغه یو آیت، له هماغه ځایه روان تلاوت، یا نښه.'],
     ['روان تلاوت','د منځ لویه تڼۍ له همدې مخه تلاوت پیلوي او نه درېږي. په «غږ» کې قاري، سورت، سپاره، معنا، تکرار او د خوب ټایمر وټاکئ.'],
+    ['د آیت معنا','په «معنا» کې څلور برخې دي: پښتو، ټکی په ټکی، تشریح او English. په English کې پر هره کلمه ګوته کېږدئ: پښتو او دري معنا، لنډ تفصیل او تلفظ یې راځي.'],
     ['د آیت لټون','په لټون کې د آیت یوه یا څو کلمې په عادي لیک ولیکئ. زور، زېر او د املا وړې تېروتنې پروا نه کوي.'],
     ['د تجوید درسونه','په کور کې «تجوید زده کړئ» ووهئ. پر کلمه ګوته کېږدئ چې قاري یې ووایي، «زما پسې ووایئ» ستاسو د ویلو لپاره وخت پرېږدي.'],
     ['مایک','د مایک تڼۍ ووهئ او تلاوت وکړئ، یا د قاري غږ ورته ونیسئ. اپ هماغه آیت پرانیزي.'],
@@ -1212,18 +1216,17 @@ let lamp=null;async function stayOn(on){try{if(on&&!lamp&&!document.hidden){lamp
 for(const b of document.querySelectorAll('[data-x]')){b.innerHTML=ic('x')}
 for(const b of document.querySelectorAll('.sheet [data-x]'))b.onclick=shut;
 $('ayahCard').querySelector('[data-x]').onclick=()=>touch();$('selCard').querySelector('[data-x]').onclick=()=>choose(false);
-put_('bBack',ic('right'));put_('tBack',ic('right'));put_('tSize',ic('size'));put_('bEye',ic('eye'));$('bEye').onclick=eyeSheet;put_('mPrev',ic('prev'));put_('mNext',ic('next'));put_('nPrev',ic('right'));put_('nNext',ic('left'));put_('nPlay',ic('play',1));
+put_('bBack',ic('right'));put_('tBack',ic('right'));put_('tSize',ic('size'));put_('bEye',ic('eye'));$('bEye').onclick=eyeSheet;put_('mPrev',ic('prev'));put_('mNext',ic('next'));
 lab('dHome','home','کور');lab('dSel','select','ټاکل');lab('dMean','book','معنا');lab('dSound','sound','غږ');
 lab('aMean','book','معنا');lab('aOne','play','دا آیت',1);lab('aOn','on','له دې ځایه',1);lab('aSel','select','ټاکل');lab('sClear','bin','پاک');timesState();
 $('bBack').onclick=$('tBack').onclick=close_;$('dHome').onclick=()=>toHome('H');$('where').onclick=()=>{toHome('Q');home(true)};$('bSave').onclick=()=>toggleMark(['p',now]);
-$('tSize').onclick=()=>{const o=[.9,1,1.2,1.45];S.z=o[(o.indexOf(S.z)+1)%4];keep();sized()};
+$('tSize').onclick=sizeOn;
 $('dSel').onclick=()=>choose(!choosing);$('dSound').onclick=()=>playSheet();
 $('dMean').onclick=async()=>{if(now<2||now>LAST)return says('په دې صفحه کې آیت نشته');const it=P.q[P.i];let h;try{h=(await pageData(now)).h}catch(e){return lost()}if(it&&it.a&&h.some(x=>x[2]===it.s&&x[3]===it.a))meaning(it.s,it.a);else meaning(h[0][2],h[0][3])};
 $('dPlay').onclick=()=>{if(P.on)return pause();if(P.i>=0)return resume();wake();held=false;playFrom(now)};
 $('mPlay').onclick=()=>P.on?pause():resume();$('mPrev').onclick=()=>hop(-1);$('mNext').onclick=()=>hop(1);$('mOpen').onclick=()=>playSheet();
 $('aOne').onclick=()=>{const f=foc;touch();playOne(...f)};$('aOn').onclick=()=>{const f=foc;touch();playOn(...f)};$('aMean').onclick=()=>meaning(...foc);$('aSel').onclick=()=>{const f=foc;choose(true);pick(...f)};$('aSave').onclick=()=>toggleMark(['a',...foc]);
 $('sGo').onclick=()=>playKeys(selKeys());$('sTimes').onclick=()=>{const o=[1,2,3,5,0];P.all=S.all=o[(o.indexOf(P.all)+1)%o.length];keep();timesState()};$('sClear').onclick=()=>{lit.sel.clear();anchor=null;chosen()};
-$('nPrev').onclick=()=>step(-1);$('nNext').onclick=()=>step(1);$('nPlay').onclick=()=>play_([meanAt],aName(...meanAt),'one','q');
 $('scrim').onclick=shut;
 book.addEventListener('scroll',()=>{clearTimeout(settling);settling=setTimeout(()=>{if(!ix||under()!=='reader')return;const n=Math.round(Math.abs(book.scrollLeft)/book.clientWidth)+1;if(n!==now&&leaves[n])show(n)},70)},{passive:true});
 addEventListener('keydown',e=>{
@@ -1250,6 +1253,128 @@ async function start_(){
     if(m&&fresh){stack=['home','reader'];paint()}else{stack=['home'];arrive()}
   }catch(e){$('load').replaceChildren('قرآن کریم را نه غی. ',el('button',{className:'pill',on:()=>location.reload()},'بیا هڅه'))}
 }
+
+// The meaning of one ayah in four parts: Pashto, word by word, explanation, and English, where every word opens the dictionary.
+const PARTS_=[['ps','پښتو'],['ww','ټکی په ټکی'],['tf','تشریح'],['en','English']];
+let mData=null,dict=null,onWord=null;
+const latin_=(t,tag='bdi')=>el(tag,{lang:'en',dir:'ltr'},t);
+
+// ---- the sheet
+async function meaning(s,a){
+  lift('mean');meanAt=[s,a];const same_=()=>meanAt&&meanAt[0]===s&&meanAt[1]===a;touch(s,a);$('ayahCard').hidden=true;dockState();wordShut();
+  $('nNo').textContent=fa(a);$('mean').querySelector('h2').textContent='سورت '+sName(s);$('nSub').textContent=`آیت ${fa(a)}، سپاره ${fa(juzOf(s,a))}، صفحه ${fa(ix.ap[s-1][a-1])}`;
+  $('nPrev').disabled=s===1&&a===1;$('nNext').disabled=s===114&&a===6;
+  mData=null;tabs_();meanState();
+  try{const[all,m]=await Promise.all([pieces(s,a),text(juzOf(s,a))]);if(!same_())return;mData={s,a,all,m:m[s+':'+a]};part__()}
+  catch(e){if(same_())inOf('mean').replaceChildren(el('p',{className:'none'},'معنا را نه غله. انټرنېټ وګورئ او بیا یې وازمویئ.'))}
+}
+function tabs_(){
+  const go=k=>{S.mt=k;keep();tabs_();if(mData)part__()};
+  $('nTabs').replaceChildren(...PARTS_.map(([k,t])=>el('button',{role:'tab',id:'mt-'+k,'aria-selected':String(k===S.mt),'aria-controls':'mBody',tabIndex:k===S.mt?0:-1,lang:k==='en'?'en':'ps',on:()=>go(k),
+    onkeydown:e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(!d)return;e.preventDefault();const i=PARTS_.findIndex(x=>x[0]===S.mt);go(PARTS_[(i+d+4)%4][0]);$('mt-'+S.mt).focus()}},t)));
+  $('mBody').setAttribute('aria-labelledby','mt-'+S.mt);
+}
+// the ayah itself, in the colours of the page; a long one is folded
+function verse(all){
+  const ln=el('div',{className:'ln'}),box=el('div',{className:'verse',role:'img','aria-label':aName(...meanAt)},ln);
+  for(const[,p,h]of all)for(let i=0;i<h.length-6;i++)ln.append(wordCanvas(p,h,i,1.3));
+  requestAnimationFrame(()=>{if(ln.scrollHeight>230){box.classList.add('cut');box.after(el('button',{className:'open_',on:e=>{const o=box.classList.toggle('cut');e.currentTarget.firstChild.textContent=o?'ټول آیت وښیه':'آیت بېرته راټول کړه';e.currentTarget.classList.toggle('up',!o)}},el('span',{},'ټول آیت وښیه'),el('span',{svg:'left'})))}});
+  return box;
+}
+const quiet__=(...k)=>el('p',{className:'from'},...k);
+const talked=(s,a)=>{ // the words of the recorded meaning
+  const d=el('details',{className:'fold'},el('summary',{},`هغه متن چې ${TALK.of} یې لولي`),el('p',{},'…'));
+  d.ontoggle=()=>{if(d.open)spoken(s,a).then(t=>d.lastChild.textContent=t+' (ژباړه: قیام الدین کشاف)',()=>d.lastChild.textContent='متن را نه غی.')};return d;
+};
+function part__(){
+  const{s,a,all,m:[wbw,ps,tf,en,pn,nn]}=mData,b=inOf('mean');wordShut();b.className='in p-'+S.mt;
+  const first=s===1&&quiet__('د الفاتحې په متن کې د آیتونو نښې له «الحمد لله» پیلېږي. دلته «بسم الله» لومړی آیت شمېرل شوی، ځکه ترجمه او تشریح همداسې وېشل شوې دي.');
+  if(S.mt==='ww'){
+    const g=wbw.split('|'),box=el('div',{className:'words'});let n=0;
+    for(const[,p,h]of all)for(let i=0;i<h.length-6;i++){const c=el('div',{},wordCanvas(p,h,i,1.4));if(n<g.length)c.append(el('span',{},g[n]));else c.className='end';n++;box.append(c)}
+    b.replaceChildren(...real([box,quiet__('ټکی په ټکی معنا Claude برابره کړې ده او لا کوم عالم نه ده کتلې. د آیت د مطلب لپاره روانه معنا او تشریح معیار وبولئ.'),first]));
+  }else if(S.mt==='tf')b.replaceChildren(...real([verse(all),el('p',{className:'tx'},tf.trim()),quiet__('المختصر في تفسیر القرآن الکریم، پښتو ژباړه ۱.۰.۰، د قرآني تفسیر مرکز. له QuranEnc.com څخه، بې له بدلون.'),first]));
+  else if(S.mt==='en')english(b,en.trim(),nn,first);
+  else b.replaceChildren(...real([verse(all),el('p',{className:'tx big'},...marked(ps.trim())),pn&&notes('لمنلیک',pn),talked(s,a),quiet__('ژباړه: د رواد الترجمة مرکز (پښتو ۱.۰.۱). له QuranEnc.com څخه، بې له بدلون.'),first]));
+  b.scrollTop=0;
+}
+// [12] in a translation becomes a small number that leads to its note
+const marked=(t,f=x=>[x])=>t.split(/(\[\d+\])/).flatMap(x=>/^\[\d+\]$/.test(x)?[el('button',{className:'fn','aria-label':'لمنلیک '+x.slice(1,-1),on:()=>{const n=inOf('mean').querySelector(`[data-n="${x.slice(1,-1)}"]`);if(!n)return;n.scrollIntoView({block:'center',behavior:'smooth'});n.classList.remove('hit_');void n.offsetWidth;n.classList.add('hit_')}},x.slice(1,-1))]:x?f(x):[]);
+const notes=(t,all,f=x=>[x])=>el('section',{className:'notes'},el('h3',{},t),...all.trim().split(/\n?(?=\[\d+\])/).filter(Boolean).map(x=>{const m=/^\[(\d+)\]\s*([^]*)$/.exec(x);return m?el('p',{'data-n':m[1]},el('i',{},m[1]),el('span',{},...f(m[2].trim()))):el('p',{},el('span',{},...f(x)))}));
+
+// ---- English and its dictionary
+const LET='A-Za-zÀ-ÖØ-öø-ÿĀ-žḀ-ỿ\u0300-\u036f',TOKEN=new RegExp(`\\b(?:i\\.e\\.|e\\.g\\.)|\\d+(?:st|nd|rd|th)\\b|[${LET}]+(?:[’'‘ʿʾ][${LET}]+)*(?:-[‘’'ʿʾ]?[${LET}]+(?:[’'‘ʿʾ][${LET}]+)*)*`,'g');
+const low_=w=>w.toLowerCase().replace(/[’‘ʿʾ]/g,"'");
+function tapped(t){ // every word on its own, so that a finger can find it
+  const out=[];let at=0;for(const m of t.matchAll(TOKEN)){if(m.index>at)out.push(t.slice(at,m.index));out.push(el('span',{className:'w',tabIndex:-1,role:'button'},m[0]));at=m.index+m[0].length}
+  if(at<t.length)out.push(t.slice(at));return out;
+}
+function english(b,en,nn,first){
+  const body=el('div',{className:'eng',lang:'en',dir:'ltr'},el('p',{className:'tx big'},...marked(en,tapped)),nn&&notes('Notes',nn,tapped));
+  body.onclick=e=>{const w=e.target.closest('.w');if(w)word(w)};
+  body.onkeydown=e=>{const w=e.target.closest?.('.w');if(!w)return;const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(d){e.preventDefault();const all=[...body.querySelectorAll('.w')],n=all[all.indexOf(w)+d];if(n){roam(n);n.focus();if(onWord)word(n)}}else if(e.key==='Enter'||e.key===' '){e.preventDefault();word(w)}};
+  const roam=n=>{for(const x of body.querySelectorAll('.w[tabindex="0"]'))x.tabIndex=-1;n.tabIndex=0};
+  const w1=body.querySelector('.w');if(w1)w1.tabIndex=0;
+  b.replaceChildren(...real([!S.wt&&el('p',{className:'tip'},el('span',{svg:'touch'}),el('span',{},'پر هره انګلیسي کلمه ګوته کېږدئ. پښتو او دري معنا یې سمدستي راځي.')),body,
+    quiet__('انګلیسي ترجمه: د رواد الترجمة مرکز (۱.۰.۲۱). له QuranEnc.com څخه، بې له بدلون. د کلمو پښتو او دري معنا Claude لیکلې ده او لا کوم عالم نه ده کتلې.'),first]));
+  lexicon().catch(()=>{});
+}
+const lexicon=()=>dict?Promise.resolve(dict):load('data/words-a2575459.json').then(d=>{d.at=new Map(d.h.map((h,i)=>[h,i]));return dict=d});
+const KIND={n:'نوم',v:'فعل',a:'صفت',d:'قید',r:'ضمیر',p:'سربل',c:'تړونکې کلمه',t:'ټاکونکې کلمه',m:'شمېره',i:'د غږ کلمه'};
+const SHAPE={p:'تېره بڼه',g:'د ‎-ing بڼه',s:'د he یا she بڼه',n:'جمع',c:'پرتلیزه بڼه',u:'تر ټولو لوړه بڼه',o:'ملکیت'};
+function wordShut(){$('wCard').hidden=true;$('mean').classList.remove('open');onWord?.classList.remove('on');onWord=null}
+async function word(w){
+  if(onWord===w)return wordShut();
+  let d;try{d=await lexicon()}catch(e){return says('قاموس را نه غی. انټرنېټ وګورئ او بیا یې وازمویئ.')}
+  if(!w.isConnected||!meanAt)return;
+  onWord?.classList.remove('on');onWord=w;w.classList.add('on');if(!S.wt){S.wt=1;keep();inOf('mean').querySelector('.tip')?.remove()}
+  const t=w.textContent,k=low_(t),here=meanAt.join(':'),f=d.x[(w.closest('.notes')?'n':'')+here]?.[k]??d.f[k],c=$('wCard');
+  if(!f){c.replaceChildren(top__(t,''),el('p',{className:'wn'},'دا کلمه لا په قاموس کې نشته.'))}
+  else{
+    const[i,x]=f.split(' '),[sh,po]=x.split('.'),h=d.h[i],[cap,ps,da,note,n,refs]=d.w[i].split('|'),base=cap||h;
+    const sub=[KIND[po],sh&&SHAPE[sh]].filter(Boolean).join('، '),places=refs.split(' ').filter(r=>r&&r!==here).slice(0,4);
+    c.replaceChildren(...real([top__(t,sub,sh&&base),
+      el('div',{className:'wm'},...[['پښتو',ps,'ps'],['دری',da,'prs']].map(([l,v,g])=>el('div',{},el('small',{},l),el('b',{lang:g},...bits(v))))),
+      note&&el('p',{className:'wn'},...bits(note)),
+      n&&el('div',{className:'wr'},el('span',{},+n===1?'په ټوله ترجمه کې یوازې دلته راغلې.':`په ټوله ترجمه کې ${fa(n)} ځله.`),places.length>0&&+n>1&&el('span',{},'دلته هم:'),...+n>1?places.map(r=>{const[s,a]=r.split(':').map(Number);return el('button',{on:()=>meetWord(s,a,h)},`${sName(s)} ${fa(a)}`)}):[])]));
+  }
+  c.hidden=false;$('mean').classList.add('open');c.scrollTop=0;
+  requestAnimationFrame(()=>{const b=inOf('mean'),r=w.getBoundingClientRect(),q=b.getBoundingClientRect();if(r.bottom>q.bottom-10||r.top<q.top+10)b.scrollBy({top:r.top-q.top-q.height*.4,behavior:'smooth'})});
+}
+// Latin words inside Pashto text keep their own direction
+const bits=t=>t.split(/([A-Za-z][A-Za-z.'’-]*(?:[ :,]+[A-Za-z][A-Za-z.'’-]*)*)/).map((x,i)=>i%2?latin_(x):x).filter(x=>x!=='');
+const canSay=()=>'speechSynthesis'in window&&typeof SpeechSynthesisUtterance==='function';
+function top__(t,sub,base){
+  return el('header',{},canSay()&&/^[\x00-\x7f’‘-]+$/.test(t)&&el('button',{className:'ear','aria-label':'د کلمې تلفظ واورئ',svg:'sound',on:()=>sayWord(t)}),
+    el('div',{},latin_(t,'b'),(sub||base)&&el('small',{},sub,base&&base!==t&&el('span',{},'، له ',latin_(base),' څخه'))),el('button',{className:'cl','aria-label':'د کلمې تړل',svg:'x',on:()=>{const w=onWord;wordShut();w?.focus({preventScroll:true})}}));
+}
+function sayWord(t){
+  if(P.on)pause();
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));u.lang='en-US';const best=v.find(x=>/en.US/i.test(x.lang)&&x.localService)||v.find(x=>/en.US/i.test(x.lang))||v[0];if(best)u.voice=best;u.rate=.85;
+    u.onerror=e=>{if(!/cancel|interrupt/.test(e.error||''))says('دا ټلیفون د انګلیسي غږ نه لري.')};speechSynthesis.speak(u)}catch(e){says('دا ټلیفون د انګلیسي غږ نه لري.')}
+}
+async function meetWord(s,a,h){ // the same word in another ayah
+  turnTo(s,a);await meaning(s,a);if(!mData||mData.s!==s||mData.a!==a||S.mt!=='en')return;
+  const o=dict.x[s+':'+a],i=String(dict.at.get(h)),w=[...inOf('mean').querySelectorAll('.eng>.tx .w')].find(w=>{const k=low_(w.textContent);return(o?.[k]??dict.f[k])?.split(' ')[0]===i});
+  if(w)word(w);
+}
+
+// ---- the bar under it
+const turnTo=(s,a)=>{const n=ix.ap[s-1][a-1];if(n!==now)jump(n,Math.abs(n-now)===1)};
+function step(d){
+  let[s,a]=meanAt;a+=d;if(a<1){if(s===1)return;s--;a=ix.surahs[s-1][2]}else if(a>ix.surahs[s-1][2]){if(s===114)return;s++;a=1}
+  turnTo(s,a);meaning(s,a);
+}
+const playing=m=>{const it=P.q[P.i];return!!it&&!!meanAt&&it.s===meanAt[0]&&Math.max(1,it.a)===meanAt[1]&&!!it.m===m&&P.list.length===1};
+function meanState(){
+  if(!meanAt)return;
+  for(const[id,m,t]of[['nPlay',false,'تلاوت'],['nSay',true,'پښتو معنا']]){const me=playing(m),i=me&&P.busy?'wait':me&&P.on?'pause':'play';lab(id,i,t,i==='play');$(id).firstChild.classList.toggle('spin',i==='wait');$(id).setAttribute('aria-label',me&&P.on?t+' ودروئ':t+' واورئ')}
+}
+const hearIt=m=>playing(m)?P.on?pause():resume():play_([meanAt],aName(...meanAt),'one',m?'m':'q');
+put_('nPrev',ic('right'));put_('nNext',ic('left'));put_('nSize',ic('size'));
+$('nPrev').onclick=()=>step(-1);$('nNext').onclick=()=>step(1);$('nPlay').onclick=()=>hearIt(false);$('nSay').onclick=()=>hearIt(true);$('nSize').onclick=sizeOn;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&onWord){e.stopImmediatePropagation();const w=onWord;wordShut();w.focus({preventScroll:true})}},true);
 
 // Hearing instead of reading: any card, or a whole topic from top to bottom. Arabic and the Quran are recordings of people;
 // Pashto comes from the recorded narration in data/voice.json, when it is there.
