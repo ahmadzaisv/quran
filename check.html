@@ -898,9 +898,8 @@ function playSheet(){
   const set=(k,f)=>v=>{S[k]=v;keep();f(v)};
   const what=(k,c,t,sub,f)=>el('button',{css:`--c:var(--${c})`,'aria-pressed':String(live&&P.kind===k),on:()=>{wake();held=false;if(!inBook)goTo(n);shut();f()}},el('span',{svg:['play',1]}),el('span',{},el('b',{},t),el('small',{},sub)));
   const su=el('select',{id:'rS'}),fr=el('select',{id:'rA'}),to=el('select',{id:'rB'});
-  ix.surahs.forEach((x,i)=>su.append(new Option(`${fa(i+1)}. ${x[0]}`,i+1)));su.value=s;
   const fill=(a,z)=>{const c=ix.surahs[su.value-1][2];for(const x of[fr,to]){x.replaceChildren();for(let i=1;i<=c;i++)x.append(new Option(fa(i),i))}fr.value=a;to.value=Math.min(c,z)};
-  const first=ix.ap[s-1].findIndex(p=>p===n)+1||1;fill(at?at[1]:first,at?at[1]:first+2);
+  const ready_=()=>{if(su.length)return;ix.surahs.forEach((x,i)=>su.append(new Option(`${fa(i+1)}. ${x[0]}`,i+1)));su.value=s;const first=ix.ap[s-1].findIndex(p=>p===n)+1||1;fill(at?at[1]:first,at?at[1]:first+2)};
   su.onchange=()=>fill(1,ix.surahs[su.value-1][2]);fr.onchange=()=>{if(+to.value<+fr.value)to.value=fr.value};to.onchange=()=>{if(+to.value<+fr.value)fr.value=to.value};
   const range=el('input',{type:'range',min:0,max:1000,value:0,id:'seek','aria-label':'د تلاوت ځای',oninput:()=>{seeking=true},onchange:e=>{const v=e.target.value/1000,k=P.list.length;seeking=false;if(k>1)leap(Math.min(k-1,Math.floor(v*k)));else if(cur&&!cur.w&&cur.el.duration)cur.el.currentTime=v*cur.el.duration}});
   const f1=fold('له یوه آیت څخه تر بله',el('div',{className:'range'},el('label',{},'سورت',su),el('label',{},'له آیت',fr),el('label',{},'تر آیت',to),
@@ -910,7 +909,7 @@ function playSheet(){
       opt('ټوله برخه څو ځله',seg([1,2,3,5,0].map(v=>[v,loopText(v)]),P.all,set('all',v=>{P.all=v;timesState()}),'د ټولې برخې تکرار')),
       opt('چټکتیا',seg([[.75,'۰٫۷۵'],[1,'۱'],[1.25,'۱٫۲۵'],[1.5,'۱٫۵']],P.rate,set('rate',setRate),'چټکتیا')),
       opt('د خوب ټایمر',seg([[0,'بند'],[15,'۱۵ دقیقې'],[30,'۳۰'],[60,'۶۰']],P.sleep?P.nap:0,sleepIn,'د خوب ټایمر'))));
-  [f1,f2].forEach((d,i)=>{d.open=folds[i];d.ontoggle=()=>folds[i]=d.open});
+  [f1,f2].forEach((d,i)=>{d.open=folds[i];d.ontoggle=()=>{folds[i]=d.open;if(!i&&d.open)ready_()}});if(folds[0])ready_();
   b.replaceChildren(...real([
     live&&el('div',{id:'now'}),
     live&&el('div',{className:'seek'},el('span',{id:'t0'},''),range,el('span',{id:'t1'},'')),
