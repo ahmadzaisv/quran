@@ -1205,7 +1205,7 @@ async function start_(){
 
 // Hearing instead of reading: any card, or a whole topic from top to bottom. Arabic and the Quran are recordings of people;
 // Pashto comes from the recorded narration in data/voice.json, when it is there.
-let PACK=null;const voiceReady=load('data/voice.json').then(o=>{PACK=o},()=>{});
+let PACK=null;const voiceReady=load('data/voice-302a619a.json').then(o=>{PACK=o},()=>{});
 // a natural Pashto voice that the phone or browser itself has (never the mechanical ones)
 const natural=()=>{try{return speechSynthesis.getVoices().find(v=>/^ps/i.test(v.lang)&&/natural|neural|online|premium|enhanced/i.test(v.name))}catch(e){}};
 try{speechSynthesis.getVoices()}catch(e){}
@@ -1218,7 +1218,7 @@ const duaClips=(k,d)=>[...d.h?[{u:[HISN+d.h+'.mp3']}]:[],...told_('d/'+k,d.p)];
 const G={q:[],i:-1,on:false,el:new Audio,name:'',n:0,t:0};
 G.el.preload='auto';G.el.preservesPitch=true;
 G.el.onended=()=>G.on&&hear(G.i+1);
-G.el.onerror=()=>{if(!G.on||!G.el.src)return;const c=G.q[G.i];if(c?.u&&++G.n<c.u.length)sound_(c);else hear(G.i+1)};
+G.el.onerror=()=>{if(!G.on||!G.el.src)return;const c=G.q[G.i];if(c?.u&&++G.n<c.u.length)return sound_(c);if(!G.bad)says('ځینې غږونه را نه غلل. انټرنېټ وګورئ.',4e3);G.bad=1;hear(G.i+1)};
 G.el.ontimeupdate=()=>{const c=G.q[G.i];if(G.on&&c?.z&&G.el.currentTime>=c.z-.03){G.el.pause();hear(G.i+1)}};
 G.el.onplaying=()=>{const c=G.q[G.i];if(!c?.z)return;clearTimeout(G.t);G.t=setTimeout(()=>G.el.ontimeupdate(),Math.max(20,(c.z-G.el.currentTime)*1e3))};
 function sound_(c){
@@ -1235,7 +1235,7 @@ function hear(i){
   sound_(c);guide_();
 }
 // say a list of clips; each may name the card it belongs to
-function tellAll(q,name){if(!q.length)return;if(P.on)pause();G.q=q;G.i=-1;G.name=name;G.el.dataset.u='';hear(0)}
+function tellAll(q,name){if(!q.length)return;if(P.on)pause();G.q=q;G.i=-1;G.bad=0;G.name=name;G.el.dataset.u='';hear(0)}
 function quiet(){clearTimeout(G.t);G.on=false;G.i=-1;G.q=[];G.el.pause();try{speechSynthesis.cancel()}catch(e){}for(const x of document.querySelectorAll('.now'))x.classList.remove('now');guide_()}
 function hush(){if(G.i<0)return;G.on=!G.on;const c=G.q[G.i];if(c.t){G.on?sound_(c):speechSynthesis.cancel()}else if(G.on)G.el.play().catch(()=>{});else G.el.pause();guide_()}
 function skip(d){ // to the next or the previous card
@@ -1255,7 +1255,7 @@ const speaker=(card,name,big_)=>el('button',{className:'ear'+(big_?' big':''),'a
 
 // Prayer, wudu, the Prophet's lineage, supplications; prayer times, qibla and tasbih.
 let deen=null,topicId='';
-const deenReady=load('data/deen.json').then(o=>{deen=o;o.by=Object.fromEntries(o.t.map(t=>[t.id,t]));if(ix&&under()==='home'&&tab!=='Q'&&tab!=='H')home()},()=>{});
+const deenReady=load('data/deen-71ce5cfa.json').then(o=>{deen=o;o.by=Object.fromEntries(o.t.map(t=>[t.id,t]));if(ix&&under()==='home'&&tab!=='Q'&&tab!=='H')home()},()=>{});
 const COL=['g','b','y','o','l','p'];
 const hue=id=>COL[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
 const SHOW={wudu:'wudu',salah:'salah',times:'clock',nasab:'dome',iman:'heart',names:'names',morning:'sun',daily:'dua',after:'tasbih',rabbana:'quran',jumuah:'dome',jamaat:'stand',ghusl:'w_head',tayammum:'w_face',grief:'heart',witr:'dua',janazah:'qiyam',najasa:'w_hands',arkan:'ruku',sahw:'sujud'};     // topics with a picture of their own
@@ -1313,7 +1313,7 @@ const BLOCK={
 };
 function step_(n,[,t,f,b]){const h=el('header',{},el('i',{className:'star'},fa(n)),el('h4',{},t));const s=el('section',{className:'step'});if(f){const g=el('span',{className:'fig'});g.innerHTML=pic(f);s.append(g)}s.append(h,...blocks(b));return s}
 function dua(k,d,outer){
-  const box=el('div',{className:'dua'+(outer?' card':'')});box.say=duaClips(k,d);box.append(el('div',{className:'h'},...real([el('b',{},d.t),d.x&&el('span',{},d.x),box.say.length&&speaker(box,d.t)])));
+  const box=el('div',{className:'dua'+(outer?' card':'')});box.say=duaClips(k,d);box.append(el('div',{className:'h'},...real([el('b',{},d.t),d.x&&el('span',{},d.x),box.say.length>0&&speaker(box,d.t)])));
   if(S.ww&&d.w){const A=d.a.split(' ');box.append(el('div',{className:'ww'},...A.map((a,i)=>el('div',{},el('span',{className:'ar',lang:'ar'},a),el('span',{},d.w[i])))))}
   else box.append(el('p',{className:'ar',lang:'ar'},d.a));
   box.append(el('p',{},d.p));if(d.s)box.append(el('p',{className:'s'},d.s));return box;
