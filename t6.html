@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>t6</title><pre id=o style="white-space:pre-wrap"></pre><script>
+const out=[];const say=t=>{out.push(t);o.textContent=out.join('\n')};
+const M={afasy:[123,'mishary-alafasy/r1'],basit:[53,'abdulbasit-abdulsamad/r3'],basitmj:[51,'abdulbasit-abdulsamad/r1'],husary:[118,'mahmoud-husary/r1'],minsh:[112,'muhammad-minshawi/r1'],minshmj:[113,'muhammad-minshawi/r2'],sudais:[54,'abdulrahman-sudais/r1'],shuraim:[31,'saud-shuraim/r1'],maher:[102,'maher-muaiqly/r1'],dosari:[92,'yasser-dosari/r1'],hudhaifi:[74,'ali-hudhaifi/r1'],ayyub:[109,'muhammad-ayyub/r1'],jaber:[76,'ali-jaber/r1'],ghamdi:[30,'saad-ghamdi/r1'],qatami:[86,'nasser-qatami/r1'],shatri:[4,'abubakr-shatri/r1'],ajmi:[5,'ahmad-ajmi/r1'],rifai:[89,'hani-rifai/r1'],jibril:[111,'muhammad-jibreel/r1'],muallim:[332,'mahmoud-husary/r6']};
+const Q={minsh:[9],muallim:[12],minshmj:[8,s=>'https://download.quranicaudio.com/quran/minshawi_mujawwad/'+s+'.mp3'],shuraim:[10]};
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+async function check(url,T){
+  const r=await fetch(url);if(!r.ok)throw Error('http '+r.status);const c=new OfflineAudioContext(1,8000,8000),a=await c.decodeAudioData(await r.arrayBuffer()),d=a.getChannelData(0),sr=a.sampleRate,w=Math.round(sr*.06);
+  const rms=t=>{const i=Math.max(0,Math.round((t-.03)*sr));let s=0,n=0;for(let k=i;k<i+w&&k<d.length;k++){s+=d[k]*d[k];n++}return n?Math.sqrt(s/n):0};
+  let ok=0;const L=[];for(let i=0;i<T.length-1;i++){const b=T[i+1][0]/1000;let best=9,bo=0;for(let x=-.8;x<=.801;x+=.04){const v=rms(b+x);if(v<best-1e-5){best=v;bo=x}}L.push(bo);const m=[...Array(9)].map((_,k)=>rms(b-.8+k*.2)).sort((x,y)=>x-y)[4];if(Math.abs(bo)<=.2||Math.min(rms(b-.08),rms(b-.04),rms(b))<m*.45)ok++}
+  L.sort((x,y)=>x-y);return ok+'/'+L.length+' p50 '+(L[L.length>>1]||0).toFixed(2)+' end '+(a.duration-(T[T.length-1][0]+T[T.length-1][1])/1000).toFixed(1);
+}
+(async()=>{for(const set of['m','q'])for(const k in(set==='m'?M:Q)){const line=[];await Promise.all([1,18,36,78,99].map(async(s,n)=>{const p=String(s).padStart(3,'0');try{
+  if(set==='m'){const j=(await J('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+M[k][0])).filter(x=>x.ayah).sort((a,b)=>a.ayah-b.ayah);line[n]=s+': '+await check('https://cdn.mp3quran.net/audio/'+M[k][1]+'/'+p+'.mp3',j.map(x=>[x.start_time,x.end_time-x.start_time]))}
+  else{const j=(await J('https://api.qurancdn.com/api/qdc/audio/reciters/'+Q[k][0]+'/audio_files?chapter='+s+'&segments=true')).audio_files[0];line[n]=s+': '+await check(Q[k][1]?Q[k][1](p):j.audio_url,j.verse_timings.map(x=>[x.timestamp_from,x.timestamp_to-x.timestamp_from]))}
+}catch(e){line[n]=s+' FAIL '+e.message}}));say(set+' '+k+' | '+line.join(' | '))}say('DONE')})();
+</script>
