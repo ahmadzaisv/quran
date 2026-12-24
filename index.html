@@ -1272,7 +1272,7 @@ function sound_(c){
   try{speechSynthesis.cancel()}catch(e){}
   if(c.t){G.el.pause();const u=new SpeechSynthesisUtterance(c.t);u.voice=natural();u.lang=u.voice?.lang||'ps';u.rate=.95;u.onend=()=>G.on&&G.q[G.i]===c&&hear(G.i+1);speechSynthesis.speak(u);return}
   const e=G.el,src=c.u[G.n],go_=()=>{if(c.a!==undefined&&Math.abs(e.currentTime-c.a)>.05)e.currentTime=c.a};
-  if(e.dataset.u!==src){e.dataset.u=src;e.src=src;if(c.a)e.addEventListener('loadedmetadata',go_,{once:true})}else e.currentTime=c.a||0;
+  if(e.dataset.u!==src){e.dataset.u=src;e.src=src+(c.a?'#t='+c.a:'');if(c.a)e.addEventListener('loadedmetadata',go_,{once:true})}else e.currentTime=c.a||0;
   const p=e.play();if(p)p.catch(x=>{if(x.name==='NotAllowedError'){G.on=false;guide_()}});
 }
 function hear(i){
@@ -1410,6 +1410,7 @@ async function hearOwn(){
       if(done)return;const x=ev.data;let e=0;for(let i=0;i<x.length;i+=4)e+=x[i]*x[i];const v=Math.sqrt(e/(x.length/4));level(v*9);const t=performance.now();loud=Math.max(loud*.995,v);if(v>Math.max(.006,loud*.22)){last=t;began||=t}
       busy++;ses.pushAudio(x,ctx.sampleRate).then(evs=>{busy--;if(done)return;for(const o of evs)if(o.type==='position'){const r=J.take(o);if(r){end();return hearFound(...r)}}
         const quiet_=t-last;if(began&&quiet_>2200&&!busy){const r=J.rest();if(r?.length===1){end();return hearFound(...r[0])}if(r?.length>1&&r.length<=40){hearChoice(r,'دا کلمې په څو ځایو کې دي. نور یې هم ولولئ، یا یو غوره کړئ:')}}
+        if(began&&t-began>9000&&!$('hList')?.childElementCount){const r=J.rest();if(r?.length>1&&r.length<=12)hearChoice(r,'دا کلمې په څو ځایو کې دي. نور یې هم ولولئ، یا یو غوره کړئ:')}
         if(!began&&t-J.born>9000)$('hSub').textContent='غږ نه اورم. ټلیفون خولې ته نژدې ونیسئ.'},e=>{busy--;if(!done){hearStop();micFail(e)}});
     };
   }catch(e){if(!done){hearStop();micFail(e)}}
@@ -1428,19 +1429,19 @@ function hearSys(){
   try{r=new SR}catch(e){return micFail(e)}
   r.lang='ar-SA';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
   EAR.stop=()=>{done=true;r.onend=r.onresult=r.onerror=null;r.abort()};
-  const look=async last=>{await bookReady();if(done)return;const h=sysFind(text);if(!h)return;if(h.go){return hearFound(...h.go)}if(last&&h.list)hearChoice(h.list,'کوم یو؟')};
+  const look=async last=>{await bookReady();if(done)return;const h=sysFind(text,last);if(!h)return;if(h.go){return hearFound(...h.go)}if(last&&h.list)hearChoice(h.list,'کوم یو؟')};
   r.onresult=e=>{text=[...e.results].map(x=>x[0].transcript).join(' ');$('hSub').textContent=text;look(e.results[e.results.length-1].isFinal)};
   r.onspeechstart=()=>level(.7);r.onspeechend=()=>level(0);
   r.onerror=e=>{if(done||e.error==='no-speech'||e.error==='aborted')return;hearStop();micFail({name:/not-allowed|service/.test(e.error)?'NotAllowedError':e.error==='audio-capture'?'NotFoundError':''})};
-  r.onend=()=>{if(done)return;look(true).then(()=>{if(done||!EAR.on)return;$('hLine').textContent=text?'ومې نه موند. بیا یې ووایئ':'څه مې وانه ورېدل';$('hList').childElementCount||$('hList').replaceChildren(el('button',{className:'hearall',on:hearSys},el('span',{svg:'mic'}),el('span',{},el('b',{},'بیا ووایئ'))))})};
+  r.onend=()=>{if(done)return;look(true).then(()=>{if(done||!EAR.on||$('hList').childElementCount)return;$('hLine').textContent=text?'ومې نه موند. بیا یې ووایئ':'څه مې وانه ورېدل';$('hList').replaceChildren(el('button',{className:'hearall',on:hearSys},el('span',{svg:'mic'}),el('span',{},el('b',{},'بیا ووایئ'))))})};
   hearLive('اورم… آیت یا د سورت نوم ووایئ','');try{r.start()}catch(e){hearStop();micFail(e)}
 }
 // what was heard, as text: the name of a surah, or words of an ayah
-function sysFind(t){
+function sysFind(t,last){
   const m=/(?:سور[هةت]|سوره)\s+(?:ال)?(\S+)/.exec(t.normalize('NFKC'));
   if(m){const w=plain(m[1]),s=ix.surahs.findIndex((x,i)=>{const n=plain(x[0]).replace(/^ال/,'');return n===w||ALIAS[i+1]&&plain(ALIAS[i+1])===w});if(s>=0)return{go:[s+1,1]}}
   const q=bareWords(t),one=q.length<=2&&ix.surahs.findIndex((x,i)=>{const n=plain(x[0]).replace(/^ال/,''),w=plain(q.join('')).replace(/^ال/,'');return n===w||ALIAS[i+1]&&plain(ALIAS[i+1])===w});
-  if(q.length<=2)return one>=0?{list:[[one+1,1]]}:null;
+  if(q.length<=2)return one>=0?{list:[[one+1,1]],go:last&&[one+1,1]}:null;
   const h=findWords(q.slice(-16).join(' '));if(!h.length)return null;const at=x=>book_.ayahs[x.id].slice(0,2);
   if(h[0].sure!==undefined)return h[0].sure>.7&&h[0].n>=3&&(!h[1]||h[1].v<h[0].v*.85)?{go:at(h[0])}:{list:h.slice(0,6).map(at)};
   return h.length===1&&q.length>=3?{go:at(h[0])}:{list:h.slice(0,8).map(at)};
@@ -1448,7 +1449,7 @@ function sysFind(t){
 
 // Prayer, wudu, the Prophet's lineage, supplications; prayer times, qibla and tasbih.
 let deen=null,topicId='';
-const deenReady=load('data/deen-4a6bb7ac.json').then(o=>{deen=o;o.by=Object.fromEntries(o.t.map(t=>[t.id,t]));if(ix&&under()==='home'&&tab!=='Q'&&tab!=='H')home()},()=>{});
+const deenReady=load('data/deen-42998a64.json').then(o=>{deen=o;o.by=Object.fromEntries(o.t.map(t=>[t.id,t]));if(ix&&under()==='home'&&tab!=='Q'&&tab!=='H')home()},()=>{});
 const COL=['g','b','y','o','l','p'];
 const hue=id=>COL[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
 const SHOW={wudu:'wudu',salah:'salah',times:'clock',nasab:'dome',iman:'heart',names:'names',morning:'sun',daily:'dua',after:'tasbih',rabbana:'quran',jumuah:'dome',jamaat:'stand',ghusl:'w_head',tayammum:'w_face',grief:'heart',witr:'dua',janazah:'qiyam',najasa:'w_hands',arkan:'ruku',sahw:'sujud'};     // topics with a picture of their own
@@ -1468,7 +1469,7 @@ const TOOL={'+times':['د لمانځه وختونه',timesView],'+qibla':['قب�
 async function topic(id){
   topicId=id;if(G.i>=0)quiet();shut();if(top_()!=='topic')stack.push('topic');paint();
   $('tPane').scrollTop=0;$('body').replaceChildren();$('tSize').hidden=!!TOOL[id];$('topic').querySelector('h1').textContent=TOOL[id]?TOOL[id][0]:deen?.by[id]?.t||'';
-  if(!TOOL[id]&&!deen)await deenReady;if(/^tj\d/.test(id))await beatsReady();if(topicId===id)draw_();
+  if(!TOOL[id]&&!deen)await deenReady;if(topicId===id)draw_();
 }
 function draw_(){
   const b=$('body');if(TOOL[topicId]){b.replaceChildren();TOOL[topicId][1](b);return}
@@ -1590,13 +1591,9 @@ function tasbihView(b){
 voiceReady.then(()=>{if(PACK&&ix)under()==='topic'?topicAgain():under()==='home'&&home()});
 
 // Tajweed, in twelve short lessons: hear a word from the teacher (al-Husary), see its colours, say it after him, then a small test.
-const MUALLIM=QARI.find(q=>q.id==='muallim');let beats=null;
-const beatsReady=()=>beats?Promise.resolve(beats):load(`data/w-${MUALLIM.id}.json`).then(o=>{beats={};for(const k in o){let t=0;beats[k]=o[k].map(d=>(t+=d)/100)}return beats},()=>null);
-// a few words of an ayah, out of the teacher's recording of it
-function wordsClip(s,a,w1,w2,card){
-  const c=code(s,a),t=beats?.[s+':'+a],o={u:[LIVE+MUALLIM.dir+'/'+c+'.mp3',COPY+MUALLIM.mirror+'/resolve/main/'+c+'.mp3'],card};
-  if(t){if(w1>1)o.a=Math.max(0,t[w1-1]-.03);if(w2<t.length)o.z=t[w2]-.01}return o;
-}
+const MUALLIM=QARI.find(q=>q.id==='muallim');
+// a few words of an ayah, out of the teacher's recording of it; the moments were found in the recording itself
+function wordsClip(s,a,w1,w2,card){const c=code(s,a),[from,to]=deen.cut[`${s}:${a}:${w1}-${w2}`];return{u:[LIVE+MUALLIM.dir+'/'+c+'.mp3',COPY+MUALLIM.mirror+'/resolve/main/'+c+'.mp3'],a:from,z:to,card}}
 // the words themselves, in the mushaf's lettering
 function wordsShown(s,a,w1,w2,k=1.7,mono){
   const e=el('span',{className:'wd'});
