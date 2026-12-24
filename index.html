@@ -130,9 +130,9 @@ details.more summary::-webkit-details-marker{display:none}details.more summary::
 #next .n{flex:1}#next b{display:block;font-size:17px}#next small{color:var(--dim);font-size:14px}#next .at{font-size:22px;font-weight:700;direction:ltr}
 #next>svg{color:var(--link)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-@media(min-width:600px){.tiles{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(5,1fr)}}
 .tile{position:relative}.tile .go_{width:100%;height:100%;background:var(--card);border-radius:24px;padding:8px 8px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.4}
-.tile .pic{width:100%;height:104px;border-radius:18px;background:var(--c);display:grid;place-items:center;margin-bottom:8px}.tile .pic svg{height:86px;width:auto}
+.tile .pic{width:100%;height:104px;border-radius:18px;background:var(--c);display:grid;place-items:center;margin-bottom:8px}.tile .pic svg{height:86px;width:auto;max-width:100%}
 :root[data-theme=dark] .pic{background:#cfc4b0!important}:root[data-theme=dark] :is(.pic,.fig){filter:brightness(.88)}
 .tile b{font-size:17px;font-weight:700}.tile small{font-size:13.5px;color:var(--dim)}.tile .ear{position:absolute;top:14px;inset-inline-end:14px}
 .ear{width:46px;height:46px;border-radius:50%;background:var(--main);color:var(--on);display:grid;place-items:center;flex:none}.ear svg{width:24px;height:24px}.ear:active{transform:scale(.94)}
