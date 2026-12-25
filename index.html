@@ -899,7 +899,7 @@ const lab=(id,icon,t,full)=>{$(id).innerHTML=ic(icon,full);$(id).append(t)};
 
 // ---- settings and bookmarks, kept in this browser
 const S=Object.assign({theme:store.get('tq-night')==='1'?'night':'auto',rec:'afasy',rate:1,each:1,all:1,follow:true,word:true,z:1,voice:'q',tl:LANG,big:0,dim:0,rest:true,ww:true,mt:'tx',onward:false,city:'',method:''},(()=>{try{return JSON.parse(store.get('tq-set'))||{}}catch(e){return{}}})());
-if(S.mt==='en'){S.mt='tx';S.tl='en'}else if(S.mt==='ps')S.mt='tx';
+if(!'tx ww tf'.includes(S.mt))S.mt='tx';
 const keep=()=>store.set('tq-set',JSON.stringify(S));
 let marks=(()=>{try{return JSON.parse(store.get('tq-marks'))||[]}catch(e){return[]}})();   // ['p',page] or ['a',surah,ayah]
 const isMarked=m=>marks.some(x=>x.join()===m.join());
