@@ -1114,10 +1114,10 @@ function quranTab(focus){
 }
 let asked='';
 function list(more){
-  const q=$('q').value,L=$('list');if(more!==1&&q!==asked)shownHits=40;asked=q;for(const t of'SPM')$('part'+t).setAttribute('aria-selected',!q.trim()&&t===part_);
+  const q=$('q').value,list_=$('list');if(more!==1&&q!==asked)shownHits=40;asked=q;for(const t of'SPM')$('part'+t).setAttribute('aria-selected',!q.trim()&&t===part_);
   const found=q.trim()?search(q):[],inside=q.trim()&&!/^[\d\s:٫،,.-]+$/.test(latin(q))?ayahRows(q.trim()):[];
   const rows=q.trim()?[...found.length&&inside.length?[gh(L("سورتونه او سپارې"))]:[],...found,...inside]:part_==='S'?ix.surahs.map((_,i)=>surahRow(i+1)):part_==='P'?ix.paras.map((_,i)=>paraRow(i+1)):marks.map(m=>m[0]==='p'?pageRow(m[1]):ayahRow(m[1],m[2]));
-  L.replaceChildren(...rows.length?rows:[el('li',{className:'none'},q.trim()?L("څه ونه موندل شول. د آیت څو نورې کلمې ولیکئ، یا د مایک تڼۍ ووهئ او ویې وایئ."):L("لا مو نښه نه ده ایښې. په صفحه کې د نښې تڼۍ ووهئ، یا پر آیت ګوته کېږدئ."))]);$('pane').scrollTop=0;
+  list_.replaceChildren(...rows.length?rows:[el('li',{className:'none'},q.trim()?L("څه ونه موندل شول. د آیت څو نورې کلمې ولیکئ، یا د مایک تڼۍ ووهئ او ویې وایئ."):L("لا مو نښه نه ده ایښې. په صفحه کې د نښې تڼۍ ووهئ، یا پر آیت ګوته کېږدئ."))]);$('pane').scrollTop=0;
 }
 
 // ---- the recitation while it runs
