@@ -1726,7 +1726,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&onWord){e.stopImmediatePropa
 
 // Hearing instead of reading: any card, or a whole topic from top to bottom. Arabic and the Quran are recordings of people;
 // Pashto comes from the recorded narration in data/voice.json, when it is there.
-const VOICES={ps:'data/voice-3871813a.json',prs:'data/voice-prs-b52695e0.json',ur:'',en:'data/voice-en-9a2194de.json'};
+const VOICES={ps:'data/voice-3871813a.json',prs:'data/voice-prs-b52695e0.json',ur:'data/voice-ur-dd84e1e9.json',en:'data/voice-en-9a2194de.json'};
 let PACK=null;const voiceReady=(VOICES[LANG]?load(VOICES[LANG]):Promise.reject()).then(o=>{PACK=o},()=>{});
 // a natural Pashto voice that the phone or browser itself has (never the mechanical ones)
 const natural=()=>{try{return speechSynthesis.getVoices().find(v=>({ps:/^ps/i,prs:/^(fa|prs)/i,ur:/^ur/i,en:/^en/i})[LANG].test(v.lang)&&/natural|neural|online|premium|enhanced/i.test(v.name))}catch(e){}};
