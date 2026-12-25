@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قرآن کریم او لمونځ</title>
-<script>(function(){var d=document,F={"en":"lang/en-d182dd63.js","prs":"lang/prs-e71916a3.js","ur":"lang/ur-f77de513.js"},l='',n=(navigator.languages||[navigator.language||'']).join().toLowerCase();try{l=localStorage.getItem('tq-lang')||(localStorage.getItem('tq-set')||localStorage.getItem('tq-page')?'ps':'')}catch(e){}
+<script>(function(){var d=document,F={"en":"lang/en-36a24431.js","prs":"lang/prs-3078ec07.js","ur":"lang/ur-674afd2a.js"},l='',n=(navigator.languages||[navigator.language||'']).join().toLowerCase();try{l=localStorage.getItem('tq-lang')||(localStorage.getItem('tq-set')||localStorage.getItem('tq-page')?'ps':'')}catch(e){}
 window.LANG_=l;d.documentElement.lang={prs:'fa-AF'}[l]||l||'ps';d.documentElement.dir=l==='en'?'ltr':'rtl';if(F[l])d.write('<script src="'+F[l]+'"><\/script>')})()</script>
 <meta name="description" content="Color-coded tajweed Quran with 20 reciters and spoken meanings in Pashto, Dari, Urdu and English. رنګه تجویدي قرآن کریم د شلو قاریانو له تلاوت او په څلورو ژبو له معنا سره.">
 <meta name="theme-color" content="#2a1638"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
@@ -1196,7 +1196,7 @@ function sources(){
     [L("لیکلې معناوې"),L("پښتو او انګلیسي: د رواد الترجمة مرکز. دري: مولوي محمد انور بدخشاني. اردو: مولانا فتح محمد جالندهري. سرچینې: "),link('https://quranenc.com','QuranEnc.com'),' · ',link('https://tanzil.net','Tanzil.net'),' · ',link('https://github.com/fawazahmed0/quran-api','quran-api'),'.'],
     [L("تشریح"),L("المختصر في التفسیر، د قرآني تفسیر مرکز. په اردو کې تفسیر ابن کثیر. سرچینې: "),link('https://quranenc.com','QuranEnc.com'),' · ',link('https://github.com/spa5k/tafsir_api','tafsir_api'),'.'],
     [L("ټکی په ټکی"),L("پښتو معنا او د انګلیسي کلمو قاموس Claude برابر کړي او لا کوم عالم نه دي کتلي. فارسي، اردو او انګلیسي: "),link('https://quranwbw.com','QuranWBW.com'),' · ',link('https://qul.tarteel.ai','QUL'),'.'],
-    [L("د لارښود غږ"),L("دا غږ د کمپیوټر جوړ دی، د کوم انسان نه دی. پښتو: "),link('https://elevenlabs.io','ElevenLabs'),L(". انګلیسي: "),link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),L(". متن یې Claude لیکلی.")],
+    [L("د لارښود غږ"),L("دا غږ د کمپیوټر جوړ دی، د کوم انسان نه دی. پښتو: "),link('https://elevenlabs.io','ElevenLabs'),L(". انګلیسي او اردو: "),link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),L(". دري: "),link('https://huggingface.co/mah92/Musa-FA_EN-Matcha-TTS-Model','Musa'),L(". متن یې Claude لیکلی.")],
     [L("د دعاګانو غږ"),L("د حصن المسلم د عربي دعاګانو غږ د یوه انسان دی. سرچینه: "),link('https://www.hisnmuslim.com','hisnmuslim.com'),'.'],
     [L("د تجوید درسونه"),L("قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې دي. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه. د قاعدو پرتله: "),link('https://tajweed.quranpedia.net','quranpedia.net'),'.'],
     [L("د آیت مایک"),L("تلاوت پر خپله ټلیفون پېژندل کېږي. وسیله: "),link('https://github.com/yazinsai/tilawa','Tilawa'),L(" (MIT). د لټون متن: "),link('https://tanzil.net','Tanzil.net'),'.'],
@@ -1722,7 +1722,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&onWord){e.stopImmediatePropa
 
 // Hearing instead of reading: any card, or a whole topic from top to bottom. Arabic and the Quran are recordings of people;
 // Pashto comes from the recorded narration in data/voice.json, when it is there.
-const VOICES={ps:'data/voice-3871813a.json',prs:'',ur:'',en:''};
+const VOICES={ps:'data/voice-3871813a.json',prs:'data/voice-prs-b52695e0.json',ur:'',en:'data/voice-en-9a2194de.json'};
 let PACK=null;const voiceReady=(VOICES[LANG]?load(VOICES[LANG]):Promise.reject()).then(o=>{PACK=o},()=>{});
 // a natural Pashto voice that the phone or browser itself has (never the mechanical ones)
 const natural=()=>{try{return speechSynthesis.getVoices().find(v=>({ps:/^ps/i,prs:/^(fa|prs)/i,ur:/^ur/i,en:/^en/i})[LANG].test(v.lang)&&/natural|neural|online|premium|enhanced/i.test(v.name))}catch(e){}};
@@ -1921,7 +1921,7 @@ function sysFind(t,last){
 
 // Prayer, wudu, the Prophet's lineage, supplications; prayer times, qibla and tasbih.
 let deen=null,topicId='';
-const DEEN={ps:'data/deen-42998a64.json',prs:'data/deen-prs-af196e3b.json',ur:'data/deen-ur-debd10c7.json',en:'data/deen-en-a16910ce.json'};
+const DEEN={ps:'data/deen-42998a64.json',prs:'data/deen-prs-f4839887.json',ur:'data/deen-ur-4cb183e4.json',en:'data/deen-en-3e13b37b.json'};
 const deenReady=load(DEEN[LANG]).then(o=>{deen=o;o.by=Object.fromEntries(o.t.map(t=>[t.id,t]));if(ix&&under()==='home'&&tab!=='Q'&&tab!=='H')home()},()=>{});
 const COL=['g','b','y','o','l','p'];
 const hue=id=>COL[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
