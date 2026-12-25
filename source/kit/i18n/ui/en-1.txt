@@ -1,0 +1,674 @@
+0|The Quran and Prayer
+1|Page 
+2|Surah 
+3|The page did not load.
+4|Try again
+5|Mishary Rashid Alafasy
+6|Kuwait
+7|Abdul Basit Abdus-Samad
+8|Egypt
+9|Mahmoud Khalil Al-Husary
+10|Mohamed Siddiq El-Minshawi
+11|Abdur-Rahman As-Sudais
+12|Masjid al-Haram, Makkah
+13|Saud Ash-Shuraim
+14|Maher Al-Muaiqly
+15|Yasser Ad-Dossari
+16|Ali Al-Hudhaify
+17|The Prophet’s Mosque, Madinah
+18|Muhammad Ayyub
+19|Ali Jaber
+20|Saad Al-Ghamdi
+21|Saudi Arabia
+22|Nasser Al-Qatami
+23|Abu Bakr Ash-Shatri
+24|Ahmed Al-Ajmi
+25|Hani Ar-Rifai
+26|Muhammad Jibreel
+27|Murattal
+28|Mujawwad
+29|Teaching
+30|Omar Khatab Ahmadzai
+31|Persian voice, IslamHouse translation
+32|Shamshad Ali Khan
+33|English voice, Rowwad translation
+34|The spoken meaning of this ayah did not load
+35|The sound did not load. Check the internet and try again.
+36|Noble Quran
+37|Bookmark removed
+38|Saved to bookmarks
+39|{0}, ayah {1}
+40|In the name of Allah, the Most Compassionate, the Most Merciful
+41|, 
+42|The page did not load. Check the internet and try again.
+43|Juz {0}, from here on
+44|Page {0}
+45|Juz {0}
+46|Surah {0}
+47|{0} chosen ayahs
+48|Juz {0}, page {1}
+49|Previous page
+50|Next page
+51|Tap any ayah for its meaning, sound or a bookmark
+52|Saved
+53|Save
+54|Tap the ayahs you want
+55|Play {0} ayahs
+56|Listen
+57|Recitation
+58|With meaning
+59|Meaning only
+60|Change
+61|Home
+62|Quran
+63|Listen
+64|Prayer
+65|More
+66|Hear the guide
+67|Guide
+68|Change the language
+69|Day look
+70|Night look
+71|Settings
+72|Go on reading
+73|Where you left off
+74|From the beginning
+75|Read
+76|Search the Quran
+77|Microphone: recite an ayah and the app finds it
+78|Recite
+79|Go on listening
+80|Listen to the Quran
+81|{0}, {1}
+82|Twenty reciters, and the meaning in four languages
+83|Learn to pray
+84|Step by step
+85|Wudu
+86|Learn tajweed
+87|Twelve short lessons
+88|Duas
+89|For every day
+90|Morning and evening
+91|Adhkar
+92|Tasbih
+93|Counter
+94|Qibla
+95|Direction of the Kaaba
+96|The 99 Names of Allah
+97|With their meanings
+98|Lineage of the Prophet ﷺ
+99|Back to Adnan
+100|Find an ayah
+101|Recite it to the microphone
+102|{0} ayahs, page {1}
+103|Listen to surah {0}
+104|Listen to juz {0}
+105|¼
+106|½
+107|¾
+108|{0}, page {1}
+109|{0}, juz {1}
+110|Listen to page {0}
+111|Listen to {0}
+112|Type an ayah, surah or page
+113|Search
+114|Microphone: recite an ayah
+115|Surahs
+116|Juz
+117|Bookmarks
+118|Surahs and juz
+119|Nothing found. Type a few more words of the ayah, or press the microphone and recite it.
+120|No bookmarks yet. Press the bookmark button on a page, or tap an ayah.
+121|{0} of {1}
+122|Meaning: 
+123|Pause
+124|Continue
+125|Listen from this page
+126|Back to the recitation
+127|Language
+128|Comfort for the eyes
+129|Colour, brightness and size of the writing
+130|Text size of meanings and guides
+131|Small
+132|Medium
+133|Large
+134|Larger
+135|Text size
+136|Turn the page with the recitation
+137|Highlight the word being recited
+138|For the reciters marked “word by word”
+139|Word-by-word meaning of the duas
+140|How to use the app
+141|Sources and thanks
+142|Your privacy
+143|We do not collect your data
+144|This app has no accounts, no ads and no tracking. Bookmarks, settings, your reading plan and saved sound stay on your phone only.
+145|Location
+146|For prayer times and the qibla your location is used on the phone only and is not sent to anyone.
+147|Microphone
+148|The recitation microphone recognises sound on the phone itself. If you choose “no download”, the sound goes to the speech service of your phone or browser.
+149|Sound
+150|Recitations and spoken meanings come over the internet from the sites named under Sources. Like any website, they can see your internet address.
+151|Recitations
+152|The recitations of the named reciters are played unchanged. Sources: 
+153|. Word timings: 
+154|Spoken meanings
+155|Pashto: Omar Khatab, translation of Qiyamuddin Kashaf. Persian and English: QuranEnc.com. Urdu: Shamshad Ali Khan. Sources: 
+156|Written meanings
+157|Pashto and English: Rowwad Translation Center. Dari: Mawlawi Muhammad Anwar Badakhshani. Urdu: Fateh Muhammad Jalandhry. Sources: 
+158|Tafsir
+159|Al-Mukhtasar fi at-Tafsir, Tafsir Center for Quranic Studies. In Urdu, Tafsir Ibn Kathir. Sources: 
+160|Word by word
+161|The Pashto meanings and the dictionary of English words were prepared by Claude and have not yet been reviewed by a scholar. Persian, Urdu and English: 
+162|Voice of the guide
+163|This voice is made by a computer, not a person. Pashto: 
+164|. English: 
+165|. The text was written by Claude.
+166|Sound of the duas
+167|The Arabic duas of Hisn al-Muslim are recited by a person. Source: 
+168|Tajweed lessons
+169|The rules follow Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah. The words are from the teaching recitation of Mahmoud Khalil Al-Husary. Rules compared with: 
+170|Ayah microphone
+171|Recitation is recognised on the phone itself. Tool: 
+172| (MIT). Search text: 
+173|Prayer, wudu and other rulings
+174|From two books of the Hanafi school: Nur al-Idah and Mukhtasar al-Quduri. The lineage is from Sahih al-Bukhari, the Arabic duas from Hisn al-Muslim. The writing and translations were prepared by Claude and have not yet been reviewed by a scholar. For your own case, ask a scholar. Arabic texts: 
+175|Prayer times
+176|Compare them with the times of your own mosque. Tool: 
+177|Fonts
+178|Swipe to turn the page. Tap the name of the surah to find another surah or page.
+179|One ayah
+180|Tap an ayah for its meaning, that ayah alone, recitation from there on, or a bookmark.
+181|In “Listen”, choose a reciter and tap a surah. The heart marks a favourite; the down arrow keeps the surah on your phone so that it plays without internet.
+182|Player
+183|Tap the sound bar at the bottom for the ayah, its meaning, ten seconds back or ahead, repeat, speed and the sleep timer.
+184|Languages
+185|Change the language of the app in Settings: Pashto, Dari, Urdu or English. The language of the meaning can also be chosen separately in “Meaning” and “Sound”.
+186|Meaning of an ayah
+187|“Meaning” has three parts: meaning, word by word, and tafsir.
+188|Reading plan
+189|Choose the number of days. The app shows your part each day and counts the pages you read by itself.
+190|Share
+191|On the meaning page of an ayah, press the share button to send the ayah and its meaning as a picture.
+192|Finding an ayah
+193|Type one or a few words of the ayah in plain letters. Vowel marks and small spelling mistakes do not matter.
+194|On Home, press “Learn tajweed”. Tap a word to hear the reciter say it; “Say it after me” leaves you time to repeat.
+195|Press the microphone and recite, or hold it to a recitation. The app opens that ayah.
+196|Under the eye button, choose the page colour, brightness and large writing.
+197|Hearing instead of reading
+198|The speaker button reads that part aloud. “Hear all” reads the whole topic from start to end.
+199|Chosen ayahs
+200|Press “Select” and tap one or more ayahs. Hold an ayah to choose everything from the last chosen one up to it.
+201|Without internet
+202|Reading, meanings, prayer and duas also work without internet after the first time. Sound needs internet unless you have kept the surah on your phone.
+203|Automatic
+204|Calm by day, dark by night
+205|Calm
+206|Cream paper, soft colours
+207|Original
+208|The bright colours of the book
+209|Night
+210|Black page
+211|Page colour
+212|Size of the writing
+213|Whole page
+214|Large writing
+215|Brightness
+216|Reminder to rest the eyes
+217|Every 20 minutes: look into the distance for 20 seconds
+218|Are your eyes tired? Look into the distance for 20 seconds.
+219|Select
+220|Meaning
+221|Sound
+222|This ayah
+223|From here
+224|Clear
+225|There is no ayah on this page
+226|The Quran did not load. 
+227|Surah {0} is on your phone. You can now listen without internet.
+228|There is no space left on the phone.
+229|The surah did not download. Check the internet and try again.
+230|Removed from the phone
+231|Al-Mulk
+232|Before sleep
+233|Ya-Sin
+234|Heart of the Quran
+235|Al-Kahf
+236|On Friday
+237|Ar-Rahman
+238|The favours of your Lord
+239|Al-Waqi‘ah
+240|Remembering the Last Day
+241|Start listening
+242|Open the player
+243|Reciters
+244|All
+245|Ayat al-Kursi
+246|After every prayer
+247|The last three surahs
+248|The three Quls
+249|Juz ‘Amma
+250|The whole Quran
+251|Whole Quran
+252|From start to end
+253|Search a surah
+254|Reciter
+255|How do you want to listen?
+256|Shortcuts
+257|All surahs
+258|Favourites
+259|On the phone
+260|Which surahs
+261|Way of listening
+262|Language of the meaning
+263|Voice of the meaning: 
+264|Removed from favourites
+265|Added to favourites
+266|Sound kept on the phone: {0}. Below are the surahs you have in the voice of the chosen reciter.
+267|Press the down arrow beside a surah to hear it without internet too.
+268|{0} ayahs
+269|No favourites yet. Press the heart beside a surah.
+270|No surah is kept yet.
+271|This surah was not found.
+272|Remove surah {0} from favourites
+273|Add surah {0} to favourites
+274|Remove surah {0} from the phone
+275|Keep surah {0} on the phone
+276|Now playing
+277|Paused
+278|Begin with Al-Fatihah
+279|Reciter: 
+280|{0}, {1}{2}
+281|, word by word
+282|Sample of {0}
+283|Sample: Al-Fatihah
+284|Sample
+285|Style of recitation
+286|Endless
+287|Place in the recitation
+288|This surah is already on your phone.
+289|10 seconds back
+290|Previous ayah
+291|Next ayah
+292|10 seconds ahead
+293|Repeat
+294|Speed
+295|Sleep timer
+296|Other
+297|See it in the mushaf
+298|Stop the recitation
+299|Remove from favourites
+300|Add to favourites
+301|Keep the surah on the phone
+302|Off
+303|End of surah
+304|{0} min
+305|Choose
+306|Times for each ayah
+307|Repeat each ayah
+308|Times for the whole part
+309|Repeat the whole part
+310|Go on to the next surah
+311|When a surah comes to its end
+312|Sleep timer, in minutes
+313|Done
+314|{0} times
+315|What would you like to hear?
+316|On from this page
+317|Page {0} and after
+318|Only this page
+319|Whole surah
+320|Whole juz
+321|From one ayah to another
+322|Surah
+323|From ayah
+324|To ayah
+325|Play these ayahs
+326|How?
+327|Repeat, speed and sleep timer
+328|All surahs, favourites and saved
+329|The language of the meaning can also be changed separately in “Meaning” and “Sound”.
+330|Muharram
+331|Safar
+332|Rabi‘ al-Awwal
+333|Rabi‘ al-Thani
+334|Jumada al-Ula
+335|Jumada al-Akhirah
+336|Rajab
+337|Sha‘ban
+338|Ramadan
+339|Shawwal
+340|Dhul-Qa‘dah
+341|Dhul-Hijjah
+342|Hamal
+343|Sawr
+344|Jawza
+345|Saratan
+346|Asad
+347|Sunbula
+348|Mizan
+349|Aqrab
+350|Qaws
+351|Jadi
+352|Dalw
+353|Hut
+354|Congratulations! You have completed the Quran. May Allah accept it.
+355|Well done! Today’s part is complete.
+356|Make a reading plan
+357|A few pages a day, and the Quran is completed
+358|Quran completed
+359|Today’s part is done
+360|Today: page {0} to {1}
+361|{0}% of the Quran
+362|{0} days in a row
+363|Read more
+364|Your plan is ready. Begin today.
+365|{0} pages a day
+366|Choose in how many days you want to complete the Quran. The app shows your part each day and counts the pages you read by itself.
+367|In how many days?
+368|Days
+369|From where?
+370|From page {0}
+371|From where
+372|Start the plan
+373|{1} of {0} pages read
+374|May Allah accept it.
+375|Today’s part is done. Tomorrow you will see the next one.
+376|{0} days left, {1} pages a day
+377|Up to which page have you read?
+378|One page less
+379|One page more
+380|New plan
+381|Ayah of the day
+382|Making the picture…
+383|The picture could not be made. Please try again.
+384|Share the ayah
+385|Share
+386|Save the picture
+387|Text copied
+388|Copy the text
+389|Ayah {0}, juz {1}, page {2}
+390|The meaning did not load. Check the internet and try again.
+391|Show the whole ayah
+392|Fold the ayah
+393|The text that is read in the recording
+394|The text did not load.
+395|Translation: Rowwad Translation Center (Pashto 1.0.1). From QuranEnc.com, unchanged.
+396|Dari translation: Mawlawi Muhammad Anwar Badakhshani. From QuranEnc.com, unchanged. The voice reads the Persian translation of IslamHouse.
+397|Urdu translation: Fateh Muhammad Jalandhry. From Tanzil.net. Shamshad Ali Khan reads this same translation.
+398|English translation: Rowwad Translation Center (1.0.21). From QuranEnc.com, unchanged.
+399|The word-by-word meaning was prepared by Claude and has not yet been reviewed by a scholar. For what the ayah says, rely on the translation and the tafsir.
+400|Word-by-word meaning: QuranWBW.com. For what the ayah says, rely on the translation and the tafsir.
+401|Al-Mukhtasar fi Tafsir al-Quran al-Karim, Pashto translation 1.0.0, Tafsir Center for Quranic Studies. From QuranEnc.com, unchanged.
+402|Al-Mukhtasar fi Tafsir al-Quran al-Karim, Persian translation, Tafsir Center for Quranic Studies.
+403|Tafsir Ibn Kathir, Urdu translation.
+404|Al-Mukhtasar fi Tafsir al-Quran al-Karim, English translation, Tafsir Center for Quranic Studies.
+405|In this mushaf the ayah numbers of Al-Fatihah begin at “Alhamdu lillah”. Here “Bismillah” is counted as the first ayah, because the translation and tafsir are divided that way.
+406|There is no word-by-word meaning of this ayah in this language.
+407|There is no tafsir for this ayah.
+408|This tafsir covers several ayahs together and begins at ayah {0}.
+409|The tafsir did not load. Check the internet.
+410|Notes
+411|Note 
+412|Tap any English word to see its meaning in Pashto and Dari.
+413|English translation: Rowwad Translation Center (1.0.21). From QuranEnc.com, unchanged. The Pashto and Dari word meanings were written by Claude and have not yet been reviewed by a scholar.
+414|noun
+415|verb
+416|adjective
+417|adverb
+418|pronoun
+419|preposition
+420|conjunction
+421|determiner
+422|number
+423|interjection
+424|past form
+425|-ing form
+426|he/she form
+427|plural
+428|comparative
+429|superlative
+430|possessive
+431|The dictionary did not load. Check the internet and try again.
+432|This word is not in the dictionary yet.
+433|It appears only here in the whole translation.
+434|{0} times in the whole translation.
+435|Also here:
+436|Hear the word
+437|, from 
+438|
+439|Close the word
+440|This phone has no English voice.
+441|Meaning
+442|Some sounds did not load. Check the internet.
+443|Now you say it
+445|Searching the ayahs…
+446|Show more
+447|Ayahs: {0}
+448|Ayahs: more than 400
+449|This browser does not allow the microphone. Open the app in Chrome or Safari.
+450|Press the microphone and recite, or hold it to a recitation. The app will open that ayah.
+451|Recitation microphone
+452|Downloads 32 MB once. After that it works without internet, and the sound never leaves the phone.
+453|At once, no download
+454|Also understands the name of a surah. The sound goes to the browser’s speech service.
+455|Stop
+456|Say the name of a surah
+457|Found it: 
+458|The microphone is not allowed. Allow it in the browser settings, then try again.
+459|No microphone was found.
+460|The microphone did not start. Check the internet and try again.
+461|Preparing the microphone…
+462|Downloading: {0}%
+463|Listening… please recite
+464|A few words of the ayah are enough
+465|These words occur in several places. Recite a little more, or choose one:
+466|I cannot hear anything. Hold the phone closer.
+467|Which one?
+468|Not found. Please recite it again
+469|I did not hear anything
+470|Recite again
+471|Listening… recite an ayah or say the name of a surah
+472|Prayer and wudu
+473|Duas and dhikr
+474|Prayer or duas
+475|This part needs the internet once.
+476|Loading…
+477|App
+478|Look, text, brightness
+479|A part every day
+480|Short guide
+481|Key to the tajweed colours
+482|At the end of the mushaf
+483|Stopping signs
+484|And the quarters of a juz
+485|Where everything comes from
+486|What stays on your phone
+487|This part did not load. Check the internet and try again.
+488|Hear all
+489|In the reciter’s voice
+490|Arabic, and the meaning of the ayahs
+491|Parts
+492|Word-by-word meaning
+493|Source: {0}. The text was prepared by Claude and has not yet been reviewed by a scholar. 
+494|This is the narration of Hafs. It is best to correct your tajweed with a teacher.
+495|It follows the Hanafi school. For your own case, ask a scholar.
+496|, then 
+497|See it in the Quran
+498|Surah {0}, ayah {1}{2}
+499| to 
+500|The ayah did not load. Check the internet.
+501|Kabul
+502|Kandahar
+503|Herat
+504|Mazar-i-Sharif
+505|Jalalabad
+506|Khost
+507|Ghazni
+508|Kunduz
+509|Lashkargah
+510|Pul-i-Khumri
+511|Gardez
+512|Farah
+513|Sheberghan
+514|Maymana
+515|Taloqan
+516|Fayzabad
+517|Bamyan
+518|Chaghcharan
+519|Asadabad
+520|Mihtarlam
+521|Mahmud-i-Raqi
+522|Charikar
+523|Bazarak
+524|Maidan Shahr
+525|Pul-i-Alam
+526|Sharana
+527|Qalat
+528|Tarinkot
+529|Nili
+530|Qala-i-Naw
+531|Aybak
+532|Zaranj
+533|Parun
+534|Peshawar
+535|Quetta
+536|Karachi
+537|Islamabad
+538|Makkah
+539|Madinah
+540|Riyadh
+541|Dubai
+542|Doha
+543|Istanbul
+544|Tehran
+545|Mashhad
+546|London
+547|Hamburg
+548|Frankfurt
+549|Vienna
+550|Stockholm
+551|Sacramento
+552|Fremont
+553|Los Angeles
+554|New York
+555|Washington
+556|Toronto
+557|Sydney
+558|Melbourne
+559|Karachi (Afghanistan, Pakistan)
+560|Muslim World League
+561|Umm al-Qura (Saudi Arabia)
+562|North America (ISNA)
+563|Turkey
+564|My place
+565|Fajr
+566|Sunrise
+567|Dhuhr
+568|Asr
+569|Maghrib
+570|Isha
+571|{0} hours
+572|1 hour
+573|1 minute
+574| and 
+575|Choose your city
+576|Next: 
+577|in {0}, {1}
+578|City
+579|Choose a city…
+580|This phone cannot show its location
+581|Finding your place…
+582|Your place was not found. Choose a city from the list.
+583|Use my location
+584|Choose your city, and the times of each day will be shown here and on Home. Your place is kept on this phone only.
+585|Last third of the night (tahajjud)
+586|in {0}
+587|The times did not load. Check the internet.
+588|Method of calculation
+589|Time of Asr
+590|Hanafi
+591|One shadow length
+592|These times are calculated from the sun and may differ from your mosque by some minutes. When fasting, follow the time of your mosque.
+593|Choose your city or press the location button.
+594|Direction of the qibla, {0} degrees from north
+595|North
+596|South
+597|East
+598|West
+599|You are facing the qibla
+600|Turn {0} degrees to the {1}
+601|right
+602|left
+603|The compass was not allowed
+604|Hold the phone flat
+605|This device has no compass. Use the degrees from north.
+606|The compass did not start
+607|{0}: the qibla is {1} degrees clockwise from north.
+608|Turn on the compass
+609|Hold the phone flat, away from iron, magnets and cars. A phone compass is sometimes wrong, so also look at the mihrab of a mosque or the direction of the sun.
+610|It did not load. Check the internet.
+611|Glory be to Allah
+612|All praise is for Allah
+613|Allah is the Greatest
+614|There is no god worthy of worship except Allah
+615|I seek forgiveness from Allah
+616|O Allah, send blessings upon Muhammad
+617|of {0}, completed {1} times
+618|Dhikr
+619|Count
+620|How many
+621|No limit
+622|Start over
+623|You must stop.
+624|Stopping is better.
+625|Both stopping and going on are allowed.
+626|Going on is better.
+627|Going on is better. If you run out of breath, you may stop.
+629|Do not stop.
+631|Stop.
+632|They come in pairs. Stop at only one of the two places.
+633|End of the ayah. Stop.
+634|All the signs, in the mushaf
+635|Well done!
+636|A good try
+637|{0} of {1} right
+638|Test again
+639|Test
+640|Correct
+641|Right answer: 
+642|Result
+643|Next question
+644|Where does this letter come from?
+645|Which letter did you hear?
+646|Which madd is this?
+647|Which sign is this?
+648|Which rule is this?
+649|Five short questions. See how much you have learned.
+650|Start
+651|One lesson a day is enough. Listen, say it after, then test yourself. If you can, read with a teacher too.
+652|Say it after me
+653|The reciter says it, then it is your turn
+654|Next lesson: 
+655|All lessons
+656|Opening the Quran
+657|Sound and reciter
+658|Repeat, speed and sleep
+659|Choose a reciter
+660|Recite an ayah
+661|Back
+662|Another surah or page
+663|Comfort for the eyes: colour, brightness, size
+664|Bookmark this page
+665|Pages of the Quran
+666|Chosen ayah
+667|Close
+668|Choosing ayahs
+669|End choosing
+670|Main buttons
+671|Next part
+672|Previous part
+673|Topic
+674|Parts of the meaning
+675|Meaning of the word
+676|Notice

@@ -27,6 +27,7 @@ READ
 LEARN
 • Prayer and wudu step by step, with pictures (Hanafi)
 • Twelve short tajweed lessons with a teacher's voice
+• Every guide read aloud in English, Dari and Urdu
 • Daily duas, the 99 Names, the Prophet's lineage and life
 • Prayer times, qibla and tasbih
 

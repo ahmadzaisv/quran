@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#2a1638"/>
+<g transform="translate(256 256)">
+<g fill="none" stroke="#c9af4c" stroke-width="7" opacity=".38"><rect x="-172" y="-172" width="344" height="344"/><rect x="-172" y="-172" width="344" height="344" transform="rotate(45)"/></g>
+<g fill="#6a1620"><rect x="-136" y="-136" width="272" height="272"/><rect x="-136" y="-136" width="272" height="272" transform="rotate(45)"/></g>
+<g fill="none" stroke="#c9af4c" stroke-width="9" stroke-linejoin="round"><path d="M0-192L56-136H136V-56L192 0 136 56V136H56L0 192-56 136H-136V56L-192 0-136-56V-136H-56z"/></g>
+<path d="M0-52C-26-74-66-80-104-78V58C-66 56-26 62 0 84 26 62 66 56 104 58V-78C66-80 26-74 0-52z" fill="#fffefb"/>
+<path d="M0-52V84" stroke="#2a1638" stroke-width="7"/>
+<g stroke-width="8" stroke-linecap="round" fill="none"><path d="M-82-44C-60-44-40-40-22-30" stroke="#0f9a5a"/><path d="M-82-14C-60-14-40-10-22 0" stroke="#d8432f"/><path d="M-82 16C-60 16-40 20-22 30" stroke="#2b8fd6"/><path d="M82-44C60-44 40-40 22-30" stroke="#c2187a"/><path d="M82-14C60-14 40-10 22 0" stroke="#2a1638"/><path d="M82 16C60 16 40 20 22 30" stroke="#0f9a5a"/></g>
+</g></svg>
