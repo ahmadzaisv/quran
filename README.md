@@ -1,14 +1,25 @@
-# رنګه تجویدي قرآن کریم
+# رنګه تجویدي قرآن کریم · Tajweed Quran
 
-د ۱۶ کرښو رنګه تجویدي مصحف، د شلو قاریانو روان تلاوت، پښتو معنا په غږ، ټکی په ټکی معنا، تشریح او انګلیسي معنا. ورسره لمونځ، اودس، د رسول الله ﷺ نسب، دعاګانې، د لمانځه وختونه، قبله او تسبیح.
+د ۱۶ کرښو رنګه تجویدي مصحف، شل قاریان، او معنا په څلورو ژبو: پښتو، دري، اردو او انګلیسي، په لیک او په غږ. ورسره تشریح، ټکی په ټکی معنا، لمونځ، اودس، تجوید، دعاګانې، د لمانځه وختونه، قبله، تسبیح او د ختم پلان.
 
-A 16-line colour-coded tajweed mushaf in the browser: 20 reciters, spoken Pashto meaning, word-by-word Pashto, short tafsir and English with a Pashto and Dari dictionary under every word, plus prayer and wudu step by step (Hanafi), the Prophet's lineage, supplications, prayer times, qibla and a tasbih counter, all in Pashto. It can be added to a phone's home screen, and reading works offline after the first visit.
+A 16-line colour-coded tajweed mushaf for the browser and the phone. The whole app is in four languages: Pashto, Dari, Urdu and English.
+
+- **Listen:** 20 reciters, whole surahs without a break, the spoken meaning after each ayah in any of the four languages, favourites, repeat, speed, sleep timer, and surahs kept on the phone for listening without internet.
+- **Read:** meaning, word by word and tafsir in four languages, a reading plan, an ayah for each day, sharing an ayah as a picture.
+- **Learn:** prayer and wudu step by step (Hanafi), twelve tajweed lessons, the Prophet's lineage, supplications, prayer times and qibla.
+
+No accounts, no ads, no tracking: [privacy](https://ahmadzaisv.github.io/quran/privacy.html).
 
 ## Sources and credits
 
 - **Recitations:** the reciters named in the app, streamed unchanged. Reading straight on plays whole surahs from [mp3quran.net](https://mp3quran.net) (with its ayah timings) or, if that fails, [quran.com](https://quran.com) / quranicaudio.com. Single ayahs come from [everyayah.com](https://everyayah.com), with the [Maqra](https://github.com/Abdalla-Eldoumani/maqra) mirror as a second address. For listening and study, not for sale.
 - **Pashto narration** (guides, prayer, wudu, lineage, lessons; `audio/`): a computer voice made with [ElevenLabs](https://elevenlabs.io) (eleven_v4, voice "NK Pashto"), text by Claude. Not for commercial use.
 - **Spoken duas:** the Arabic of the Hisn al-Muslim duas is read by a person and streamed unchanged from [hisnmuslim.com](https://www.hisnmuslim.com).
+- **English narration** of the guides: a computer voice made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), text by Claude.
+- **Spoken meanings:** English (Rowwad) and Persian (IslamHouse) recordings from [QuranEnc.com](https://quranenc.com); Urdu read by Shamshad Ali Khan (translation of Fateh Muhammad Jalandhry) from [everyayah.com](https://everyayah.com). Streamed unchanged.
+- **Written Dari, Persian and Urdu meanings:** Mawlawi Muhammad Anwar Badakhshani (Dari) and IslamHouse / Rowwad (Persian) from [QuranEnc.com](https://quranenc.com); Fateh Muhammad Jalandhry (Urdu) from [Tanzil.net](https://tanzil.net); all by way of [quran-api](https://github.com/fawazahmed0/quran-api), unchanged.
+- **Tafsir:** Al-Mukhtasar in English and Persian (Tafsir Center for Quranic Studies) and Tafsir Ibn Kathir in Urdu, by way of [tafsir_api](https://github.com/spa5k/tafsir_api) and [Quran-Data-JSON](https://github.com/meibassam/Quran-Data-JSON).
+- **Word by word in English, Urdu and Persian:** [QuranWBW.com](https://quranwbw.com), as published by [QUL](https://qul.tarteel.ai).
 - **Pictures:** drawn for this app, people without faces.
 - **Finding an ayah by voice:** [Tilawa](https://github.com/yazinsai/tilawa) (c) 2026 yazinsai, MIT, with [ONNX Runtime](https://onnxruntime.ai) (MIT). The model is fetched once from tilawa.dev and runs on the phone; no audio leaves it. Telemetry is not included.
 - **Search text:** [Tanzil.net](https://tanzil.net) simple text, unchanged.
@@ -18,6 +29,6 @@ A 16-line colour-coded tajweed mushaf in the browser: 20 reciters, spoken Pashto
 - **Word times:** [cpfair/quran-align](https://github.com/cpfair/quran-align), CC BY 4.0.
 - **English dictionary:** a tap on any word of the English translation or its notes shows its Pashto and Dari meaning, a short remark and other ayahs with the same word (5,679 entries). Written by Claude and not yet checked by a scholar.
 - **Word-by-word Pashto:** prepared by Claude and not yet checked by a scholar. For the meaning of an ayah, rely on the written translation and tafsir.
-- **Prayer, wudu and related rulings:** written in Pashto by Claude from two Hanafi texts, *Nur al-Idah* (al-Shurunbulali) and *Mukhtasar al-Quduri*, as published by [OpenITI](https://github.com/OpenITI). The Prophet's lineage: *Sahih al-Bukhari*. Arabic of the supplications: *Hisn al-Muslim* ([data](https://github.com/wafaaelmaandy/Hisn-Muslim-Json)). Not yet checked by a scholar.
+- **Prayer, wudu and related rulings:** written by Claude in Pashto, and translated by Claude into Dari, Urdu and English, from two Hanafi texts, *Nur al-Idah* (al-Shurunbulali) and *Mukhtasar al-Quduri*, as published by [OpenITI](https://github.com/OpenITI). The Prophet's lineage: *Sahih al-Bukhari*. Arabic of the supplications: *Hisn al-Muslim* ([data](https://github.com/wafaaelmaandy/Hisn-Muslim-Json)). Not yet checked by a scholar.
 - **Prayer times and qibla:** [adhan-js](https://github.com/batoulapps/adhan-js), MIT.
-- **Fonts:** Vazirmatn (`fonts/OFL.txt`) and Amiri (`fonts/OFL-Amiri.txt`), SIL Open Font License.
+- **Fonts:** Vazirmatn (`fonts/OFL.txt`), Amiri (`fonts/OFL-Amiri.txt`) and Noto Nastaliq Urdu (`fonts/OFL-Nastaliq.txt`), SIL Open Font License.
