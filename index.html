@@ -1164,6 +1164,7 @@ function sources(){
     ['تلاوتونه','د نوموړو قاریانو تلاوتونه بې له بدلون د ',link('https://mp3quran.net','mp3quran.net'),'، ',link('https://quran.com','quran.com'),' او ',link('https://everyayah.com/','everyayah.com'),' څخه غږېږي. یوازې د اورېدو او زده کړې لپاره، نه د سوداګرۍ. د کلمو وختونه: ',link('https://github.com/cpfair/quran-align','quran-align'),' (CC BY 4.0).'],
     ['د پښتو معنا غږ','عمر خطاب (Omar Khatab)، د قیام الدین کشاف ژباړه. سرچینه: ',link('https://kabirstori.com/quran-sharif-pa-pakhto/','kabirstori.com'),' او ',link('https://pushtodictionary.com','Pushto Dictionary'),'.'],
     ['لیکلې معنا','د رواد الترجمة مرکز او المختصر في التفسیر، له ',link('https://quranenc.com','QuranEnc.com'),' څخه. ټکی په ټکی معنا او د انګلیسي کلمو پښتو او دري قاموس Claude برابر کړي او لا کوم عالم نه دي کتلي.'],
+    ['د پښتو لارښود غږ','دا غږ د کمپیوټر جوړ دی، د کوم انسان نه دی: د ',link('https://elevenlabs.io','ElevenLabs'),' په وسیله، د «NK Pashto» غږ. متن یې Claude لیکلی. یوازې د زده کړې لپاره، نه د سوداګرۍ.'],
     ['د دعاګانو غږ','د حصن المسلم د عربي دعاګانو غږ د یوه انسان دی، له ',link('https://www.hisnmuslim.com','hisnmuslim.com'),' څخه.'],
     ['د تجوید درسونه','قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې، د ',link('https://tajweed.quranpedia.net','quranpedia.net'),' له قاعدو سره پرتله شوې. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه.'],
     ['د آیت مایک','تلاوت پر خپله ټلیفون پېژندل کېږي، د ',link('https://github.com/yazinsai/tilawa','Tilawa'),' په وسیله (MIT). دا وسیله د لومړي ځل لپاره له tilawa.dev څخه راکښته کېږي. د لټون متن: ',link('https://tanzil.net','Tanzil.net'),'.'],
@@ -1378,7 +1379,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&onWord){e.stopImmediatePropa
 
 // Hearing instead of reading: any card, or a whole topic from top to bottom. Arabic and the Quran are recordings of people;
 // Pashto comes from the recorded narration in data/voice.json, when it is there.
-let PACK=null;const voiceReady=load('data/voice-302a619a.json').then(o=>{PACK=o},()=>{});
+let PACK=null;const voiceReady=load('data/voice-3871813a.json').then(o=>{PACK=o},()=>{});
 // a natural Pashto voice that the phone or browser itself has (never the mechanical ones)
 const natural=()=>{try{return speechSynthesis.getVoices().find(v=>/^ps/i.test(v.lang)&&/natural|neural|online|premium|enhanced/i.test(v.name))}catch(e){}};
 try{speechSynthesis.getVoices()}catch(e){}

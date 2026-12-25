@@ -7,6 +7,7 @@ A 16-line colour-coded tajweed mushaf in the browser: 20 reciters, spoken Pashto
 ## Sources and credits
 
 - **Recitations:** the reciters named in the app, streamed unchanged. Reading straight on plays whole surahs from [mp3quran.net](https://mp3quran.net) (with its ayah timings) or, if that fails, [quran.com](https://quran.com) / quranicaudio.com. Single ayahs come from [everyayah.com](https://everyayah.com), with the [Maqra](https://github.com/Abdalla-Eldoumani/maqra) mirror as a second address. For listening and study, not for sale.
+- **Pashto narration** (guides, prayer, wudu, lineage, lessons; `audio/`): a computer voice made with [ElevenLabs](https://elevenlabs.io) (eleven_v4, voice "NK Pashto"), text by Claude. Not for commercial use.
 - **Spoken duas:** the Arabic of the Hisn al-Muslim duas is read by a person and streamed unchanged from [hisnmuslim.com](https://www.hisnmuslim.com).
 - **Pictures:** drawn for this app, people without faces.
 - **Finding an ayah by voice:** [Tilawa](https://github.com/yazinsai/tilawa) (c) 2026 yazinsai, MIT, with [ONNX Runtime](https://onnxruntime.ai) (MIT). The model is fetched once from tilawa.dev and runs on the phone; no audio leaves it. Telemetry is not included.
