@@ -1,0 +1,17 @@
+node_modules/
+www/
+web/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.*
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.DS_Store

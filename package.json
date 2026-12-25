@@ -1,0 +1,23 @@
+{
+  "name": "tajweed-quran",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The phone app around the web app on the gh-pages branch",
+  "license": "UNLICENSED",
+  "scripts": {
+    "www": "node www.mjs",
+    "sync": "node www.mjs && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capgo/capacitor-media-session": "^9.0.4"
+  }
+}
