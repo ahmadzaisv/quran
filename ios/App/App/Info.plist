@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CAPACITOR_DEBUG</key>
-	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -22,45 +20,15 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>CFBundleLocalizations</key>
-	<array><string>ps</string><string>fa</string><string>ur</string><string>en</string></array>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Recite an ayah and the app finds it. The sound is recognised on your phone and is not sent anywhere.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Say the name of a surah or an ayah and the app opens it.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used on your phone only, to work out prayer times and the direction of the qibla.</string>
-	<key>NSMotionUsageDescription</key>
-	<string>Used to turn the qibla compass.</string>
-	<key>UIBackgroundModes</key>
-	<array><string>audio</string></array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
-    <false/>
-    <key>UISceneConfigurations</key>
-    <dict>
-      <key>UIWindowSceneSessionRoleApplication</key>
-      <array>
-        <dict>
-            <key>UISceneConfigurationName</key>
-            <string>Default Configuration</string>
-            <key>UISceneDelegateClassName</key>
-            <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
-            <key>UISceneStoryboardFile</key>
-            <string>Main</string>
-        </dict>
-      </array>
-    </dict>
+		<false/>
 	</dict>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
-	<key>UIMainStoryboardFile</key>
-	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>arm64</string>
@@ -80,5 +48,19 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>CFBundleLocalizations</key>
+	<array><string>ps</string><string>fa</string><string>ur</string><string>en</string></array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Recite an ayah and the app finds it. The sound is recognised on your phone and is not sent anywhere.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Say the name of a surah or an ayah and the app opens it.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Used on your phone only, to work out prayer times and the direction of the qibla.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Used to turn the qibla compass.</string>
+	<key>UIBackgroundModes</key>
+	<array><string>audio</string></array>
 </dict>
 </plist>
