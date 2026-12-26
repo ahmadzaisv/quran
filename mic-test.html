@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>mic test</title><pre id=o>starting</pre><script type=module>
+const o=document.getElementById('o'),say=t=>o.textContent+='\n'+t;
+import * as m from './js/listen-05ad20de.js';
+const H='https://huggingface.co/datasets/maqra-project/mishari-alafasy-128kbps/resolve/main/';
+try{
+ let last=0;await m.loadStrict(new URL('js/ort/',location.href).href,p=>{if(p-last>.24){last=p;say('load '+p.toFixed(2))}});say('loaded '+(await m.strictReady()));
+ const ctx=new OfflineAudioContext(1,16000,16000),get=async c=>(await ctx.decodeAudioData(await(await fetch(H+c+'.mp3')).arrayBuffer())).getChannelData(0);
+ const run=async(name,from,to,files,cut)=>{const s=await m.recite(from,to);let words=[],mist=[],t0=performance.now(),dur=0;const take=l=>{for(const e of l){if(e.type==='position'&&e.state==='locked'&&e.observed[0]){const w=e.observed[0].word;words.push(w.surah+':'+w.ayah+':'+w.word)}if(e.type==='checker'&&e.state!=='suspected')mist.push(e.state+' '+e.errorClass+' '+e.location.surah+':'+e.location.ayah+':'+e.location.word)}};
+  for(const f of files){let x=await get(f);if(cut&&cut[f])x=Float32Array.from([...x.slice(0,cut[f][0]*16000),...x.slice(cut[f][1]*16000)]);dur+=x.length/16000;for(let i=0;i<x.length;i+=4096)take(await s.pushAudio(x.slice(i,i+4096),16000))}
+  take(await s.end());say(name+' | '+dur.toFixed(1)+'s in '+((performance.now()-t0)/1000).toFixed(1)+'s | '+[...new Set(words)].length+' words, last '+words.at(-1)+' | '+(mist.join('; ')||'no mistakes'))};
+ await run('A whole 112',[112,1],[112,4],['112001','112002','112003','112004']);
+ await run('B 112 without ayah 2',[112,1],[112,4],['112001','112003','112004']);
+ await run('C 78:1-8 whole',[78,1],[78,8],['078001','078002','078003','078004','078005','078006','078007','078008']);
+ await run('D 78:1-8 without 6',[78,1],[78,8],['078001','078002','078003','078004','078005','078007','078008']);
+ await run('E 67:1-2, another ayah in place of 2',[67,1],[67,3],['067001','067004','067003']);
+ await run('F 2:255 with a hole of 2 s',[2,255],[2,256],['002255','002256'],{'002255':[9,11]});
+ say('END')
+}catch(e){say('ERR '+e.message)}
+</script>
