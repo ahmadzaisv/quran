@@ -6,12 +6,17 @@ A 16-line colour-coded tajweed mushaf for the browser and the phone. The whole a
 
 - **Listen:** 20 reciters, whole surahs without a break, the spoken meaning after each ayah in any of the four languages, favourites, repeat, speed, sleep timer, and surahs kept on the phone for listening without internet.
 - **Read:** meaning, word by word and tafsir in four languages, a reading plan, an ayah for each day, sharing an ayah as a picture.
+- **Editions of other countries:** the Madinah (Hafs), Warsh, Qalun, Duri and Shubah mushafs of the King Fahd Complex, each with reciters of the same reading and the mark on the ayah that is read.
+- **59 more languages** for the written meaning, a Quran radio, a Hijri calendar, a prayer tracker and a zakat calculator.
 - **Learn:** prayer and wudu step by step (Hanafi), twelve tajweed lessons, the Prophet's lineage, supplications, prayer times and qibla.
 
 No accounts, no ads, no tracking: [privacy](https://ahmadzaisv.github.io/quran/privacy.html).
 
 ## Sources and credits
 
+- **Mushafs of other countries:** pages of the [King Fahd Glorious Quran Printing Complex](https://qurancomplex.gov.sa), which allows free digital publishing; outlines and ayah places by way of [quran-svg](https://github.com/quran-ws/quran-svg) (CC BY 4.0), packed smaller for the phone with the shapes kept; ayah counts compared with [quran-data-kfgqpc](https://github.com/thetruetruth/quran-data-kfgqpc). The files are `data/ed/<edition>/<page>.gz`.
+- **Meanings in 59 more languages:** unchanged, by way of [quran-api](https://github.com/fawazahmed0/quran-api), mostly from [QuranEnc.com](https://quranenc.com) and [Tanzil.net](https://tanzil.net); the translator and the source stand under each text. The files are `data/tr/<language>/<part>.json`.
+- **Radio:** the stations of [mp3quran.net](https://mp3quran.net).
 - **Recitations:** the reciters named in the app, streamed unchanged. Reading straight on plays whole surahs from [mp3quran.net](https://mp3quran.net) (with its ayah timings) or, if that fails, [quran.com](https://quran.com) / quranicaudio.com. Single ayahs come from [everyayah.com](https://everyayah.com), with the [Maqra](https://github.com/Abdalla-Eldoumani/maqra) mirror as a second address. For listening and study, not for sale.
 - **Pashto narration** (guides, prayer, wudu, lineage, lessons; `audio/`): a computer voice made with [ElevenLabs](https://elevenlabs.io) (eleven_v4, voice "NK Pashto"), text by Claude. Not for commercial use.
 - **Spoken duas:** the Arabic of the Hisn al-Muslim duas is read by a person and streamed unchanged from [hisnmuslim.com](https://www.hisnmuslim.com).
