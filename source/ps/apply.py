@@ -103,6 +103,20 @@ for q,r in enumerate(rows):
     s=S[q];n=s and not re.search(r'(?<!\S)(?:عن|سمعت|سمع) (?!النبي|رسول|نبي)',t[len(t)-len(s[2]):]) and s[2] or None
     put(q,f'له {s[0]} {G_[s[1]]} څخه هم د مخکیني حدیث په څېر روایت شوی دی.' if n is not None and s else 'دا حدیث له یوه بل سند سره هم د مخکیني حدیث په څېر روایت شوی دی.')
 n2=len(OUT)
+# every hadith that took its Pashto from HadeethEnc takes ours now (enc/*.txt); some have a story or another wording and so a text of their own (enc-rows.txt)
+import enct
+ENC=enct.done();ENX=json.load(open(H+'enc/index.json'))['m'];Q3={(r[0],r[1],r[2]):q for q,r in enumerate(rows)};ERO={}
+for l in open('/home/claude/ps/enc-rows.txt').read().strip().split('\n'):
+    a,t=l.split('|',1);b,k,i=a.split();ERO[Q3[b,int(k),int(i)]]=t.strip()
+for b in ENX:
+    for k in ENX[b]:
+        for i,r in ENX[b][k].items():
+            q=Q3[b,int(k),int(i)]
+            if not r[0] or OUT.get(q,'').startswith('!'):continue
+            if q in ERO:OUT[q]='!'+ERO[q]
+            elif q in OUT:OUT[q]='!'+OUT[q]
+            elif str(r[0]) in ENC:OUT[q]='!'+ENC[str(r[0])]
+            else:MIS.append(('HadeethEnc still',b,k,i,r[0]))
 if MIS and __name__=='__main__':[print('LOOK',x) for x in MIS]
 if __name__=='__main__':
     print('translated',n1,'like the one before',n2-n1,'left out',dict(skip))
@@ -120,7 +134,8 @@ def write():
         own[i]=OUT[Q[tuple(w[0][:3])]].lstrip('!')
     for l in open('slip4.txt').read().strip().split('\n'):i,t=l.split('|',1);own[i]=t.strip()
     own['66518']=own[SL[127][0]]
-    json.dump(own,open(H+'enc/own-ps.json','w'),ensure_ascii=False,separators=(',',':'))
+    for i,t in ENC.items():own.setdefault(i,t)
+    import encown;encown.build(own)
     enc=json.load(open(H+'enc/index.json'))['m'];sizes=collections.Counter((r[0],r[1]) for r in rows);T=collections.defaultdict(dict)
     for q,t in OUT.items():
         r=rows[q]

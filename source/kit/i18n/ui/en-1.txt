@@ -993,3 +993,8 @@
 992|Pashto
 993|In Pashto
 994|Sahih and hasan
+995| (ODbL). The Pashto translation, meanings and lessons were made from the Arabic by Claude (AI) and have not yet been checked by a scholar. Claude also translated the chapter names. Dari translation, explanations and lessons, and the Arabic text of the hadiths by topic: 
+996| (Dari 1.30.0), unchanged.
+997|Meaning and lessons
+998|The translation, meanings and lessons were made from the Arabic by Claude (AI). A scholar has not checked them yet.
+999|Translation, explanation and lessons are from HadeethEnc.com, unchanged. Version: 

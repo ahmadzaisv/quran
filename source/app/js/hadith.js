@@ -1,7 +1,7 @@
 // The six books of hadith: every hadith with its chain, its grade and its translations; search, saved ones, and one for each day.
 // The texts lie in data/h: index.json, <book>/<n>.json for each part, -en and -ur beside it, and s-<book>.json to search in.
-// data/h/<book>/<n>-ps.json is our own Pashto translation from the Arabic, '' where it is not made yet; one that begins with ! goes before that of HadeethEnc.
-// data/h/enc holds what HadeethEnc.com gives in Pashto and Dari: the hadith, its explanation and what is learned from it, letter for letter.
+// data/h/<book>/<n>-ps.json is our own Pashto translation from the Arabic, '' where it is not made yet (a ! before it marks one that the pages by subject have too).
+// data/h/enc holds the hadiths by subject. Pashto: own-ps.json and tell-ps.json, translation, meaning and lessons all our own. Dari: what HadeethEnc.com gives, letter for letter.
 'use strict';
 const HROOT='data/h/',HB=[['bukhari','صحیح البخاري','امام محمد بن اسماعیل البخاري',256,'g','بخاري'],['muslim','صحیح مسلم','امام مسلم بن حجاج النیسابوري',261,'l','مسلم'],['abudawud','سنن ابو داود','امام ابو داود السجستاني',275,'y','ابو داود'],['tirmidhi','جامع الترمذي','امام ابو عیسی الترمذي',279,'p','ترمذي'],['nasai','سنن النسائي','امام احمد بن شعیب النسائي',303,'b','نسائي'],['ibnmajah','سنن ابن ماجه','امام ابن ماجه القزویني',273,'o','ابن ماجه']];
 let hx=null;const hdReady=()=>hx?Promise.resolve(hx):load(HROOT+'index.json').then(o=>{o.by=Object.fromEntries(o.b.map(x=>[x[0],x]));return hx=o});
@@ -22,17 +22,17 @@ async function hdPlace(b,no){
 const hdHere=id=>{const[a,B,k]=id.split('/'),i=hdNear();return i<0?id:`${a}/${B}/${k}/${i}`};
 const hdGo=(b,k,i)=>topic(`+hk/${b}/${k}/${i??''}`,1);
 
-// ---- the Pashto and Dari of HadeethEnc
+// ---- the hadiths by subject, in Pashto (ours) and Dari (HadeethEnc)
 let hEnc=null,encAt=null;const encHas=LANG==='ps'||LANG==='prs',ENC=HROOT+'enc/';
-const encReady=()=>!encHas||hEnc?Promise.resolve(hEnc):encAt??=Promise.all(['index','ar',LANG,...LANG==='ps'?['own-ps']:[]].map(f=>load(ENC+f+'.json'))).then(([x,ar,t,own])=>hEnc={...x,ar,tr:t,own:own||{},no:t=>x.v[LANG][0]},e=>{encAt=null;return null});
+const encReady=()=>!encHas||hEnc?Promise.resolve(hEnc):encAt??=Promise.all(['index','ar',LANG==='ps'?'own-ps':LANG].map(f=>load(ENC+f+'.json'))).then(([x,ar,tr])=>hEnc={...x,ar,tr,no:()=>x.v[LANG][0]},e=>{encAt=null;return null});
 const encOf=(b,k,i)=>{const e=hEnc?.m[b]?.[k]?.[i],id=e&&e[LANG==='ps'?0:1];return id?[id,e[2]]:null};                       // [their number, 1: it holds another wording too, 2: it is the last part of ours]
-const encMore=id=>hdGet(`enc/x-${LANG}-${hEnc.c[id]}`).then(o=>o[id]);
-const encTells=id=>{const box=el('div',{className:'sh_',hidden:true}),b=el('button',{className:'link_ sh_b','aria-expanded':'false',svg:'book',on:async()=>{
+const encMore=id=>LANG==='ps'?hdGet('enc/tell-ps').then(o=>o[id]&&[o[id][0],o[id].slice(1).join('\n')]):hdGet(`enc/x-${LANG}-${hEnc.c[id]}`).then(o=>o[id]);
+const encTells=id=>{if(LANG==='ps'&&!hEnc.tr[id]?.[3])return[];const box=el('div',{className:'sh_',hidden:true}),b=el('button',{className:'link_ sh_b','aria-expanded':'false',svg:'book',on:async()=>{
     if(!box.hidden){box.hidden=true;b.setAttribute('aria-expanded',false);return}
     if(!box.firstChild){box.append(el('p',{className:'none'},'لوستل کېږي…'));box.hidden=false;const x=await encMore(id).catch(()=>null);if(!x){box.replaceChildren();box.hidden=true;return says('شرحه رانغله. انټرنېټ وګورئ.')}
       const L_=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
-      box.replaceChildren(...real([x[0].trim()&&el('h4',{},'شرحه'),...L_(x[0]).map(t=>el('p',{},t)),x[1].trim()&&el('h4',{},'له دې حدیث څخه څه زده کوو؟'),x[1].trim()&&el('ul',{},...L_(x[1]).map(t=>el('li',{},t))),el('small',{className:'from'},el('bdi',{},encBy()))]))}
-    box.hidden=false;b.setAttribute('aria-expanded',true)}});b.append(el('span',{},'شرحه او درسونه'));return[b,box]};
+      box.replaceChildren(...real([LANG!=='ps'&&x[0].trim()&&el('h4',{},'شرحه'),...L_(x[0]).map(t=>el('p',{},t)),x[1].trim()&&el('h4',{},'له دې حدیث څخه څه زده کوو؟'),x[1].trim()&&el('ul',{},...L_(x[1]).map(t=>el('li',{},t))),LANG!=='ps'&&el('small',{className:'from'},el('bdi',{},encBy()))]))}
+    box.hidden=false;b.setAttribute('aria-expanded',true)}});b.append(el('span',{},LANG==='ps'?'معنا او درسونه':'شرحه او درسونه'));return[b,box]};
 const hdOwn=(b,k)=>LANG==='ps'&&hx.own?.ps?.[b]?.[k]?hdGet(`${b}/${k}-ps`).catch(()=>[]):Promise.resolve([]);          // our own Pashto
 const hdHas=(b,k)=>LANG==='ps'&&hx.own?hx.own.ps[b][k]:Object.values(hEnc?.m[b]?.[k]||{}).filter(e=>e[LANG==='ps'?0:1]).length;   // how many of a part are in the reader's language
 const hdHasAll=()=>encHas?HB.reduce((s,[b])=>s+hdKitabs(b).reduce((n,_,k)=>n+hdHas(b,k),0),0):0,hdBy=()=>L('Claude (مصنوعي ځیرکتیا). عالم لا نه ده کتلې.');
@@ -53,14 +53,14 @@ function hdGrade(b,g){ // one word for all of them: when some take it and some d
 const hdMarks=()=>S.hm||[],hdKept=(b,k,i)=>hdMarks().some(x=>x[0]===b&&x[1]===k&&x[2]===i);
 const quoted=t=>t.split(/(«[^«»]*»)/).filter(Boolean).map(x=>x[0]==='«'?el('b',{},x):x);
 function hdCard(b,k,i,h,e,u,o={}){
-  const[no,,pre,main,post,g,rel]=h,name=`${L(hdBook(b)[5])} ${hdNo(no)}`,r=hdGrade(b,g),p_=o.p||'',q=encHas&&p_[0]!=='!'&&encOf(b,k,i),mine=!q&&p_.replace(/^!/,''),T={en:e&&(e[0]?e[0]+' ':'')+e[1],ur:u,[LANG]:LANG==='ps'||LANG==='prs'?q?hEnc.tr[q[0]]?.[0]:mine:LANG==='en'?e&&(e[0]?e[0]+' ':'')+e[1]:u},want_=hdLang(),own=(q||mine)&&want_===LANG,none=encHas&&want_===LANG&&!T[LANG];
+  const[no,,pre,main,post,g,rel]=h,name=`${L(hdBook(b)[5])} ${hdNo(no)}`,r=hdGrade(b,g),p_=o.p||'',eid=encHas&&encOf(b,k,i),q=LANG==='prs'&&eid,mine=!q&&p_.replace(/^!/,''),T={en:e&&(e[0]?e[0]+' ':'')+e[1],ur:u,[LANG]:LANG==='ps'||LANG==='prs'?q?hEnc.tr[q[0]]?.[0]:mine:LANG==='en'?e&&(e[0]?e[0]+' ':'')+e[1]:u},want_=hdLang(),own=(q||mine)&&want_===LANG,none=encHas&&want_===LANG&&!T[LANG];
   const l=want_&&(T[want_]?want_:want_===LANG&&encHas?'':T.en?'en':T.ur?'ur':''),at=h[7]||0,to=h[8]||0,chain=at?(pre||main).slice(0,at).trim():'',body=el('p',{className:'ar',lang:'ar',dir:'rtl'},...pre?[el('span',{className:'sn'},to?pre.slice(at,to):pre),to?pre.slice(to):'',' ',el('b',{},'«'+main.replace(/^«|»$/g,'')+'»'),post&&' '+post].filter(Boolean):to?[el('span',{className:'sn'},main.slice(at,to)),...quoted(main.slice(to))]:quoted(main));
   // the chain up to the companion lies folded above the hadith
   const sanad=chain&&el('button',{className:'snd','aria-expanded':'false',on:x=>{const b=x.currentTarget,o=b.getAttribute('aria-expanded')==='false';b.setAttribute('aria-expanded',o)}},el('small',{},'سند'),el('span',{lang:'ar',dir:'rtl'},chain),el('i',{svg:'chev'}));
   const save=el('button',{className:'sq_','aria-label':'حدیث وساتئ','aria-pressed':String(hdKept(b,k,i)),svg:'save',on:()=>{const had=hdKept(b,k,i);S.hm=had?hdMarks().filter(x=>!(x[0]===b&&x[1]===k&&x[2]===i)):[[b,k,i],...hdMarks()];keep();save.setAttribute('aria-pressed',!had);says(had?'نښه لرې شوه':'په نښو کې وساتل شو')}});
   const why=el('div',{className:'gr_',hidden:true},...b==='bukhari'||b==='muslim'?[el('p',{},'د دې کتاب د احادیثو پر صحت د امت د علماوو اتفاق دی.')]:g.split('|').filter(Boolean).map(x=>el('p',{},el('b',{},GRADER[x[0]]+': '),el('span',{lang:'ar'},x.slice(2)))));
   const c=el('article',{className:'card hd'},el('header',{},...real([el('b',{},name),r&&el('button',{className:'gd g-'+r,'aria-expanded':'false',on:x=>{why.hidden=!why.hidden;x.currentTarget.setAttribute('aria-expanded',!why.hidden)}},RANK[r]),el('i',{}),save,el('button',{className:'sq_','aria-label':'حدیث شریک کړئ',svg:'share',on:()=>hdShare(b,h,l&&T[l],name,r,own&&(q?encBy():hdBy()))})])),why,o.where&&el('button',{className:'link_ in_',on:()=>hdGo(b,k,i)},hdKitab(b,k),el('span',{svg:'left'})),sanad,body,
-    l&&el('p',{className:'tr',lang:l==='prs'?'fa-AF':l,dir:l==='en'?'ltr':'rtl'},T[l]),own&&el('small',{className:'from'},'ژباړه: ',el('bdi',{dir:q?'auto':hdWay()},q?encBy():hdBy()),q&&q[1]?'. '+L(q[1]===1?'د دې حدیث یو بل روایت هم پکې راغلی دی.':'دا یوازې د رسول الله ﷺ د وینا ژباړه ده.'):''),...own&&q?encTells(q[0]):[],none&&el('small',{className:'from'},'د دې حدیث پښتو ژباړه لا نه ده تیاره.'),l&&l!==want_&&!encHas&&el('small',{className:'from'},l==='en'?'د دې حدیث اردو ژباړه نشته، نو انګلیسي ښودل شوې ده.':'د دې حدیث انګلیسي ژباړه نشته، نو اردو ښودل شوې ده.'));
+    l&&el('p',{className:'tr',lang:l==='prs'?'fa-AF':l,dir:l==='en'?'ltr':'rtl'},T[l]),own&&el('small',{className:'from'},'ژباړه: ',el('bdi',{dir:q?'auto':hdWay()},q?encBy():hdBy()),q&&q[1]?'. '+L(q[1]===1?'د دې حدیث یو بل روایت هم پکې راغلی دی.':'دا یوازې د رسول الله ﷺ د وینا ژباړه ده.'):''),...own&&eid?encTells(eid[0]):[],none&&el('small',{className:'from'},'د دې حدیث پښتو ژباړه لا نه ده تیاره.'),l&&l!==want_&&!encHas&&el('small',{className:'from'},l==='en'?'د دې حدیث اردو ژباړه نشته، نو انګلیسي ښودل شوې ده.':'د دې حدیث انګلیسي ژباړه نشته، نو اردو ښودل شوې ده.'));
   if(rel)c.append(el('div',{className:'rl'},el('small',{},'دلته هم راغلی:'),...rel.split(';').slice(0,8).map(x=>{const[n,q]=x.split(':'),B=HB[+n];return el('button',{on:async()=>{const p=await hdPlace(B[0],q).catch(()=>null);p?hdGo(B[0],...p):says('ونه موندل شو')}},`${L(B[5])} ${hdNo(q)}`)})));
   if(o.hit)for(const x of c.querySelectorAll('.ar,.tr'))hdMark(x,o.hit);
   if(o.fold)requestAnimationFrame(()=>{if(body.scrollHeight>190){c.classList.add('cut');body.after(el('button',{className:'link_',on:x=>{c.classList.remove('cut');x.currentTarget.remove()}},'ټول حدیث'))}});
@@ -122,7 +122,7 @@ function hdBookView(b,id){
 const NATIVE_=()=>!!window.Capacitor?.isNativePlatform?.();
 function hdKeep(B){ // the whole book on the phone
   if(NATIVE_()||!window.caches)return null;const has=(S.hk||[]).includes(B+HVER),b=el('button',{className:'hearall two_',disabled:has,on:async()=>{
-    b.disabled=true;const c=await caches.open('quran-hadith-'+HVER),l=[HROOT+'index.json',`${HROOT}s-${B}.json`,...encHas&&hEnc?[...['index','ar',LANG,...LANG==='ps'?['own-ps']:[]],...[...new Set(Object.values(hEnc.c))].map(n=>`x-${LANG}-${n}`)].map(f=>`${ENC}${f}.json`):[],...hdKitabs(B).flatMap((_,k)=>['','-en','-ur',...LANG==='ps'&&hdHas(B,k)?['-ps']:[]].map(x=>`${HROOT}${B}/${k}${x}.json`))];let n=0,bad=0;
+    b.disabled=true;const c=await caches.open('quran-hadith-'+HVER),l=[HROOT+'index.json',`${HROOT}s-${B}.json`,...encHas&&hEnc?['index','ar',...LANG==='ps'?['own-ps','tell-ps']:[LANG,...[...new Set(Object.values(hEnc.c))].map(n=>`x-${LANG}-${n}`)]].map(f=>`${ENC}${f}.json`):[],...hdKitabs(B).flatMap((_,k)=>['','-en','-ur',...LANG==='ps'&&hdHas(B,k)?['-ps']:[]].map(x=>`${HROOT}${B}/${k}${x}.json`))];let n=0,bad=0;
     const one=async()=>{while(l.length){const f=l.pop();try{if(!await c.match(f))await c.add(f)}catch(e){bad++}n++;t_.textContent=`${fa(Math.round(n/(n+l.length)*100))}٪`}};await Promise.all([1,2,3,4,5,6].map(one));
     if(bad){b.disabled=false;t_.textContent='ټول رانغلل. بیا هڅه وکړئ.'}else{S.hk=[...S.hk||[],B+HVER];keep();t_.textContent='اوس بې انټرنېټه هم لوستل کېږي'}}},el('span',{svg:has?'check':'down'})),t_=el('small',{},has?'بې انټرنېټه هم لوستل کېږي':`نږدې ${fa(hx.by[B][2]||3)} MB`);
   b.append(el('span',{},el('b',{},has?'دا کتاب په موبایل کې دی':'ټول کتاب په موبایل کې وساتئ'),t_));return b;
@@ -191,11 +191,11 @@ async function hdSearch(box,q,front){
   }
 }
 // ---- the hadiths of HadeethEnc by subject, each with its explanation
-let encT=null;const encText=()=>encT??=Object.entries(hEnc.tr).map(([id,t])=>[id,bareWords(hEnc.own[id]||t[0]).join(' ')]);
+let encT=null;const encText=()=>encT??=Object.entries(hEnc.tr).map(([id,t])=>[id,bareWords(t[0]).join(' ')]);
 const ETOP=[['allah','الله تعالی او توحید','star','g'],['nabi','رسول الله ﷺ او پیغمبران','mosque','y'],['quran','قرآن کریم','book','l'],['ilm','علم','eye','b'],['salah','لمونځ','pray','p'],['wudu','اودس، غسل او پاکي','drop','l'],['sawm','روژه','moon','b'],['zakat','زکات او صدقه','hands','o'],['hajj','حج او عمره','grid','y'],['dua','دعا او ذکر','bead','g'],['akhlaq','ښه اخلاق','flower','y'],['bad','بد عملونه او ګناهونه','cross','o'],['adab','د ژوند ادبونه','people','l'],['kor','کورنۍ او واده','home','p'],['tawba','توبه، نصیحت او د زړه پاکي','heart','b'],['fadl','د نېکو کارونو ثواب','check','g'],['food','خواړه او څښاک','soap','o'],['deal','راکړه ورکړه','share','l'],['janaza','ناروغي، مرګ او جنازه','clock','b'],['akhira','قیامت، جنت او دوزخ','sun','p'],['qadar','قضا او تقدیر','flag','y'],['sahaba','صحابه کرام','people','g'],['more','نور احادیث','list','b']];
 const ELAW=RAW('salah wudu sawm zakat hajj kor deal janaza food').split(' ');
 function encCard(id,o={}){
-  const[t_,g,by_]=hEnc.tr[id],ours=hEnc.own[id],t=ours||t_,[ar]=hEnc.ar[id],by=by_.trim().replace(/^\[|\]$/g,''),had=()=>hdMarks().some(x=>x[0]==='enc'&&x[2]===id),homes=(hEnc.f[id]||[]).slice(0,6);
+  const[t_,g,by_]=hEnc.tr[id],ours=LANG==='ps',t=t_,[ar]=hEnc.ar[id],by=by_.trim().replace(/^\[|\]$/g,''),had=()=>hdMarks().some(x=>x[0]==='enc'&&x[2]===id),homes=(hEnc.f[id]||[]).slice(0,6);
   const save=el('button',{className:'sq_','aria-label':'حدیث وساتئ','aria-pressed':String(had()),svg:'save',on:()=>{const h=had();S.hm=h?hdMarks().filter(x=>!(x[0]==='enc'&&x[2]===id)):[['enc',0,id],...hdMarks()];keep();save.setAttribute('aria-pressed',!h);says(h?'نښه لرې شوه':'په نښو کې وساتل شو')}});
   const c=el('article',{className:'card hd enc'},el('header',{},el('span',{className:'gd g-'+(/ضعیف|ضعيف/.test(g)?'D':/حسن/.test(g)&&!/صحيح|صحیح/.test(g)?'H':'S')},g.replace(/^\[|\]$/g,'')),el('i',{}),save,el('button',{className:'sq_','aria-label':'حدیث شریک کړئ',svg:'share',on:async()=>{const s=[ar.trim(),'',t.trim(),'',by,L('ژباړه: ')+(ours?hdBy():encBy())].join('\n');if(await nativeText(s))return;if(navigator.share)navigator.share({text:s}).catch(()=>{});else navigator.clipboard?.writeText(s).then(()=>says('متن کاپي شو'),()=>{})}})),
     el('p',{className:'ar',lang:'ar',dir:'rtl'},...quoted(ar.trim())),el('p',{className:'tr',lang:LANG==='ps'?'ps':'fa-AF',dir:'rtl'},t.trim()),el('small',{className:'from'},by,ours&&'. '+L('ژباړه: '),ours&&el('bdi',{dir:hdWay()},hdBy())),...encTells(id));
@@ -206,7 +206,7 @@ function encCard(id,o={}){
 function encView(b){
   Promise.all([hdReady(),encReady()]).then(()=>{if(topicId!=='+he')return;if(!hEnc)return hdLost(b);
     b.append(el('ul',{className:'rows etop'},...ETOP.map(([k,t,i,c])=>[k,t,i,c,hEnc.t[k].filter(x=>hEnc.tr[x]).length]).filter(x=>x[4]).map(([k,t,i,c,n])=>el('li',{},el('button',{on:()=>topic('+het/'+k,1)},el('span',{className:'chip',css:`--c:var(--${c})`,svg:i}),el('span',{className:'x'},el('b',{},t),el('small',{},`${fa(n)} احادیث`)),el('span',{className:'go',svg:'left'}))))),
-      el('p',{className:'note'},'شرحه او درسونه د HadeethEnc.com دي، پرته له بدلونه. ژباړه هم د هغوی ده، مګر دا چې د حدیث لاندې بل نوم لیکل شوی وي. نسخه: ',el('bdi',{},`${hEnc.v[LANG][0]}، ${hEnc.v[LANG][1]}`)),
+      LANG==='ps'?el('p',{className:'note'},'ژباړه، معنا او درسونه د Claude (مصنوعي ځیرکتیا) کار دی، له عربي متن څخه. عالم لا نه دي کتلي.'):el('p',{className:'note'},'ژباړه، شرحه او درسونه د HadeethEnc.com دي، پرته له بدلونه. نسخه: ',el('bdi',{},`${hEnc.v[LANG][0]}، ${hEnc.v[LANG][1]}`)),
       el('p',{className:'note'},'یو حدیث پر خپل ځان د حکم لپاره بس نه دی. د عمل او فتوا لپاره له عالم وپوښتئ.'))},()=>hdLost(b));
 }
 function encTopic(b,id){

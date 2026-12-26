@@ -84,3 +84,4 @@
 mark.hit{background:#e8c84a66;color:inherit;border-radius:4px;padding:0 1px}
 .empty_{display:grid;justify-items:center;gap:14px;padding:70px 30px;text-align:center;color:var(--dim)}.empty_ svg{width:54px;height:54px;opacity:.55}
 .two_b .pill{overflow:hidden;text-overflow:ellipsis}
+.etop+.note{margin-top:14px}
