@@ -19,7 +19,7 @@ G.el.onerror=()=>{if(!G.on||!G.el.src)return;const c=G.q[G.i];if(c?.u&&++G.n<c.u
 G.el.ontimeupdate=()=>{const c=G.q[G.i];if(G.on&&c?.z&&!c.wait&&G.el.currentTime>=c.z-.08){G.len=c.z-(c.a||0);G.el.pause();hear(G.i+1)}};
 G.el.onplaying=()=>{const c=G.q[G.i];if(!c?.z)return;clearTimeout(G.t);G.t=setTimeout(()=>G.el.ontimeupdate(),Math.max(15,(c.z-G.el.currentTime)*1e3-70))};
 function sound_(c){
-  if(c.wait){G.el.pause();G.t=setTimeout(()=>G.on&&G.q[G.i]===c&&hear(G.i+1),Math.min(9e3,(G.len||1.2)*1250+700));return}      // the listener's turn
+  if(c.wait){G.el.pause();G.t=setTimeout(()=>G.on&&G.q[G.i]===c&&hear(G.i+1),Math.min(c.long?6e4:9e3,(G.len||1.2)*1250+700));return}      // the listener's turn
   try{speechSynthesis.cancel()}catch(e){}
   if(c.t){G.el.pause();const u=new SpeechSynthesisUtterance(c.t);u.voice=natural();u.lang=u.voice?.lang||TONGUE[LANG][2];u.rate=.95;u.onend=()=>G.on&&G.q[G.i]===c&&hear(G.i+1);speechSynthesis.speak(u);return}
   const e=G.el,src=c.u[G.n],go_=()=>{if(c.a!==undefined&&Math.abs(e.currentTime-c.a)>.05)e.currentTime=c.a};

@@ -2,19 +2,19 @@
 import os,re,shutil,json,hashlib,sys,subprocess
 A='/home/claude/app';O='/home/claude/out3'
 def page(head,tail):
-    s=open(A+'/index.html').read().replace('/*LISTEN*/',open('/home/claude/kit/css/listen.css').read())
+    s=open(A+'/index.html').read().replace('/*LISTEN*/',open('/home/claude/kit/css/listen.css').read()+open('/home/claude/kit/css/more.css').read())
     js='\n'.join(tr(f).replace("'use strict';\n",'') for f in PARTS);assert '</script' not in js
     js=re.sub(r"'data/voice-\w+\.json'",lambda m:m[0] if m[0][6:-6] in NAMED else "''",js)
     for f in NAMED:assert f"'data/{f}.json'" in js;js=js.replace(f"'data/{f}.json'",f"'{NAMED[f]}'")
-    assert "'js/listen.js'" in js;js=js.replace("'js/listen.js'","'"+LISTEN+"'")
+    assert "'js/listen.js'" in js;js=js.replace("'js/listen.js'","'"+LISTEN+"'");assert 'HVER_' in js;js=js.replace('HVER_',HVER)
     s,n=re.subn(r'(<script src="js/\w+\.js"></script>\s*)+<script>start_\(\)</script>\s*',lambda m:"<script>\n'use strict';\n"+js+'\nstart_();\n</script>\n'+tail,s);assert n==1
     return s.replace('<!--web-->\n',head)
-PARTS=('lang','mushaf','player','pics','app','sound','extra','mean','voice','find','deen','learn','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
+PARTS=('lang','mushaf','player','pics','app','sound','extra','mean','voice','find','deen','learn','hadith','hifz','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
 # ---- the languages. Pashto stands in the code; tr.mjs takes the texts out of it, and every one of them must have its three translations
 def tongue():
     old=list(json.load(open(T+'/ui/keys-1.json')));old[314]='{0} ځله';old[586]='{0} وروسته';D={l:{} for l in LANGS}
     for l in LANGS:
-        for n in range(1,12):
+        for n in range(1,15):
             f=f'{T}/ui/{l}-{n}.txt'
             if not os.path.exists(f):continue
             ks=old if n==1 else json.load(open(f'{T}/ui/keys-{n}.json'))
@@ -44,6 +44,7 @@ for r,_,fs in os.walk(O+'/web/data'):
         if not os.path.exists(f'{A}/{os.path.relpath(r,O+"/web")}/{f}'):os.remove(f'{r}/{f}')
 # files that change with the app carry their content in their name, so an older copy kept on a phone is never mixed with newer code
 NAMED={}
+HVER=hashlib.sha256(b''.join(f.encode()+open(f,'rb').read() for f in sorted(os.path.join(r,x) for r,_,fs in os.walk(A+'/data/h') for x in fs))).hexdigest()[:8]   # the hadith texts keep a store of their own on the phone, so an update of the app does not throw them away
 for f in os.listdir(O+'/web/js') if os.path.isdir(O+'/web/js') else []:
     if f.startswith('listen'):os.remove(f'{O}/web/js/{f}')
 b=open(A+'/js/listen.js','rb').read();LISTEN=f'js/listen-{hashlib.sha256(b).hexdigest()[:8]}.js';os.makedirs(O+'/web/js/ort',exist_ok=True);open(f'{O}/web/{LISTEN}','wb').write(b)
@@ -82,7 +83,7 @@ w=w.replace('/*LANGS*/',json.dumps(LF,separators=(',',':')));print('texts',len(K
 open(O+'/web/index.html','w').write(w)
 os.makedirs(O+'/web/icons',exist_ok=True)
 json.dump({'name':'رنګه تجویدي قرآن کریم','short_name':'قرآن کریم','lang':'ps','dir':'rtl','start_url':'./','scope':'./','display':'standalone','background_color':'#2a1638','theme_color':'#2a1638','icons':[{'src':'icons/192.png','sizes':'192x192','type':'image/png'},{'src':'icons/512.png','sizes':'512x512','type':'image/png'},{'src':'icons/512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(O+'/web/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
-pages=['data/index.json','data/glyphs.json','data/find.json']+[f'data/j{j:02d}.json' for j in range(31)]
+pages=['data/index.json','data/glyphs.json','data/find.json','data/alike.json']+[f'data/j{j:02d}.json' for j in range(31)]
 pages=[f for f in pages if os.path.exists(f'{O}/web/{f}')]
 mean=sorted('data/'+f for f in os.listdir(O+'/web/data') if re.match(r'[mk]\d\d\.json$',f))
 h=hashlib.sha256()
@@ -94,7 +95,7 @@ const PACK_=n=>`data/${n}/`;
 self.addEventListener('message',e=>{const l=e.data&&e.data.keep;if(!/^(en|fa|ur)$/.test(l||''))return;e.waitUntil((async()=>{const c=await caches.open(NAME);for(let i=1;i<31;i++){const f=PACK_(l)+String(i).padStart(2,'0')+'.json';if(!await c.match(f))try{await c.add(f)}catch(x){return}}})())});   // the meanings in the chosen language
 const NAME='quran-%s',SHELL=%s,REST=%s,TIMES=/^https:\\/\\/(mp3quran\\.net\\/api\\/v3\\/ayat_timing|api\\.qurancdn\\.com\\/api\\/qdc\\/audio)/;   // when each ayah begins, kept once asked for
 self.addEventListener('install',e=>{e.waitUntil(caches.open(NAME).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('quran-')&&k!==NAME&&k!=='quran-times-1')await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('quran-')&&k!==NAME&&k!=='quran-times-1'&&k!=='quran-hadith-HVER_')await caches.delete(k);await self.clients.claim()})())});
 let filling;const fill=()=>filling??=(async()=>{const c=await caches.open(NAME);for(const f of REST)if(!await c.match(f))try{await c.add(f)}catch(e){filling=null;return}})();
 // the Pashto narration: heard at once from the network, kept whole after the first time, and then cut to the piece the player asks for
 const VOICE_=%s,keeping=new Set;
@@ -114,10 +115,12 @@ self.addEventListener('fetch',e=>{
   if(TIMES.test(u.href)){e.respondWith(caches.open('quran-times-1').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}
   if(u.origin!==location.origin)return;
   if(/\\/audio\\/[^/]+\\.mp3$/.test(u.pathname)){e.respondWith(voice(e));return}
+  if(/\\/data\\/h\\//.test(u.pathname)){e.respondWith(caches.open('quran-hadith-HVER_').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok&&r.status===200)c.put(e.request,r.clone());return r}))));return}
   if(/\\/js\\/(ort\\/|listen-)/.test(u.pathname)){e.respondWith(caches.open('quran-times-1').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}   // for listening: large, and the same from one version to the next
   if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(NAME).then(c=>c.put('./',k)))}return r}).catch(()=>caches.match('./')));e.waitUntil(fill());return}
   e.respondWith(caches.open(NAME).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(r=>{if(r.ok&&r.status===200)c.put(e.request,r.clone());return r}))));
 });
 '''%(h.hexdigest()[:10],json.dumps(['./','manifest.webmanifest','icons/192.png','icons/180.png','fonts/vazirmatn-ar.woff2','fonts/vazirmatn-la.woff2','fonts/amiri-ar.woff2','js/adhan.js',NAMED['deen'],NAMED['voice'],'data/index.json','data/glyphs.json']),json.dumps([f for f in pages if f not in('data/index.json','data/glyphs.json')]+[NAMED['words']]+[v for k,v in NAMED.items() if '-' in k and k.startswith('deen')]+sorted(LF.values())+mean),json.dumps(sorted(x for f in os.listdir(A+'/data') if re.match(r'voice(-\w+)?\.json$',f) for x in json.load(open(A+'/data/'+f))['files']))))
+q=open(O+'/web/sw.js').read().replace('HVER_',HVER);open(O+'/web/sw.js','w').write(q)
 open(O+'/web/.nojekyll','w').close();shutil.copy2('/home/claude/kit/README.web.md',O+'/web/README.md');shutil.copy2('/home/claude/kit/privacy.html',O+'/web/privacy.html')
 t=re.search(r"<script>\n('use strict'.*?)</script>",w,re.S)[1];open('/tmp/all.js','w').write(t);subprocess.run(['node','--check','/tmp/all.js'],check=True)   # the parts share one space of names

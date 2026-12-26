@@ -1,0 +1,1 @@
+cd /home/claude/kit/listen && npx esbuild src.js --bundle --format=esm --minify --target=es2020 --alias:onnxruntime-web/all=onnxruntime-web/wasm --outfile=/home/claude/app/js/listen.js --legal-comments=inline --banner:js="/* Tilawa (c) 2026 yazinsai, MIT. ONNX Runtime (c) Microsoft, MIT. Quran text: Tanzil.net */"

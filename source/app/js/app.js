@@ -62,7 +62,7 @@ function paint(){
   const t=top_(),s=under();
   for(const x of SHEET){$(x).hidden=x!==t;if(x!==t)$(x).style.transform=''}
   for(const x of SCREEN)$(x).hidden=x!==s;
-  $('scrim').hidden=!isSheet(t);document.body.classList.toggle('side',isSheet(t)&&s==='reader');if(t!=='mean')meanAt=null;if(t!=='hear'&&EAR.stop)hearStop();if(s!==wasOn){wasOn=s;if(G.i>=0)quiet()}
+  $('scrim').hidden=!isSheet(t);document.body.classList.toggle('side',isSheet(t)&&s==='reader');if(t!=='mean')meanAt=null;if(t!=='hear'&&EAR.stop)hearStop();if(s!==wasOn){wasOn=s;if(G.i>=0)quiet();if(s!=='reader'&&HZ.on)hzOff()}
   const m=$('mini'),bar=s==='home'?$('tabs').parentNode:s==='topic'?$('tBar'):$('foot');if(m.parentNode!==bar)s==='reader'?bar.insertBefore(m,$('dock')):bar.prepend(m);const g=$('guide');if(s!=='reader')bar.prepend(g);
   $('tBar').hidden=P.i<0&&G.i<0;$('toast').hidden=true;setTimeout(history_,0);backState();
 }
@@ -75,7 +75,7 @@ addEventListener('popstate',e=>{
   if(n<deep&&(choosing||foc)&&top_()==='reader'){deep=n;choosing?choose(false):touch();return history_()}
   deep=n;if(n<stack.length-1){stack.length=n+1;arrive()}else history_();
 });
-function arrive(){paint();if(under()==='home')home()}
+function arrive(){paint();if(under()==='home')home();else if(under()==='topic')topicBack()}
 function lift(id){if(!['qari','opts','pick'].includes(id))ret='';if(isSheet(top_()))stack[stack.length-1]=id;else stack.push(id);paint()}
 function shut(){const r=ret,t=top_();ret='';if(r&&r!==t&&isSheet(t)&&(r!=='play'||P.i>=0))return r==='play'?playSheet():pickSheet();if(isSheet(t)){stack.pop();paint()}}
 function close_(){if(stack.length>1){stack.pop();arrive()}}
@@ -135,12 +135,12 @@ function touchPage(cv,p,leaf){
   const at=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;return cells?[x*leaf.size[0],y*leaf.size[1]]:[x*ix.w,ix.h-y*ix.h]};
   const off=()=>clearTimeout(t);
   cv.oncontextmenu=e=>e.preventDefault();
-  cv.onpointerdown=e=>{skip=false;x0=e.clientX;y0=e.clientY;const q=at(e);off();t=setTimeout(()=>{const h=find_(...q);if(!h)return;skip=true;navigator.vibrate?.(15);hold(h[2],h[3])},430)};
+  cv.onpointerdown=e=>{skip=false;x0=e.clientX;y0=e.clientY;const q=at(e);off();t=setTimeout(()=>{const h=find_(...q);if(!h)return;skip=true;if(HZ.on)return hzHold(p,cells,...q);navigator.vibrate?.(15);hold(h[2],h[3])},430)};
   cv.onpointermove=e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>9)off()};
   cv.onpointerup=cv.onpointercancel=cv.onpointerleave=off;
   cv.onclick=e=>{
     if(skip){skip=false;return}
-    const[x,y]=at(e),l=!cells&&p.l.find(l=>x>=l[0]&&x<=l[0]+l[2]&&y>=l[1]&&y<=l[1]+l[3]);if(l)return jump(l[4]);
+    const[x,y]=at(e),l=!cells&&p.l.find(l=>x>=l[0]&&x<=l[0]+l[2]&&y>=l[1]&&y<=l[1]+l[3]);if(l)return jump(l[4]);if(HZ.on)return hzTap(p,cells,x,y);
     const h=find_(x,y);if(!h)return choosing||touch();
     if(choosing)pick(h[2],h[3]);else if(foc&&foc[0]===h[2]&&foc[1]===h[3])touch();else touch(h[2],h[3]);
   };
@@ -150,7 +150,7 @@ function touch(s,a){
   if(foc){$('ayahCard').querySelector('b').textContent=aName(s,a);saveState()}
 }
 // the bar at the bottom changes its buttons with what is being done
-const dockState=()=>{$('dock').hidden=!$('ayahCard').hidden||!$('selCard').hidden;backState()};
+const dockState=()=>{const free=$('ayahCard').hidden&&$('selCard').hidden;$('dock').hidden=!free||HZ.on;$('hbar').hidden=!free||!HZ.on;backState()};
 function choose(on){choosing=on;if(!on){lit.sel.clear();anchor=null}touch();$('selCard').hidden=!on;dockState();chosen()}
 function pick(s,a){const k=s+':'+a;if(lit.sel.has(k))lit.sel.delete(k);else{lit.sel.add(k);anchor=[s,a]}chosen()}
 function hold(s,a){ // a long press starts choosing, or takes everything from the last chosen ayah to here
@@ -211,7 +211,7 @@ function homeTab(){
       el('div',{className:'two'},el('button',{className:'r',on:()=>goTo(n)},el('span',{svg:'book'}),'لوستل'),el('button',{className:'a',on:()=>{wake();goTo(n);playFrom(n)}},el('span',{svg:['play',1]}),'اورېدل'))))));
   $('pane').replaceChildren(hero,el('div',{className:'wrap'},el('div',{id:'ask'},el('button',{className:'t',on:()=>{setTab('Q');home(1)}},el('span',{svg:'find'}),'آیت یا سورت ولټوئ'),el('button',{className:'mic','aria-label':'مایک: آیت ووایئ، اپ یې پیدا کوي',on:hearSheet},el('span',{svg:'mic'}),'ووایئ')),nextPrayer(),
     el('button',{className:'card_ ear_',on:()=>{setTab('L');home()}},el('span',{className:'chip',css:'--c:var(--b)',svg:'ear2'}),el('span',{className:'x'},el('b',{},hr?'اورېدلو ته دوام ورکړئ':'تلاوت واورئ'),el('small',{},hr?`${aName(hr.s,hr.a)}، ${qari(hr.rec).name}`:'شل قاریان، او معنا په څلورو ژبو')),el('span',{className:'go',svg:'left'})),
-    planCard(),dayCard(),
+    ...real([hifzCard()]),el('div',{className:'tiles big2'},tile('hifz','g','د حافظانو برخه','سبق، دور، ازموینه',()=>topic('+hifz')),tile('hadith','l','احادیث','شپږ معتبر کتابونه',()=>topic('+hadith'))),planCard(),dayCard(),
     el('div',{className:'tiles'},tile('salah','g','لمونځ زده کړئ','ګام په ګام',()=>topic('salah')),tile('wudu','b','اودس','ګام په ګام',()=>topic('wudu')),
       tile('letter','p','تجوید زده کړئ','دولس لنډ درسونه',()=>topic('+tajwid')),tile('dua','l','دعاګانې','د هرې ورځې',()=>{nPart='D';setTab('N');home()}),tile('sun','o','سهار او ماښام','اذکار',()=>topic('morning')),
       tile('tasbih','p','تسبیح','شمېرونکی',()=>topic('+tasbih')),tile('kaaba','b','قبله','د کعبې لوری',()=>topic('+qibla')),tile('names','g','د الله ۹۹ نومونه','له معنا سره',()=>topic('names')),
@@ -321,6 +321,7 @@ function notice(t,...k){$('notice').querySelector('h2').textContent=t;inOf('noti
 const paras=l=>l.flatMap(([a,...b])=>[el('h3',{},a),el('p',{},...b)]);
 const PRIVACY=()=>notice('ستاسو محرمیت',...paras([
   ['موږ ستاسو معلومات نه ټولوو','په دې اپ کې حساب، اعلانونه او څارنه نشته. نښې، تنظیمات، د ختم پلان او ساتل شوي غږونه یوازې ستاسو په ټلیفون کې دي.'],
+  ['حفظ','ستاسو د حفظ پلان، تېروتنې او ثبت شوی غږ یوازې په همدې ټلیفون کې دي.'],
   ['ځای','د لمانځه وختونو او قبلې لپاره ستاسو ځای یوازې په ټلیفون کې حسابېږي او چا ته نه لېږل کېږي.'],
   ['مایک','د تلاوت مایک غږ په خپله ټلیفون پېژني. که «بې ډاونلوډه» مایک وټاکئ، غږ د ټلیفون یا براوزر د غږپېژندنې خدمت ته ځي.'],
   ['غږونه','تلاوت او د معنا غږ له انټرنېټه راځي، له هغو سایټونو چې په سرچینو کې لیکل شوي. دا سایټونه د هر ویب سایټ په څېر ستاسو د انټرنېټ پته ویني.']]));
@@ -336,6 +337,8 @@ function sources(){
     ['د تجوید درسونه','قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې دي. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه. د قاعدو پرتله: ',link('https://tajweed.quranpedia.net','quranpedia.net'),'.'],
     ['د آیت مایک','تلاوت پر خپله ټلیفون پېژندل کېږي. وسیله: ',link('https://github.com/yazinsai/tilawa','Tilawa'),' (MIT). د لټون متن: ',link('https://tanzil.net','Tanzil.net'),'.'],
     ['لمونځ، اودس او نور احکام','د حنفي مذهب له دوو کتابونو: نور الایضاح او مختصر القدوري. نسب له صحیح البخاري. د دعاګانو عربي متن له حصن المسلم. لیکنه او ژباړې یې Claude برابرې کړې او لا کوم عالم نه دي کتلې. د خپل ځانګړي حالت لپاره له عالم وپوښتئ. عربي متنونه: ',link('https://github.com/OpenITI','OpenITI'),'.'],
+    ['احادیث','عربي متن، بابونه او انګلیسي ژباړه د Sunnah.com متن دی: ',link('https://www.npmjs.com/package/hadith-collections','hadith-collections'),'. اردو ژباړه او د محدثینو حکمونه: ',link('https://github.com/fawazahmed0/hadith-api','hadith-api'),'. عربي متن له دې نسخې سره پرتله شوی: ',link('https://github.com/mhashim6/Open-Hadith-Data','Open-Hadith-Data'),' (ODbL). د برخو نومونه Claude ژباړلي.'],
+    ['ورته آیتونه','د حافظانو لپاره راټول شوي، د قاري ادریس العاصم د کار پر بنسټ: ',link('https://github.com/Waqar144/Quran_Mutashabihat_Data','Quran_Mutashabihat_Data'),' (CC0).'],
     ['د لمانځه وختونه','د خپل جومات له وخت سره یې پرتله کړئ. وسیله: ',link('https://github.com/batoulapps/adhan-js','adhan-js'),' (MIT).'],
     ['لیکبڼې','Vazirmatn، Amiri، Noto Nastaliq Urdu (SIL Open Font License).']]));
 }
@@ -347,6 +350,8 @@ function help(){
     ['پلېر','د لاندې غږ پر کرښه ګوته کېږدئ: آیت، معنا، ۱۰ ثانیې شاته او مخکې، تکرار، چټکتیا او د خوب ټایمر.'],
     ['ژبې','د اپ ژبه په تنظیماتو کې بدلوئ: پښتو، دري، اردو او انګلیسي. د معنا ژبه په «معنا» او «غږ» کې جلا هم ټاکلی شئ.'],
     ['د آیت معنا','په «معنا» کې درې برخې دي: معنا، ټکی په ټکی او تشریح.'],
+    ['د حافظانو برخه','حفظ شوې سپارې او د ورځې سبق وټاکئ. اپ هره ورځ نوی سبق، د تېرو ورځو سبق او دور درته راوړي، او پټ شوي ټکي له یاده درسره ګوري.'],
+    ['احادیث','په شپږو کتابونو کې هره کلمه یا شمېره ولټوئ. د حدیث پر حکم ګوته کېږدئ چې د محدثینو نظر وګورئ.'],
     ['د ختم پلان','ورځې وټاکئ. اپ هره ورځ ستاسو برخه ښيي او لوستل شوی مخ پخپله شمېري.'],
     ['شریکول','د آیت د معنا په پاڼه کې د شریکولو تڼۍ ووهئ، نو آیت او معنا یې په ښکلي انځور کې لېږلی شئ.'],
     ['د آیت لټون','په لټون کې د آیت یوه یا څو کلمې په عادي لیک ولیکئ. زور، زېر او د املا وړې تېروتنې پروا نه کوي.'],

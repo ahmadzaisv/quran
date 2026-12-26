@@ -15,19 +15,25 @@ function deenTab(k_){
   if(k==='N')w.append(nextPrayer(),el('div',{className:'tiles'},tile('kaaba','p','قبله','د کعبې لوری',()=>topic('+qibla')),tile('tasbih','l','تسبیح','شمېرونکی',()=>topic('+tasbih'))));
   if(k==='D')w.append(el('div',{className:'tiles',css:'margin-top:0'},tile('tasbih','l','تسبیح','شمېرونکی',()=>topic('+tasbih')),tile('names','g','د الله ۹۹ نومونه','له معنا سره',()=>topic('names'))));
   for(const[t,ids]of deen.g[{N:'namaz',D:'dua',M:'more'}[k]])w.append(grp(t),rows(...ids.map(topicRow)));
-  if(k==='M')w.append(grp('اپ'),rows(['globe','g','ژبه',TONGUE[LANG][0],()=>tongueSheet()],['gear','l','تنظیمات','بڼه، لیک، رڼا',moreSheet],['flag','y','د ختم پلان','هره ورځ یوه برخه',()=>topic('+khatm')],['info','b','د اپ کارول','لنډ لارښود',help],['star','p','د تجوید درسونه','دولس لنډ درسونه',()=>topic('+tajwid')],['star','g','د تجوید د رنګونو لارښود','د مصحف په پای کې',()=>goTo(550)],['book','o','د وقف نښې','او د سپارې څلورمې برخې',()=>goTo(551)],['heart','p','سرچینې او مننه','له کومه ځایه اخیستل شوي',sources],['info','l','ستاسو محرمیت','څه په ټلیفون کې پاتې کېږي',PRIVACY]));
+  if(k==='M')w.append(grp('اپ'),rows(['globe','g','ژبه',TONGUE[LANG][0],()=>tongueSheet()],['gear','l','تنظیمات','بڼه، لیک، رڼا',moreSheet],['flag','y','د ختم پلان','هره ورځ یوه برخه',()=>topic('+khatm')],['eye','g','د حافظانو برخه','سبق، دور، ازموینه',()=>topic('+hifz'),'hifz'],['book','l','احادیث','شپږ معتبر کتابونه، مکمل',()=>topic('+hadith'),'hadith'],['info','b','د اپ کارول','لنډ لارښود',help],['star','p','د تجوید درسونه','دولس لنډ درسونه',()=>topic('+tajwid')],['star','g','د تجوید د رنګونو لارښود','د مصحف په پای کې',()=>goTo(550)],['book','o','د وقف نښې','او د سپارې څلورمې برخې',()=>goTo(551)],['heart','p','سرچینې او مننه','له کومه ځایه اخیستل شوي',sources],['info','l','ستاسو محرمیت','څه په ټلیفون کې پاتې کېږي',PRIVACY]));
   return[headOf(title,k),w];
 }
 
 // ---- one topic on the screen
 const TOOL={'+times':['د لمانځه وختونه',timesView],'+qibla':['قبله',qiblaView],'+tasbih':['تسبیح',tasbihView],'+khatm':['د ختم پلان',khatmView]};
-async function topic(id){
-  topicId=id;if(G.i>=0)quiet();shut();if(top_()!=='topic')stack.push('topic');paint();
-  $('tPane').scrollTop=0;$('body').replaceChildren();$('tSize').hidden=!!TOOL[id];$('topic').querySelector('h1').textContent=TOOL[id]?TOOL[id][0]:deen?.by[id]?.t||'';
-  if(!TOOL[id]&&!deen)await deenReady;if(topicId===id)draw_();
+const toolOf=id=>TOOL[id]||TOOL[id.split('/')[0]],trail=[];      // trail: what stood at each depth, and how far down it was
+async function topic(id,deeper){
+  const was={id:topicId,y:$('tPane').scrollTop};shut();
+  if(top_()!=='topic'){stack.push('topic');trail.length=stack.length-1}else if(deeper){trail[stack.length-1]=was.id.startsWith('+hk/')?{id:hdHere(was.id),y:0}:was;stack.push('topic')}
+  topicId=id;if(G.i>=0)quiet();paint();topicHead(id);$('tPane').scrollTop=0;$('body').replaceChildren();
+  if(!toolOf(id)&&!deen)await deenReady;if(topicId===id)draw_();
+}
+function topicHead(id){const t=toolOf(id);$('tSize').hidden=!!t&&!/^\+h(k|adith|saved)/.test(id);$('topic').querySelector('h1').textContent=t?typeof t[0]==='function'?t[0](id):t[0]:deen?.by[id]?.t||''}
+function topicBack(){ // one step up from a deeper page: show again what stood here
+  const w=trail[stack.length-1];if(!w)return;trail.length=stack.length-1;topicId=w.id;topicHead(w.id);draw_();const p=$('tPane');p.scrollTop=w.y;let n=0;const t=setInterval(()=>{if(topicId!==w.id||++n>20||p.scrollTop>=w.y-2)return clearInterval(t);p.scrollTop=w.y},50);
 }
 function draw_(){
-  const b=$('body');if(TOOL[topicId]){b.replaceChildren();TOOL[topicId][1](b);return}
+  const b=$('body'),tool=toolOf(topicId);if(tool){b.replaceChildren();tool[1](b,topicId);return}
   const t=deen?.by[topicId];if(!t){b.replaceChildren(el('p',{className:'none'},'دا برخه را نه غله. انټرنېټ وګورئ او بیا یې وازمویئ.'));return}
   $('topic').querySelector('h1').textContent=t.t;
   const hasWords=JSON.stringify(t.b).match(/"d",\[([^\]]*)/g)?.some(x=>x.match(/"(\w+)"/g).slice(1).some(k=>deen.d[k.slice(1,-1)]?.w))||/\["q",/.test(JSON.stringify(t.b));

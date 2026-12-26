@@ -31,6 +31,16 @@ LEARN
 • Daily duas, the 99 Names, the Prophet's lineage and life
 • Prayer times, qibla and tasbih
 
+MEMORISE
+• A new lesson each day, the lessons of the past week, and revision
+• Hide the words of the page and recite from memory
+• The app listens on your phone and shows the word you missed
+• Tests, similar ayahs, a map of what you know, and a Taraweeh plan
+
+HADITH
+• All six books, complete: Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah
+• 34,000 hadiths in Arabic with the chain and the scholars' gradings, English and Urdu translation, and search
+
 Made so that someone who cannot read can use it by ear. No accounts, no ads, no tracking.
 
 The guides were prepared with the help of AI from the sources named in the app and have not yet been reviewed by a scholar.
@@ -45,6 +55,8 @@ The guides were prepared with the help of AI from the sources named in the app a
 • د ۱۶ کرښو رنګه تجویدي مصحف، ټکی په ټکی معنا او تشریح
 • لمونځ او اودس ګام په ګام، د تجوید درسونه، دعاګانې
 • د لمانځه وختونه، قبله، تسبیح او د ختم پلان
+• د حافظانو برخه: سبق، دور، پټ ټکي، د تېروتنو مایک، ازموینه او د تراویحو پلان
+• د احادیثو شپږ واړه کتابونه مکمل، له سند، حکم او لټون سره
 حساب، اعلانونه او څارنه نشته.
 لارښودونه د AI په مرسته له هغو سرچینو برابر شوي چې په اپ کې لیکل شوي، او لا کوم عالم نه دي کتلي.
 

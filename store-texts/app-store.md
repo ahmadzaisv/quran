@@ -3,7 +3,7 @@
 **Bundle ID:** `io.github.ahmadzaisv.quran` · **Category:** Reference (second: Education) · **Price:** free
 **Name (30):** Tajweed Quran: 4 Languages
 **Subtitle (30):** 20 reciters, offline listening
-**Keywords (100):** quran,koran,pashto,dari,urdu,tajweed,tafsir,recitation,prayer,qibla,salah,dua,islam,afghan,muslim
+**Keywords (100):** quran,hifz,hadith,bukhari,pashto,dari,urdu,tajweed,tafsir,prayer,qibla,salah,dua,islam,afghan
 **Support:** https://github.com/ahmadzaisv/quran/issues
 **Privacy:** https://ahmadzaisv.github.io/quran/privacy.html
 **App Privacy answers:** Data Not Collected

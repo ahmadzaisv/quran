@@ -144,13 +144,13 @@ function mark(p,cls,x1,x0,y,h){
 function highlight(n){
   const leaf=leaves[n];if(!leaf||!leaf.ov)return;
   const out=[];
-  if(leaf.cells){bigMarks(leaf,out);leaf.ov.replaceChildren(...out);return}
+  if(leaf.cells){bigMarks(leaf,out);if(HZ.on)hzCover(leaf,out);leaf.ov.replaceChildren(...out);return}
   for(const h of leaf.p.h){
     const key=h[2]+':'+h[3],cls=key===lit.run?'run':lit.sel.has(key)?'sel':key===lit.foc?'foc':'';
     if(cls)out.push(mark(leaf.p,cls,h[5],h[h.length-1],h[0],h[1]));
     if(key===lit.run&&lit.word>=0){const w=lit.word-h[4]+1;if(w>=0&&w<h.length-6)out.push(mark(leaf.p,'word',h[5+w],h[6+w],h[0],h[1]))}
   }
-  leaf.ov.replaceChildren(...out);
+  if(HZ.on)hzCover(leaf,out);leaf.ov.replaceChildren(...out);
 }
 function bigMarks(leaf,out){
   const[w,H]=leaf.size,bar=(cls,x,y,ww,h)=>{const m=document.createElement('i');m.className=cls;m.style.cssText=`left:${x/w*100}%;top:${y/H*100}%;width:${ww/w*100}%;height:${h/H*100}%`;out.push(m)};
