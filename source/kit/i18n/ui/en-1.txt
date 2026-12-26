@@ -998,3 +998,7 @@
 997|Meaning and lessons
 998|The translation, meanings and lessons were made from the Arabic by Claude (AI). A scholar has not checked them yet.
 999|Translation, explanation and lessons are from HadeethEnc.com, unchanged. Version: 
+1000|Learn the Quran
+1001|Your bookmarks
+1002|There is no new lesson now. Choose the size of the new lesson and the juz in the settings.
+1003|Recite from memory

@@ -79,7 +79,7 @@ function hfBegin(b){b.append(...guideRow('Z'),el('p',{},'دلته د حفظ هر
 // ---- the lesson, in four steps
 function learnView(b){
   b.append(el('p',{className:'none'},'لوستل کېږي…'));
-  hfLesson().then(l=>{if(topicId!=='+hlearn')return;if(!l)return b.replaceChildren(el('p',{className:'none'},'نوی سبق نشته.'));
+  hfLesson().then(l=>{if(topicId!=='+hlearn')return;if(!l)return b.replaceChildren(picture('hifz','art_'),el('p',{className:'none'},'اوس نوی سبق نشته. په تنظیماتو کې د نوي سبق اندازه او سپاره وټاکئ.'),el('button',{className:'pill wide',on:()=>topic('+hset',1)},'د حفظ تنظیمات'));
     const name=rangeName(l),rep_=el('div',{}),text_=el('div',{className:'card les'});let n=HF.rep;
     for(const[s,a]of l){const w=el('div',{className:'words',dir:'rtl'}),r=el('button',{className:'ln_','aria-label':`${aName(s,a)} واورئ`,on:()=>{wake();play_([[s,a]],aName(s,a),'one','q')}},w);pieces(s,a).then(all=>{for(const[,p,h]of all)for(let i=0;i<h.length-6;i++)w.append(wordCanvas(p,h,i,1.35))});text_.append(r)}
     const stepc=(k,t,sub,...x)=>el('section',{className:'step hs'},el('header',{},el('i',{className:'star'},fa(k)),el('h4',{},t)),el('p',{},sub),...x);
@@ -218,7 +218,7 @@ function mapView(b){
 
 // ---- mistakes
 function missView(b){
-  const l=Object.entries(HF.miss).map(([k,v])=>[k,v,k.split(':').map(Number)]).sort((x,y)=>x[2][0]-y[2][0]||x[2][1]-y[2][1]||x[2][2]-y[2][2]);if(!l.length)return b.append(el('p',{className:'none'},'لا کومه تېروتنه نه ده ثبت شوې. چې له یاده لولئ، غلط ټکي دلته ساتل کېږي.'));
+  const l=Object.entries(HF.miss).map(([k,v])=>[k,v,k.split(':').map(Number)]).sort((x,y)=>x[2][0]-y[2][0]||x[2][1]-y[2][1]||x[2][2]-y[2][2]);if(!l.length)return b.append(picture('hifz','art_'),el('p',{className:'none'},'لا کومه تېروتنه نه ده ثبت شوې. چې له یاده لولئ، غلط ټکي دلته ساتل کېږي.'),el('button',{className:'pill wide',on:()=>topic('+hpick',1)},'له یاده ووایئ'));
   const keys=[...new Set(l.map(x=>x[2][0]+':'+x[2][1]))].map(k=>k.split(':').map(Number));
   b.append(el('button',{className:'hearall',on:()=>hzStart(keys,{k:'free',t:'زما تېروتنې'})},el('span',{svg:'eye'}),el('span',{},el('b',{},'دا آیتونه بیا له یاده ووایئ'),el('small',{},`${fa(keys.length)} آیتونه`))));
   const W={w:'بل ټکی مو ووایه',o:'پاتې شوی و',a:'زیات شوی و',s:'برخه پاتې شوې وه',x:'تاسو په نښه کړی'};

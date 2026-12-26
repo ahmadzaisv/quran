@@ -14,8 +14,9 @@ function deenTab(k_){
   if(!deen){w.append(el('p',{className:'none'},navigator.onLine===false?'د دې برخې لپاره یو ځل انټرنېټ ته اړتیا ده.':'لوستل کېږي…'));return[headOf(title),w]}
   if(k==='N')w.append(nextPrayer(),el('div',{className:'tiles'},tile('kaaba','p','قبله','د کعبې لوری',()=>topic('+qibla')),tile('tasbih','l','تسبیح','شمېرونکی',()=>topic('+tasbih'))));
   if(k==='D')w.append(el('div',{className:'tiles',css:'margin-top:0'},tile('tasbih','l','تسبیح','شمېرونکی',()=>topic('+tasbih')),tile('names','g','د الله ۹۹ نومونه','له معنا سره',()=>topic('names'))));
+  if(k==='M')w.append(grp('قرآن زده کړه'),rows(['star','p','د تجوید درسونه','دولس لنډ درسونه',()=>topic('+tajwid'),'letter'],['eye','g','د حافظانو برخه','سبق، دور، ازموینه',()=>topic('+hifz'),'hifz'],['flag','y','د ختم پلان','هره ورځ یوه برخه',()=>topic('+khatm')],['paint','l','د تجوید د رنګونو لارښود','د مصحف په پای کې',()=>goTo(550)],['book','o','د وقف نښې','او د سپارې څلورې برخې',()=>goTo(551)]),grp('احادیث'),rows(['book','l','احادیث','شپږ معتبر کتابونه، مکمل',()=>topic('+hadith'),'hadith'],['save','g','ساتل شوي احادیث','ستاسو نښې',()=>topic('+hsaved')]));
   for(const[t,ids]of deen.g[{N:'namaz',D:'dua',M:'more'}[k]])w.append(grp(t),rows(...ids.map(topicRow)));
-  if(k==='M')w.append(grp('اپ'),rows(['globe','g','ژبه',TONGUE[LANG][0],()=>tongueSheet()],['gear','l','تنظیمات','بڼه، لیک، رڼا',moreSheet],['flag','y','د ختم پلان','هره ورځ یوه برخه',()=>topic('+khatm')],['eye','g','د حافظانو برخه','سبق، دور، ازموینه',()=>topic('+hifz'),'hifz'],['book','l','احادیث','شپږ معتبر کتابونه، مکمل',()=>topic('+hadith'),'hadith'],['info','b','د اپ کارول','لنډ لارښود',help],['star','p','د تجوید درسونه','دولس لنډ درسونه',()=>topic('+tajwid')],['star','g','د تجوید د رنګونو لارښود','د مصحف په پای کې',()=>goTo(550)],['book','o','د وقف نښې','او د سپارې څلورې برخې',()=>goTo(551)],['heart','p','سرچینې او مننه','له کومه ځایه اخیستل شوي',sources],['info','l','ستاسو محرمیت','څه په موبایل کې پاتې کېږي',PRIVACY]));
+  if(k==='M')w.append(grp('اپ'),rows(['globe','g','ژبه',TONGUE[LANG][0],()=>tongueSheet()],['gear','l','تنظیمات','بڼه، لیک، رڼا',moreSheet],['info','b','د اپ کارول','لنډ لارښود',help],['heart','p','سرچینې او مننه','له کومه ځایه اخیستل شوي',sources],['check','y','ستاسو محرمیت','څه په موبایل کې پاتې کېږي',PRIVACY]));
   return[headOf(title,k),w];
 }
 
@@ -106,18 +107,18 @@ const hm=(t,p)=>isNaN(t)?'—':fa(new Intl.DateTimeFormat('en-US',{timeZone:p.tz
 function coming(A,p){const t=timesOn(A,p),n=PRAY.filter(x=>x[0]!=='sunrise').find(([k])=>t[k]>Date.now());return n?[n[0],n[1],t[n[0]],t]:['fajr','سهار',timesOn(A,p,1).fajr,t]}
 const left=ms=>{const m=Math.max(1,Math.round(ms/6e4)),h=Math.floor(m/60),r=m%60;return[h&&(h>1?`${fa(h)} ساعته`:'یو ساعت'),r&&(r>1?`${fa(r)} دقیقې`:'یوه دقیقه')].filter(Boolean).join(' او ')};
 function nextPrayer(){
-  const p=place(),b=el('button',{id:'next',on:()=>topic('+times')},el('span',{svg:'clock'}),el('span',{className:'n'},el('b',{},'د لمانځه وختونه'),el('small',{},p?'…':'خپل ښار وټاکئ')),el('span',{className:p?'at':'go',svg:p?undefined:'left'}));
+  const p=place(),b=el('button',{id:'next',on:()=>topic('+times')},el('span',{className:'chip',css:'--c:var(--y)',svg:'clock'}),el('span',{className:'n'},el('b',{},'د لمانځه وختونه'),el('small',{},p?'…':'خپل ښار وټاکئ')),el('span',{className:p?'at':'go',svg:p?undefined:'left'}));
   if(p){b.lastChild.replaceChildren();adhanReady().then(A=>{const[,t,at]=coming(A,p);b.querySelector('b').textContent='راتلونکی: '+t;b.querySelector('small').textContent=`${left(at-Date.now())} وروسته، ${p.name}`;b.lastChild.textContent=hm(at,p)},()=>{b.querySelector('small').textContent=p.name})}
   return b;
 }
 function where_(again){ // choose a city, or ask the phone
   const s=el('select',{'aria-label':'ښار',onchange:e=>{if(e.target.value==='*')return spot();S.city=e.target.value;S.method='';keep();again()}},new Option('ښار وټاکئ…',''),...S.spot?[new Option('زما ځای','*')]:[],...CITY.map(c=>new Option(L(c[0]),c[0])));s.value=S.city;
   const spot=()=>{if(!navigator.geolocation)return says('دا موبایل ځای نه شي ښودلی');says('ځای لټول کېږي…');navigator.geolocation.getCurrentPosition(g=>{S.spot=[+g.coords.latitude.toFixed(2),+g.coords.longitude.toFixed(2)];S.city='*';S.method='';keep();again()},()=>says('ځای ونه موندل شو. ښار له لېست څخه وټاکئ.'),{timeout:15000,maximumAge:6e5})};
-  return el('div',{className:'card',css:'display:grid;gap:10px'},s,el('button',{className:'pill lite',on:spot},el('span',{svg:'pin'}),'زما د ځای له مخې'));
+  return el('div',{className:'card',css:'display:grid;gap:10px'},s,!place()&&el('div',{className:'towns'},...CITY.slice(0,8).map(c=>el('button',{on:()=>{S.city=c[0];S.method='';keep();again()}},L(c[0])))),el('button',{className:'pill lite',on:spot},el('span',{svg:'pin'}),'زما د ځای له مخې'));
 }
 function timesView(b){
   const p=place(),again=()=>{if(S.bell)bells();if(topicId==='+times')draw_()};b.append(where_(again));
-  if(!p){b.append(el('p',{className:'note'},'خپل ښار وټاکئ، نو د هرې ورځې وختونه به دلته او په کور کې وښودل شي. ستاسو ځای یوازې په همدې موبایل کې ساتل کېږي.'));return}
+  if(!p){b.prepend(picture('dome','art_'));b.append(el('p',{className:'note'},'خپل ښار وټاکئ، نو د هرې ورځې وختونه به دلته او په کور کې وښودل شي. ستاسو ځای یوازې په همدې موبایل کې ساتل کېږي.'));return}
   const box=el('div',{className:'tb'});b.append(box);
   adhanReady().then(A=>{const[k,n,at,t]=coming(A,p);if(!box.isConnected)return;
     box.append(el('table',{},el('tbody',{},...[...PRAY,['last','د شپې وروستۍ درېیمه برخه (تهجد)']].map(([x,l])=>el('tr',{className:x===k?'now-row':''},el('td',{},l,x===k&&el('small',{css:'display:block;font-weight:400'},`${left(at-Date.now())} وروسته`)),el('td',{className:'at'},hm(x===k?at:t[x],p)))))))},()=>box.append(el('p',{className:'none'},'وختونه رانغلل. انټرنېټ وګورئ.')));
@@ -128,7 +129,7 @@ function timesView(b){
 }
 // ---- qibla
 function qiblaView(b){
-  const p=place(),again=()=>{if(topicId==='+qibla')draw_()};b.append(where_(again));if(!p){b.append(el('p',{className:'note'},'خپل ښار وټاکئ یا د ځای تڼۍ ووهئ.'));return}
+  const p=place(),again=()=>{if(topicId==='+qibla')draw_()};b.append(where_(again));if(!p){b.prepend(picture('kaaba','art_'));b.append(el('p',{className:'note'},'خپل ښار وټاکئ یا د ځای تڼۍ ووهئ.'));return}
   adhanReady().then(A=>{if(topicId!=='+qibla')return;
     const q=A.Qibla(new A.Coordinates(p.lat,p.lon)),d=el('div'),say=el('p',{className:'mid'},'');
     const ticks=[...Array(24)].map((_,i)=>`<path d="M100 10v${i%6?6:11}" transform="rotate(${i*15} 100 100)"/>`).join('');

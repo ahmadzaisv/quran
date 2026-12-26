@@ -43,13 +43,13 @@
 .hd .tr{font-size:calc(16.5px*var(--z,1));line-height:1.75;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);white-space:pre-line}.hd .tr[lang=ur]{font-family:Nastaliq,Vazirmatn;line-height:2.35}
 .hd.cut>.ar{max-height:150px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}.hd.cut .sn,.hd.cut .rl{display:none}.hd.cut .tr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .rl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.rl small{color:var(--dim)}.rl button{min-height:34px;padding:0 12px;border-radius:17px;background:var(--soft);font-size:14px}
-.in_{margin:0!important;width:auto!important;justify-content:flex-start;display:flex;align-items:center;gap:4px;font-size:14.5px;min-height:34px}.in_ svg{width:16px;height:16px}.hd.hit_{box-shadow:0 0 0 3px var(--gold)}.wait_{min-height:120px;color:var(--dim)}.more_{height:40px}
+.link_.in_{margin:0!important;width:auto!important;justify-content:flex-start;display:flex;align-items:center;gap:4px;font-size:14.5px;min-height:34px}.link_.in_ svg{width:16px;height:16px}.hd.hit_{box-shadow:0 0 0 3px var(--gold)}.wait_{min-height:120px;color:var(--dim)}.more_{height:40px}
 .flow{display:block}select{max-width:100%}
 #body .list,#body .tar{list-style:none;padding:0;margin:10px 0}#body .list li::marker{content:''}
 .hd.cut .link_{order:9}
 .mrow .wd{flex-wrap:nowrap}
 :root[data-theme=dark]{--cov:#2f2839}.al mark.alq{background:#8fc79a55}
-.segw .seg{display:grid;grid-template-columns:repeat(3,1fr)}
+.segw .seg{flex-wrap:wrap}.segw .seg button{flex:1 1 30%}
 
 .sh_b{display:flex!important;align-items:center;gap:7px;justify-content:flex-start;margin:4px 0 0!important;width:auto!important;min-height:44px;font-size:15.5px}.sh_b svg{width:19px;height:19px}
 .sh_{background:var(--soft);border-radius:16px;padding:6px 16px 14px;margin-top:4px;font-size:calc(16px*var(--z,1));line-height:1.85}.sh_ h4{margin:12px 0 4px;font-size:16px;color:var(--link)}.sh_ p{margin:0 0 9px}.sh_ ul{margin:0;padding-inline-start:20px}.sh_ li{margin:0 0 7px}
@@ -85,3 +85,16 @@ mark.hit{background:#e8c84a66;color:inherit;border-radius:4px;padding:0 1px}
 .empty_{display:grid;justify-items:center;gap:14px;padding:70px 30px;text-align:center;color:var(--dim)}.empty_ svg{width:54px;height:54px;opacity:.55}
 .two_b .pill{overflow:hidden;text-overflow:ellipsis}
 .etop+.note{margin-top:14px}
+
+/* ---- tidier everywhere: lists to choose from, tiles, empty pages */
+select{-webkit-appearance:none;appearance:none;padding:0 14px;padding-inline-end:42px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23948695' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center}
+[dir=ltr] select{background-position:right 14px center}select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#body .card select+select{margin-top:10px}#body .card.slim:has(>select:only-child){padding:0;margin:12px 0}#body .card.slim>select:only-child{border:0;border-radius:20px;height:54px}
+.tile .go_{align-items:stretch;text-align:start;padding:8px 8px 13px}.tile .go_>:not(.pic){margin-inline:8px 6px}.tile .ear{top:auto;bottom:13px;inset-inline-end:13px;width:42px;height:42px;background:var(--soft);color:var(--link)}.tile .ear svg{width:21px;height:21px}.tile:has(.ear) .go_>:not(.pic){margin-inline-end:52px}.tile .ear.on,.tile .ear:active{background:var(--main);color:var(--on)}
+#next .go{color:var(--link)}
+.towns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.towns button{min-height:44px;border-radius:13px;background:var(--soft);font-size:14.5px;font-weight:600;padding:0 2px}
+.art_{display:grid;place-items:center;height:150px;margin:6px 0 14px;border-radius:24px;background:var(--g)}.art_ svg{height:112px;width:auto}:root[data-theme=dark] .art_{background:#cfc4b0;filter:brightness(.88)}
+.art_+.none{padding:8px 14px 4px;font-size:16.5px;line-height:1.8}
+#body .card>h4:first-child{margin:6px 0 8px;font-size:17px}
+.head{min-height:66px}.alb .ear{width:42px;height:42px;background:var(--soft);color:var(--link)}.alb .ear svg{width:20px;height:20px}.alb .ear:active,.alb .ear.on{background:var(--main);color:var(--on)}
+.sw{padding-block:7px}button.sw:not([role=switch]):not(:has(i))::after{content:"";width:9px;height:9px;flex:none;margin-inline-end:4px;border:solid var(--dim);border-width:0 0 2px 2px;transform:rotate(45deg)}[dir=ltr] button.sw:not([role=switch]):not(:has(i))::after{border-width:2px 2px 0 0}

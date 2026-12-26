@@ -16,7 +16,8 @@ const juz={},txt={},leaves=[];
 const LAST=549;                                    // last page that holds Quran text
 const load=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);return r.json()};
 const part=k=>juz[k]??=load('data/j'+String(k).padStart(2,'0')+'.json').then(a=>new Map(a.map(p=>[p.n,p])),e=>{delete juz[k];throw e});
-const text=k=>txt[k]??=load('data/m'+String(k).padStart(2,'0')+'.json').catch(e=>{delete txt[k];throw e});
+const kaf=o=>typeof o==='string'?/[\u0621-\u06d3]/.test(o)?o.replace(/\u0643(?![\u064b-\u0652])/g,'\u06a9'):o:Array.isArray(o)?o.map(kaf):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,kaf(v)])):o;   // the letter kaf in the shape that Pashto writes it; the words stay as they are
+const text=k=>txt[k]??=load('data/m'+String(k).padStart(2,'0')+'.json').then(o=>LANG==='ps'?kaf(o):o).catch(e=>{delete txt[k];throw e});
 const pageData=async n=>(await part(ix.where[n])).get(n);
 const juzOf=(s,a)=>{let k=0;ix.ps.forEach((p,i)=>{if(s>p[0]||s===p[0]&&a>=p[1])k=i});return k+1};
 // the surah at the head of page n (0-based)
