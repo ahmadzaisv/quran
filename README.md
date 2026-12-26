@@ -23,6 +23,8 @@ No accounts, no ads, no tracking: [privacy](https://ahmadzaisv.github.io/quran/p
 - **Word by word in English, Urdu and Persian:** [QuranWBW.com](https://quranwbw.com), as published by [QUL](https://qul.tarteel.ai).
 - **Pictures:** drawn for this app, people without faces.
 - **Finding an ayah by voice:** [Tilawa](https://github.com/yazinsai/tilawa) (c) 2026 yazinsai, MIT, with [ONNX Runtime](https://onnxruntime.ai) (MIT). The model is fetched once from tilawa.dev and runs on the phone; no audio leaves it. Telemetry is not included.
+- **Hadith:** Arabic text, chapters and English translation of the six books from Sunnah.com, by way of [hadith-collections](https://www.npmjs.com/package/hadith-collections); Urdu translation and gradings from [hadith-api](https://github.com/fawazahmed0/hadith-api); Arabic compared with [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data) (ODbL).
+- **Hadith in Pashto and Dari, with explanation and lessons:** [HadeethEnc.com](https://hadeethenc.com), Pashto 1.46.0 and Dari 1.30.0, unchanged.
 - **Search text:** [Tanzil.net](https://tanzil.net) simple text, unchanged.
 - **Tajweed lessons:** the riwayah of Hafs, checked against the rule corpus of [tajweed.quranpedia.net](https://tajweed.quranpedia.net). Example words are heard from al-Husary's teaching recording at everyayah.com.
 - **Spoken Pashto meaning:** read by Omar Khatab (عمر خطاب), source [kabirstori.com](https://kabirstori.com/quran-sharif-pa-pakhto/), streamed from [Pushto Dictionary](https://pushtodictionary.com) ([Pashto Quran Open API](https://github.com/Aziz0346/pashto-quran-open-api)). Text read there: Qiyamuddin Kashaf.
