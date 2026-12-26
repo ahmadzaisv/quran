@@ -9,7 +9,7 @@ const ICON={
   find:'M11 4.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM16 16l4.500 4.500',again:'M4 11V9.500A3.500 3.500 0 0 1 7.500 6H19M16 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5M8 21l-3-3 3-3',
   check:'M5 12.500l4.500 4.500L19 7.500',bin:'M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7',on:'M4 6v12l8-6zM13 6v12l8-6z',wait:'M12 3a9 9 0 1 0 9 9',
   home:'M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM9.500 20.500V14h5v6.500',sound:'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11',
-  gear:'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',size:'M3 18L8 6l5 12M4.700 14h6.600M14.500 18l3.200-8 3.300 8M15.600 15.500h4.300',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500v.2',
+  gear:'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',whole:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',size:'M3 18L8 6l5 12M4.700 14h6.600M14.500 18l3.200-8 3.300 8M15.600 15.500h4.300',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500v.2',
   eye:'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',ear:'M7 9a5 5 0 0 1 10 0c0 3.500-3.500 4-3.500 7a3 3 0 0 1-5.500 1.600M9.800 9.500a2.300 2.300 0 0 1 4.500 0c0 1.500-1.600 1.700-1.600 3',
   mosque:'M4 20.500V12c0-3.500 5-4.500 8-8 3 3.500 8 4.500 8 8v8.500zM9.500 20.500V17a2.500 2.500 0 0 1 5 0v3.500M12 4V2.500',hands:'M11 20v-6.500L8.500 9.800V5a1.300 1.300 0 0 0-2.600 0v5.500L4 15l3.500 5M13 20v-6.500l2.500-3.700V5a1.300 1.300 0 0 1 2.600 0v5.500L20 15l-3.500 5',grid:'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
   drop:'M12 3.500c3.500 4 6 7 6 10.300a6 6 0 0 1-12 0C6 10.500 8.500 7.500 12 3.500zM9.200 14.500a3 3 0 0 0 2.300 2.500',bath:'M4 12h16v2.500a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM7 12V6.500a2 2 0 0 1 4 0M7.500 19.500L6.500 21M16.500 19.500l1 1.500',sand:'M3 18.500c3-6 6-8 9-8s6 2 9 8zM12 7.500V5M7.500 8.500L6 7M16.500 8.500L18 7',
@@ -101,7 +101,7 @@ const playKeys=keys=>play_(keys.map(k=>k.split(':').map(Number)),`${fa(keys.leng
 // ---- moving through the book
 let settling=0,held=false,runPage=0,runBits=[];
 function show(n){
-  now=n;const j=ix.where[n];held=P.i>=0&&n!==runPage;
+  if(Z.box&&Z.n!==n)zOff();now=n;const j=ix.where[n];held=P.i>=0&&n!==runPage;
   const[b,s]=$('where').children;b.textContent=j?sName(surahAt(n)+1):'قرآن کریم';s.textContent=j?`سپاره ${fa(j)}، صفحه ${fa(n)}`:`صفحه ${fa(n)}`;
   tint();for(const m of[n,n+1,n-1,n+2])draw(m);
   leaves.forEach((l,m)=>{if(l&&Math.abs(m-n)>3&&l.key){l.el.replaceChildren();l.key='';l.ov=l.cv=l.p=null}});
@@ -111,7 +111,7 @@ function show(n){
 const tint=()=>root.style.setProperty('--page',pal[ix.tint[now]]);
 function jump(n,smooth){
   n=Math.max(1,Math.min(leaves.length-1,n|0));
-  leaves[n].el.scrollIntoView({behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant',inline:'center',block:'nearest'});
+  if(Z.box&&n!==now)zOff();leaves[n].el.scrollIntoView({behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant',inline:'center',block:'nearest'});
   if(!smooth)show(n);
 }
 const turnRow=n=>el('div',{className:'turn'},n>2&&el('button',{className:'pill lite',on:()=>jump(n-1)},el('span',{svg:'pr'}),'مخکینی مخ'),n<LAST&&el('button',{className:'pill',on:()=>jump(n+1)},'بل مخ',el('span',{svg:'pl'})));
@@ -292,7 +292,7 @@ function tick(){
     const last=runBits[runBits.length-1][2],count=last[4]-1+last.length-6;let[w,exact]=wordNow();if(!exact)w=Math.floor(w*count);
     const bit=runBits.find(([,,h])=>w>=h[4]-1&&w<h[4]-1+h.length-6);
     if(bit&&bit[0]!==runPage){const with_=now===runPage&&under()==='reader';runPage=bit[0];if(S.follow&&with_)jump(runPage,true);backState()}
-    const word=exact&&S.word?w:-1;if(word!==lit.word){lit.word=word;highlight(runPage);inSight();if(top_()==='play')wordCard()}
+    const word=exact&&S.word?w:-1;if(word!==lit.word){lit.word=word;highlight(runPage);inSight();zFollow();if(top_()==='play')wordCard()}
   }
   if(top_()==='play'&&!seeking)seekState();
   raf=requestAnimationFrame(tick);
@@ -344,7 +344,7 @@ function sources(){
 }
 function help(){
   notice('د اپ کارول',...paras([
-    ['لوستل','صفحه په ګوته واړوئ. د سورت پر نوم ګوته کېږدئ چې بل سورت یا صفحه ولټوئ.'],
+    ['لوستل','صفحه په ګوته واړوئ. په دوو ګوتو، یا دوه ځله پرله‌پسې په ټکولو، صفحه لویه کړئ. د سورت پر نوم ګوته کېږدئ چې بل سورت یا صفحه ولټوئ.'],
     ['یو آیت','پر آیت ګوته کېږدئ: معنا، هماغه یو آیت، له هماغه ځایه روان تلاوت، یا نښه.'],
     ['اورېدل','د «اورېدل» په برخه کې قاري وټاکئ او پر سورت ګوته کېږدئ. د زړه په تڼۍ سورت خوښولی شئ. د ښکته غشي په تڼۍ یې په موبایل کې ساتلی شئ، چې بې انټرنېټه هم وغږېږي.'],
     ['پلېر','د لاندې غږ پر کرښه ګوته کېږدئ: آیت، معنا، ۱۰ ثانیې شاته او مخکې، تکرار، چټکتیا او د خوب ټایمر.'],
@@ -410,7 +410,7 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'){e.preventDefault();jump(now+1,true)}else if(e.key==='ArrowRight'){e.preventDefault();jump(now-1,true)}
   else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('dPlay').click()}
 });
-let turnT=0;new ResizeObserver(()=>{if(!leaves.length)return;clearTimeout(turnT);turnT=setTimeout(()=>jump(now),90)}).observe(book);
+let turnT=0;new ResizeObserver(()=>{if(!leaves.length)return;clearTimeout(turnT);turnT=setTimeout(()=>{zOff();jump(now)},90)}).observe(book);
 addEventListener('hashchange',()=>{if(history.state)return;try{history.replaceState({n:++deep},'',location.href)}catch(e){}const m=/^#page-(\d+)$/.exec(location.hash);if(m&&+m[1]!==now)goTo(+m[1])});
 
 // ---- start

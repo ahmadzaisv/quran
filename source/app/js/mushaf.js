@@ -124,7 +124,7 @@ async function draw(n){
   try{
     const w=fit(),wide=turns(n),[cv,p,cells,H]=wide?await bigCanvas(n,w,SIZE[big]*(w>520?.8:1)):await pageCanvas(n,big?Math.floor(Math.min(w,ix.w*1.4)):w),box=document.createElement('div'),ov=document.createElement('div');
     box.className='page'+(wide?' wide':'');ov.className='over';box.append(cv,ov);leaf.cells=cells;leaf.size=[w,H];
-    leaf.el.replaceChildren(box,...wide?[turnRow(n)]:[]);leaf.el.scrollTop=0;leaf.key=key;leaf.p=p;leaf.ov=ov;leaf.cv=cv;touchPage(cv,p,leaf);highlight(n);
+    if(Z.n===n)zOff();leaf.el.replaceChildren(box,...wide?[turnRow(n)]:[]);leaf.el.scrollTop=0;leaf.key=key;leaf.p=p;leaf.ov=ov;leaf.cv=cv;touchPage(cv,p,leaf);highlight(n);
   }catch(e){
     const m=document.createElement('p'),b=document.createElement('button');m.textContent='صفحه رانغله.';b.textContent='بیا هڅه وکړئ';b.className='pill';b.onclick=()=>draw(n);
     leaf.el.replaceChildren(m,b);leaf.key='';

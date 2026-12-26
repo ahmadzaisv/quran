@@ -190,7 +190,7 @@
 189|Prayer times
 190|Compare them with the times of your own mosque. Tool: 
 191|Fonts
-192|Swipe to turn the page. Tap the name of the surah to find another surah or page.
+192|Turn the page with a finger. Make it larger with two fingers, or with two quick taps. Tap the name of the surah to look for another surah or page.
 193|One ayah
 194|Tap an ayah for its meaning, that ayah alone, recitation from there on, or a bookmark.
 195|In “Listen”, choose a reciter and tap a surah. The heart marks a favourite; the down arrow keeps the surah on your phone so that it plays without internet.
@@ -985,3 +985,4 @@
 984|Notice
 985|Claude (AI). Not yet checked by a scholar.
 986|The Pashto translation of this hadith is not ready yet.
+987|Whole page

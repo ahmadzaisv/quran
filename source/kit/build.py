@@ -9,7 +9,7 @@ def page(head,tail):
     assert "'js/listen.js'" in js;js=js.replace("'js/listen.js'","'"+LISTEN+"'");assert 'HVER_' in js;js=js.replace('HVER_',HVER)
     s,n=re.subn(r'(<script src="js/\w+\.js"></script>\s*)+<script>start_\(\)</script>\s*',lambda m:"<script>\n'use strict';\n"+js+'\nstart_();\n</script>\n'+tail,s);assert n==1
     return s.replace('<!--web-->\n',head)
-PARTS=('lang','mushaf','player','pics','app','sound','extra','mean','voice','find','deen','learn','hadith','hifz','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
+PARTS=('lang','mushaf','player','pics','app','zoom','sound','extra','mean','voice','find','deen','learn','hadith','hifz','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
 # ---- the languages. Pashto stands in the code; tr.mjs takes the texts out of it, and every one of them must have its three translations
 def tongue():
     D={l:{} for l in LANGS}
