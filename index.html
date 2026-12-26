@@ -2315,7 +2315,7 @@ function hdKeep(B){ // the whole book on the phone
     if(bad){b.disabled=false;t_.textContent=L("ټول رانغلل. بیا هڅه وکړئ.")}else{S.hk=[...S.hk||[],B+HVER];keep();t_.textContent=L("اوس بې انټرنېټه هم لوستل کېږي")}}},el('span',{svg:has?'check':'down'})),t_=el('small',{},has?L("بې انټرنېټه هم لوستل کېږي"):L("نږدې {0} MB",fa(hx.by[B][2]||3)));
   b.append(el('span',{},el('b',{},has?L("دا کتاب په موبایل کې دی"):L("ټول کتاب په موبایل کې وساتئ")),t_));return b;
 }
-const HVER=RAW('9f73bc42');
+const HVER=RAW('4e1c1e5e');
 let hdOnly=false;            // only those that have our own language
 function hdKitabView(b,id){
   const[,B,k_,i_]=id.split('/'),k=+k_,at=i_===''||i_===undefined?-1:+i_,again=()=>{const i=hdNear();topicId=`+hk/${B}/${k}/${i<0?'':i}`;b.replaceChildren();hdKitabView(b,topicId)};
