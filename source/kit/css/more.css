@@ -134,3 +134,5 @@ select{-webkit-appearance:none;appearance:none;padding:0 14px;padding-inline-end
 .tiles.big2{grid-template-columns:1fr 1fr}
 .verse .ln{height:auto;overflow:visible;background:none;margin:0;border-radius:0}
 #notice #find{background:var(--soft);margin:8px 0}
+#emT b,#emT small{width:100%;text-align:start}
+#rBar .eq b{background:var(--gold)}

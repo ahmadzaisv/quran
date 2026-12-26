@@ -36,7 +36,7 @@ function raPlay(r){
 }
 function raStop(){if(!RA.on)return;RA.on=RA.busy=false;RA.a.pause();RA.a.removeAttribute('src');RA.a.load();epKeys(0);raTell()}
 function raTell(){
-  const b=$('rBar');b.hidden=!RA.on;if(RA.on){b.querySelector('b').textContent=raName(RA.at)[0];b.querySelector('small').textContent=RA.busy?'نښلول کېږي…':'د قرآن راډیو';b.querySelector('.eq_').classList.toggle('still',RA.busy)}
+  const b=$('rBar');b.hidden=!RA.on;if(RA.on){b.querySelector('span b').textContent=raName(RA.at)[0];b.querySelector('small').textContent=RA.busy?'نښلول کېږي…':'د قرآن راډیو';b.querySelector('.eq_').classList.toggle('still',RA.busy)}
   $('tBar').hidden=P.i<0&&G.i<0&&!RA.on;stayOn(false);for(const x of document.querySelectorAll('[data-ra]')){const me=RA.on&&RA.at[0]===x.dataset.ra;x.setAttribute('aria-pressed',me);x.querySelector('.go').innerHTML=ic(me?RA.busy?'wait':'pause':'play',!(me&&RA.busy))}
 }
 RA.a.onplaying=()=>{RA.busy=false;raTell()};RA.a.onwaiting=()=>{if(RA.on){RA.busy=true;raTell()}};RA.a.onerror=()=>{if(RA.on&&RA.a.getAttribute('src')){raStop();says('دا راډیو اوس نه نښلېږي. بله یې وټاکئ.')}};
