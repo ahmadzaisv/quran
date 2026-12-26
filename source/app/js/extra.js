@@ -3,7 +3,7 @@
 
 // ---- the four languages
 function tongueSheet(first){
-  const names=RAW({ps:['پښتو','د اپ او معنا ژبه پښتو'],prs:['دری','زبان برنامه و ترجمه دری'],ur:['اردو','ایپ اور ترجمے کی زبان اردو'],en:['English','App and translation in English']});
+  const names=RAW({ps:['پښتو','د اپ او معنا ژبه: پښتو'],prs:['دری','زبان برنامه و ترجمه: دری'],ur:['اردو','ایپ اور ترجمے کی زبان: اردو'],en:['English','App and translation in English']});
   inOf('tongue').replaceChildren(...real([first&&el('p',{className:'langs4'},...Object.values(RAW({a:'ژبه وټاکئ',b:'زبان را انتخاب کنید',c:'زبان منتخب کریں',d:'Choose your language'})).map(t=>el('span',{dir:'auto'},t))),
     el('div',{className:'tongues',role:'radiogroup'},...Object.entries(names).map(([k,[t,sub]])=>el('button',{role:'radio','aria-checked':String(k===LANG&&!first),lang:TONGUE[k][2],dir:TONGUE[k][1],on:()=>setLang(k)},el('b',{},t),el('small',{},sub)))),
     !first&&el('p',{className:'hint'},'د معنا ژبه په «معنا» او «غږ» کې جلا هم بدلولی شئ.')]));
