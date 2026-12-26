@@ -986,3 +986,10 @@
 985|Claude (AI). Not yet checked by a scholar.
 986|The Pashto translation of this hadith is not ready yet.
 987|Whole page
+988|Chain
+989|The six books
+990|Subjects
+991|Name of a part, or number of a hadith
+992|Pashto
+993|In Pashto
+994|Sahih and hasan
