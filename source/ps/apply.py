@@ -27,9 +27,9 @@ ENDN=re.compile(r' (?:وفي الباب|قال وفي الباب|قال هذا �
 for f in sorted(glob.glob('out/*.txt')):
     K=json.load(open(f[:-4]+'.keys.json'))
     for l in open(f).read().strip().split('\n'):
-        n,t=l.split('|',1);kind,t=t[0],t[2:].strip();g=GK.get(K[int(n)])
+        n,t=l.split('|',1);kind,t=t[0],t[2:].strip();kk=K[int(n)];kk,q0=kk if isinstance(kk,list) else (kk,None);g=GK.get(kk)
         if not g:raise SystemExit(('no group',f,n))
-        a=S[g[1][0]][2];ca=core(ENDN.sub('',a));pa=bool(PRO.search(a))
+        a=S[g[1][0] if q0 is None else q0][2];ca=core(ENDN.sub('',a));pa=bool(PRO.search(a))
         for q in g[1]:
             b=S[q][2];pb=bool(PRO.search(END.sub('',' '+b)))
             if core(ENDN.sub('',b))!=ca:skip['words']+=1;why['words'].append((n,a[:90],b[:120]));continue
@@ -60,6 +60,26 @@ if os.path.exists('slip.json'):
                     S[q]=(*WHO[n].split('|'),'')
                 t=frame(q,kind,t)
             OUT[q]='!'+t
+# whole parts, hadith by hadith: "book part place|kind text" (a line that begins otherwise goes on with the one before)
+RX_=re.compile(r'(?m)^(?=(?:bukhari|muslim|abudawud|tirmidhi|nasai|ibnmajah) \d+ \d+\|)');PL={(r[0],r[1],r[2]):q for q,r in enumerate(rows)};MIS=[]
+for f in sorted(glob.glob('out/*.rows')):
+    for x in RX_.split(open(f).read()):
+        if not x.strip():continue
+        a,t=x.split('|',1);b,k,i=a.split();q=PL[b,int(k),int(i)];kind,t=t[0],' '.join(t[2:].split())
+        if kind=='F':OUT[q]=t
+        elif S[q]:
+            if STORY.search(before(q)):MIS.append(('story before',a,before(q)[-150:]))
+            OUT[q]=frame(q,kind,t)
+        else:MIS.append(('no teller',a,rows[q][4][:160]))
+# the same words told by another, or in another book
+for f in sorted(glob.glob('out/*.rows')):
+    for x in RX_.split(open(f).read()):
+        if not x.strip() or x.split('|',1)[1][0]=='F':continue
+        a,t=x.split('|',1);b,k,i=a.split();q=PL[b,int(k),int(i)];kind,t=t[0],' '.join(t[2:].split())
+        if not S[q]:continue
+        a=S[q][2];ca=core(ENDN.sub('',a));pa=bool(PRO.search(END.sub('',' '+a)))
+        for z in cl.get(key(a),[]):
+            if z not in OUT and core(ENDN.sub('',S[z][2]))==ca and bool(PRO.search(END.sub('',' '+S[z][2])))==pa and not STORY.search(before(z)):put(z,frame(z,kind,t))
 n1=len(OUT)
 # "the like of it": a chain that only points to the hadith before it
 LIKE=re.compile(r'^(?:(?:عن|ان|قال|قالت|يقول|انه|انها|سمعت|رفعه|يرفعه|زوج|ام المومنين) ?|(?:النبي|رسول الله|نبي الله|ابو القاسم) ?)*(?:(?:فذكر|وذكر|ذكر|في|بهذا|هذا|الاسناد|الحديث|المعني) ?)*(?:بمثله|نحوه|بنحوه|مثله|مثل ذلك|بمثل ذلك|بنحو ذلك|نحو ذلك|بمثل هذا|بنحو هذا|نحو هذا|بهذا الحديث|بمثل هذا الحديث|بهذا المعني|بمعناه|(?:بمثل|مثل|بنحو|نحو|بمعني) (?:حديث|معني حديث|حديثهم|حديثهما)(?: \S+){0,4})(?: (?:سوا|بمعناه|في معناه|الحديث|بهذا الاسناد))?$')
@@ -83,6 +103,7 @@ for q,r in enumerate(rows):
     s=S[q];n=s and not re.search(r'(?<!\S)(?:عن|سمعت|سمع) (?!النبي|رسول|نبي)',t[len(t)-len(s[2]):]) and s[2] or None
     put(q,f'له {s[0]} {G_[s[1]]} څخه هم د مخکیني حدیث په څېر روایت شوی دی.' if n is not None and s else 'دا حدیث له یوه بل سند سره هم د مخکیني حدیث په څېر روایت شوی دی.')
 n2=len(OUT)
+if MIS and __name__=='__main__':[print('LOOK',x) for x in MIS]
 if __name__=='__main__':
     print('translated',n1,'like the one before',n2-n1,'left out',dict(skip))
     import random;R=random.Random(4)

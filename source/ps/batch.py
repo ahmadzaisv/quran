@@ -19,5 +19,19 @@ def orig(q):
 DB='tr.json'                      # key -> Pashto
 db=json.load(open(DB)) if os.path.exists(DB) else {}
 if __name__=='__main__':
-    n=int(sys.argv[1]);todo=[g for g in G if g[0] not in db][:n];json.dump([g[0] for g in todo],open('now.json','w'),ensure_ascii=False)
-    for i,g in enumerate(todo):print(f'{i}|{orig(g[1][0])}')
+    # batch.py <how many> <name>: the next texts that have no Pashto yet, the most useful first -> out/<name>.keys.json
+    import apply
+    n=int(sys.argv[1]);name=sys.argv[2]
+    todo=[]
+    for g in G:
+        l=[q for q in g[1] if q not in apply.OUT and not has(rows[q])]
+        if l and not apply.STORY.search(apply.before(l[0])):todo.append((len(l)/(g[2]+8),g[0],l))
+    todo.sort(key=lambda x:-x[0]);print(len(todo),'texts left;',sum(len(x[2]) for x in todo[:n]),'cards in this batch');todo=todo[:n]
+    json.dump([[k,l[0]] for _,k,l in todo],open(f'out/{name}.keys.json','w'),ensure_ascii=False)
+    SH=[(r'^(?:أنه |أنها )?(?:قال |قالت |يقول |تقول )?(?:قال|قالت) (?:رسول الله|النبي|نبي الله) ﷺ[ :،.]*','R '),(r'^(?:عن|أن) (?:النبي|رسول الله|نبي الله) ﷺ (?:أنه )?قال[ :،.]*','R '),(r'^(?:قال |قالت |يقول )?سمعت (?:النبي|رسول الله|نبي الله) ﷺ (?:يقول|قال)[ :،.]*','R '),(r'^(?:يقول|تقول|قال|قالت) (?=كان|نهى|ما|أن|إن|رأيت|كنا|كنت|سئل|لعن|لم)','')]
+    for i,(_,k,l) in enumerate(todo):
+        s=orig(l[0])
+        for a,b in SH:
+            t=re.sub(a,b,s)
+            if t!=s:s=t;break
+        print(f'{i}|{s}'+(f' [{len(l)}]' if len(l)>2 else ''))

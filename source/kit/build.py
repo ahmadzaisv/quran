@@ -44,7 +44,7 @@ for r,_,fs in os.walk(O+'/web/data'):
         if not os.path.exists(f'{A}/{os.path.relpath(r,O+"/web")}/{f}'):os.remove(f'{r}/{f}')
 # files that change with the app carry their content in their name, so an older copy kept on a phone is never mixed with newer code
 NAMED={}
-HVER=hashlib.sha256(b''.join(f.encode()+open(f,'rb').read() for f in sorted(os.path.join(r,x) for r,_,fs in os.walk(A+'/data/h') for x in fs))).hexdigest()[:8]   # the hadith texts keep a store of their own on the phone, so an update of the app does not throw them away
+HVER=hashlib.sha256(b''.join(f.encode()+open(f,'rb').read() for f in sorted(os.path.join(r,x) for r,_,fs in os.walk(A+'/data/h') for x in fs if not re.search(r'-ps\.json$|index\.json$',x)))).hexdigest()[:8]   # (our own Pashto grows from day to day and is asked for anew each time) the hadith texts keep a store of their own on the phone, so an update of the app does not throw them away
 for f in os.listdir(O+'/web/js') if os.path.isdir(O+'/web/js') else []:
     if f.startswith('listen'):os.remove(f'{O}/web/js/{f}')
 b=open(A+'/js/listen.js','rb').read();LISTEN=f'js/listen-{hashlib.sha256(b).hexdigest()[:8]}.js';os.makedirs(O+'/web/js/ort',exist_ok=True);open(f'{O}/web/{LISTEN}','wb').write(b)
@@ -115,6 +115,7 @@ self.addEventListener('fetch',e=>{
   if(TIMES.test(u.href)){e.respondWith(caches.open('quran-times-1').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}
   if(u.origin!==location.origin)return;
   if(/\\/audio\\/[^/]+\\.mp3$/.test(u.pathname)){e.respondWith(voice(e));return}
+  if(/\\/data\\/h\\/.*(-ps|index)\\.json$/.test(u.pathname)){e.respondWith(caches.open('quran-hadith-HVER_').then(async c=>{try{const r=await fetch(e.request);if(r.ok&&r.status===200)c.put(e.request,r.clone());if(r.ok||r.status===404)return r}catch(x){}return await c.match(e.request)||Response.error()}));return}
   if(/\\/data\\/h\\//.test(u.pathname)){e.respondWith(caches.open('quran-hadith-HVER_').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok&&r.status===200)c.put(e.request,r.clone());return r}))));return}
   if(/\\/js\\/(ort\\/|listen-)/.test(u.pathname)){e.respondWith(caches.open('quran-times-1').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}   // for listening: large, and the same from one version to the next
   if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(NAME).then(c=>c.put('./',k)))}return r}).catch(()=>caches.match('./')));e.waitUntil(fill());return}

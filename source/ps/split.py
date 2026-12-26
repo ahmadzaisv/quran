@@ -50,7 +50,7 @@ def split(t):
         else:break
     k=best[2];p=NM.get(k) or NM.get(re.sub('ا$','',k));return p[0],p[1],t[best.end():].strip()
 HEAD=re.compile(r'^(?:(?:زوج النبي|ام المومنين|الانصاري|انه|انها|قال|قالت|يقول|تقول|ان|حدثه|اخبره|حدثهم|اخبرته|حدثته|اخبرهم|يحدث|وهو|صاحب رسول الله|رضي الله)(?= ))+ ?')
-from enc import NZ,var,END
+from words import NZ,var,END
 def key(t):
     t=END.sub('',' '+t).strip();return ' '.join(var(x) for x in t.split() if x not in NZ or x=='لا')
 if __name__=='__main__':
