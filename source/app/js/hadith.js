@@ -35,7 +35,7 @@ const encTells=id=>{if(LANG==='ps'&&!hEnc.tr[id]?.[3])return[];const box=el('div
     box.hidden=false;b.setAttribute('aria-expanded',true)}});b.append(el('span',{},LANG==='ps'?'معنا او درسونه':'شرحه او درسونه'));return[b,box]};
 const hdOwn=(b,k)=>LANG==='ps'&&hx.own?.ps?.[b]?.[k]?hdGet(`${b}/${k}-ps`).catch(()=>[]):Promise.resolve([]);          // our own Pashto
 const hdHas=(b,k)=>LANG==='ps'&&hx.own?hx.own.ps[b][k]:Object.values(hEnc?.m[b]?.[k]||{}).filter(e=>e[LANG==='ps'?0:1]).length;   // how many of a part are in the reader's language
-const hdHasAll=()=>encHas?HB.reduce((s,[b])=>s+hdKitabs(b).reduce((n,_,k)=>n+hdHas(b,k),0),0):0,hdBy=()=>L('Claude (مصنوعي ځیرکتیا). عالم لا نه ده کتلې.');
+const hdHasAll=()=>encHas?HB.reduce((s,[b])=>s+hdKitabs(b).reduce((n,_,k)=>n+hdHas(b,k),0),0):0,hdBy=()=>L('Claude (مصنوعي ځیرکتیا).');
 const encBy=()=>`HadeethEnc.com ${hEnc.no()}`,hdWay=()=>LANG==='en'?'ltr':'rtl';
 // the words that were looked for, marked where they stand
 function hdMark(box,words){

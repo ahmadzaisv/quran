@@ -9,7 +9,7 @@ def page(head,tail):
     assert "'js/listen.js'" in js;js=js.replace("'js/listen.js'","'"+LISTEN+"'");assert 'HVER_' in js;js=js.replace('HVER_',HVER)
     s,n=re.subn(r'(<script src="js/\w+\.js"></script>\s*)+<script>start_\(\)</script>\s*',lambda m:"<script>\n'use strict';\n"+js+'\nstart_();\n</script>\n'+tail,s);assert n==1
     return s.replace('<!--web-->\n',head)
-PARTS=('lang','mushaf','player','pics','app','zoom','sound','extra','mean','voice','find','deen','learn','hadith','hifz','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
+PARTS=('lang','mushaf','player','pics','app','zoom','sound','extra','mean','voice','find','deen','learn','hadith','hifz','editions','world','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
 # ---- the languages. Pashto stands in the code; tr.mjs takes the texts out of it, and every one of them must have its three translations
 def tongue():
     D={l:{} for l in LANGS}
@@ -95,7 +95,7 @@ const PACK_=n=>`data/${n}/`;
 self.addEventListener('message',e=>{const l=e.data&&e.data.keep;if(!/^(en|fa|ur)$/.test(l||''))return;e.waitUntil((async()=>{const c=await caches.open(NAME);for(let i=1;i<31;i++){const f=PACK_(l)+String(i).padStart(2,'0')+'.json';if(!await c.match(f))try{await c.add(f)}catch(x){return}}})())});   // the meanings in the chosen language
 const NAME='quran-%s',SHELL=%s,REST=%s,TIMES=/^https:\\/\\/(mp3quran\\.net\\/api\\/v3\\/ayat_timing|api\\.qurancdn\\.com\\/api\\/qdc\\/audio)/;   // when each ayah begins, kept once asked for
 self.addEventListener('install',e=>{e.waitUntil(caches.open(NAME).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('quran-')&&k!==NAME&&k!=='quran-times-1'&&k!=='quran-hadith-HVER_')await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('quran-')&&k!==NAME&&k!=='quran-times-1'&&k!=='quran-ed-1'&&k!=='quran-hadith-HVER_')await caches.delete(k);await self.clients.claim()})())});
 let filling;const fill=()=>filling??=(async()=>{const c=await caches.open(NAME);for(const f of REST)if(!await c.match(f))try{await c.add(f)}catch(e){filling=null;return}})();
 // the Pashto narration: heard at once from the network, kept whole after the first time, and then cut to the piece the player asks for
 const VOICE_=%s,keeping=new Set;
@@ -113,7 +113,7 @@ async function voice(e){
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);if(e.request.method!=='GET')return;
   if(TIMES.test(u.href)){e.respondWith(caches.open('quran-times-1').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}
-  if(u.origin!==location.origin)return;
+  if(u.origin!==location.origin||/\\/data\\/(ed|tr)\\//.test(u.pathname))return;   // the editions and the other languages are kept by the page itself
   if(/\\/audio\\/[^/]+\\.mp3$/.test(u.pathname)){e.respondWith(voice(e));return}
   if(/\\/data\\/h\\/.*(-ps|index)\\.json$/.test(u.pathname)){e.respondWith(caches.open('quran-hadith-HVER_').then(async c=>{try{const r=await fetch(e.request);if(r.ok&&r.status===200)c.put(e.request,r.clone());if(r.ok||r.status===404)return r}catch(x){}return await c.match(e.request)||Response.error()}));return}
   if(/\\/data\\/h\\//.test(u.pathname)){e.respondWith(caches.open('quran-hadith-HVER_').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(r=>{if(r.ok&&r.status===200)c.put(e.request,r.clone());return r}))));return}

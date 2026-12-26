@@ -40,7 +40,7 @@ function toggleMark(m){const k=m.join(),had=isMarked(m);marks=had?marks.filter(x
 Object.assign(P,{rec:qari(S.rec),rate:S.rate,each:S.each,all:S.all,voice:S.voice});
 
 let toastT=0;
-function says(t,ms=2600){const s=under();$('toast').style.bottom=(s==='reader'?$('foot'):s==='home'?$('tabs').parentNode:$('tBar')).offsetHeight+14+'px';$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,ms)}
+function says(t,ms=2600){const s=under();$('toast').style.bottom=(s==='reader'?$('foot'):s==='home'?$('tabs').parentNode:s==='edn'?$('eFoot'):$('tBar')).offsetHeight+14+'px';$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,ms)}
 
 // ---- names
 const sName=s=>LANG==='en'?EN_S[s-1]:ix.surahs[s-1][0],aName=(s,a)=>a?`${sName(s)}، آیت ${fa(a)}`:'بسم الله الرحمن الرحیم';
@@ -54,7 +54,7 @@ function spans(keys){ // 'البقرة ۴۴–۴۶، ۵۰'
 }
 
 // ---- screens. The back button of the phone closes what is on top
-const SHEET=['play','qari','pick','opts','tongue','mean','more','notice','eye','hear'],SCREEN=['home','topic'];
+const SHEET=['play','qari','pick','opts','tongue','mean','more','notice','eye','hear'],SCREEN=['home','topic','edn'];
 let stack=['home'],deep=0,want=null,wasOn='home';
 const top_=()=>stack[stack.length-1],isSheet=x=>SHEET.includes(x);
 const under=()=>isSheet(top_())?stack[stack.length-2]:top_();          // the screen in use, beneath a sheet
@@ -63,8 +63,8 @@ function paint(){
   for(const x of SHEET){$(x).hidden=x!==t;if(x!==t)$(x).style.transform=''}
   for(const x of SCREEN)$(x).hidden=x!==s;
   $('scrim').hidden=!isSheet(t);document.body.classList.toggle('side',isSheet(t)&&s==='reader');if(t!=='mean')meanAt=null;if(t!=='hear'&&EAR.stop)hearStop();if(s!==wasOn){wasOn=s;if(G.i>=0)quiet();if(s!=='reader'&&HZ.on)hzOff()}
-  const m=$('mini'),bar=s==='home'?$('tabs').parentNode:s==='topic'?$('tBar'):$('foot');if(m.parentNode!==bar)s==='reader'?bar.insertBefore(m,$('dock')):bar.prepend(m);const g=$('guide');if(s!=='reader')bar.prepend(g);
-  $('tBar').hidden=P.i<0&&G.i<0;$('toast').hidden=true;setTimeout(history_,0);backState();
+  const m=$('mini'),bar=s==='home'?$('tabs').parentNode:s==='topic'?$('tBar'):s==='edn'?$('eFoot'):$('foot');if(m.parentNode!==bar)s==='reader'?bar.insertBefore(m,$('dock')):bar.prepend(m);const g=$('guide');if(s!=='reader')bar.prepend(g);
+  {const r=$('rBar');if(r)(s==='home'?$('tabs').parentNode:s==='edn'?$('eFoot'):s==='reader'?$('foot'):$('tBar')).prepend(r)}$('tBar').hidden=P.i<0&&G.i<0&&!RA.on;$('toast').hidden=true;setTimeout(history_,0);backState();
 }
 function history_(){ // keep the browser's own history as deep as the stack
   const n=stack.length-1;if(want!==null||n===deep)return;
@@ -211,11 +211,11 @@ function homeTab(){
       el('div',{className:'two'},el('button',{className:'r',on:()=>goTo(n)},el('span',{svg:'book'}),'لوستل'),el('button',{className:'a',on:()=>{wake();goTo(n);playFrom(n)}},el('span',{svg:['play',1]}),'اورېدل'))))));
   $('pane').replaceChildren(hero,el('div',{className:'wrap'},el('div',{id:'ask'},el('button',{className:'t',on:()=>{setTab('Q');home(1)}},el('span',{svg:'find'}),'آیت یا سورت ولټوئ'),el('button',{className:'mic','aria-label':'مایک: آیت ووایئ، اپ یې پیدا کوي',on:hearSheet},el('span',{svg:'mic'}),'ووایئ')),nextPrayer(),
     el('button',{className:'card_ ear_',on:()=>{setTab('L');home()}},el('span',{className:'chip',css:'--c:var(--b)',svg:'ear2'}),el('span',{className:'x'},el('b',{},hr?'اورېدلو ته دوام ورکړئ':'تلاوت واورئ'),el('small',{},hr?`${aName(hr.s,hr.a)}، ${qari(hr.rec).name}`:'شل قاریان، او معنا په څلورو ژبو')),el('span',{className:'go',svg:'left'})),
-    ...real([hifzCard()]),el('div',{className:'tiles big2'},tile('hifz','g','د حافظانو برخه','سبق، دور، ازموینه',()=>topic('+hifz')),tile('hadith','l','احادیث','شپږ معتبر کتابونه',()=>topic('+hadith'))),planCard(),dayCard(),
+    ...real([hifzCard()]),el('div',{className:'tiles big2'},tile('hifz','g','د حافظانو برخه','سبق، دور، ازموینه',()=>topic('+hifz')),tile('hadith','l','احادیث','شپږ معتبر کتابونه',()=>topic('+hadith')),tile('eds','y','د قرآن نسخې','د بېلابېلو هېوادونو',()=>topic('+ed')),tile('radio','o','د قرآن راډیو','شپه او ورځ',()=>topic('+radio'))),planCard(),dayCard(),
     el('div',{className:'tiles'},tile('salah','g','لمونځ زده کړئ','ګام په ګام',()=>topic('salah')),tile('wudu','b','اودس','ګام په ګام',()=>topic('wudu')),
       tile('letter','p','تجوید زده کړئ','دولس لنډ درسونه',()=>topic('+tajwid')),tile('dua','l','دعاګانې','د هرې ورځې',()=>{nPart='D';setTab('N');home()}),tile('sun','o','سهار او ماښام','اذکار',()=>topic('morning')),
       tile('tasbih','p','تسبیح','شمېرونکی',()=>topic('+tasbih')),tile('kaaba','b','قبله','د کعبې لوری',()=>topic('+qibla')),tile('names','g','د الله ۹۹ نومونه','له معنا سره',()=>topic('names')),
-      tile('dome','y','د رسول الله ﷺ نسب','تر عدنان پورې',()=>topic('nasab')),tile('qmic','o','آیت پیدا کړئ','په مایک کې یې ووایئ',hearSheet))));
+      tile('track','g','زما لمونځونه','نننۍ او قضايي',()=>topic('+track')),tile('cal','l','هجري کلیزه','مهمې ورځې',()=>topic('+cal')),tile('dome','y','د رسول الله ﷺ نسب','تر عدنان پورې',()=>topic('nasab')),tile('qmic','o','آیت پیدا کړئ','په مایک کې یې ووایئ',hearSheet))));
   pageCanvas(n,92).then(x=>thumb.replaceChildren(x[0]),()=>{});
 }
 const plain=s=>String(s).normalize('NFKD').replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u200c]/g,'').replace(/[إأآٱ]/g,'ا').replace(/[ىيیېۍئ]/g,'ی').replace(/[كک]/g,'ک').replace(/[ةهہۂۃە]/g,'ه').replace(/ں/g,'ن').replace(/ؤ/g,'و').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
@@ -260,7 +260,7 @@ let shown='',at_=0;
 const placed=()=>P.list.length>1?`${fa(at_+1)} له ${fa(P.list.length)}`:'';
 const nowName=it=>(it.m?'معنا: ':'')+aName(it.s,it.a);
 function tell(){
-  const it=P.q[P.i],live=!!it;$('mini').hidden=!live||G.i>=0;$('tBar').hidden=!live&&G.i<0;
+  const it=P.q[P.i],live=!!it;$('mini').hidden=!live||G.i>=0;$('tBar').hidden=!live&&G.i<0&&!RA.on;
   if(live)at_=Math.max(0,P.list.findIndex(x=>x[0]===it.s&&x[1]===Math.max(1,it.a)));
   const icon=P.busy?'wait':P.on?'pause':'play';
   lab('dPlay',icon,'',icon==='play');$('dPlay').firstChild.classList.toggle('spin',P.busy);$('dPlay').setAttribute('aria-label',P.on?'ودروئ':live?'دوام ورکړئ':'له دې مخه واورئ');
@@ -330,6 +330,8 @@ function sources(){
     ['تلاوتونه','د نوموړو قاریانو تلاوتونه پرته له بدلونه غږېږي. سرچینې: ',link('https://mp3quran.net','mp3quran.net'),' · ',link('https://quran.com','quran.com'),' · ',link('https://everyayah.com/','everyayah.com'),'. د کلمو وختونه: ',link('https://github.com/cpfair/quran-align','quran-align'),' (CC BY 4.0).'],
     ['د معنا غږونه','پښتو: عمر خطاب، د قیام الدین کشاف ژباړه. فارسي او انګلیسي: QuranEnc.com. اردو: شمشاد علي خان. سرچینې: ',link('https://pushtodictionary.com','Pushto Dictionary'),' · ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://everyayah.com/','everyayah.com'),'.'],
     ['لیکلې معناوې','پښتو او انګلیسي: د رواد الترجمة مرکز. دري: مولوي محمد انور بدخشاني. اردو: مولانا فتح محمد جالندهري. سرچینې: ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://tanzil.net','Tanzil.net'),' · ',link('https://github.com/fawazahmed0/quran-api','quran-api'),'.'],
+    ['د قرآن نسخې','د مدینې، ورش، قالون، دوري او شعبه مصحفونه د مدینې منورې د ملک فهد د قرآن کریم د چاپ مرکز دي او وړیا خپرول یې اجازه لري. د مخونو کرښې او د آیتونو ځایونه: ',link('https://github.com/quran-ws/quran-svg','quran-svg'),' (CC BY 4.0). د آیتونو متن او شمېر: ',link('https://github.com/thetruetruth/quran-data-kfgqpc','quran-data-kfgqpc'),'. تلاوتونه او راډیو: ',link('https://mp3quran.net','mp3quran.net'),'.'],
+    ['د معنا نورې ژبې','د هرې ژباړې د ژباړن نوم او سرچینه د معنا لاندې لیکل شوي دي. متنونه پرته له بدلونه دي: ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://tanzil.net','Tanzil.net'),' · ',link('https://github.com/fawazahmed0/quran-api','quran-api'),'.'],
     ['تشریح','المختصر في التفسیر، د قرآني تفسیر مرکز. په اردو کې تفسیر ابن کثیر. سرچینې: ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://github.com/spa5k/tafsir_api','tafsir_api'),'.'],
     ['ټکی په ټکی','پښتو معنا او د انګلیسي کلمو قاموس Claude برابر کړي دي، خو لا کوم عالم نه دي کتلي. فارسي، اردو او انګلیسي: ',link('https://quranwbw.com','QuranWBW.com'),' · ',link('https://qul.tarteel.ai','QUL'),'.'],
     ['د لارښود غږ','دا غږ په کمپیوټر جوړ شوی، د انسان غږ نه دی. پښتو: ',link('https://elevenlabs.io','ElevenLabs'),'. انګلیسي او اردو: ',link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),'. دري: ',link('https://huggingface.co/mah92/Musa-FA_EN-Matcha-TTS-Model','Musa'),'. متن یې Claude لیکلی دی.'],
@@ -369,7 +371,7 @@ const LOOK=[['auto','اتومات','ورځ ارام، شپه تیاره'],['calm
 function theme(){
   night=S.theme==='night'||S.theme==='auto'&&dusk.matches;const calm=!night&&S.theme!=='day';pal=night?NIGHT:calm?CALM:DAY;
   root.dataset.theme=night?'dark':calm?'calm':'light';store.set('tq-night',night?1:0);
-  if(ix){tint();for(const n of[now,now+1,now-1])draw(n);if(under()==='home')home();else if(under()==='topic')topicAgain();if(top_()==='mean')meaning(...meanAt);if(top_()==='play'&&P.i>=0)nowCard()}
+  if(ix){tint();for(const n of[now,now+1,now-1])draw(n);if(ED.B){EZ.off();edShow(ED.now)}if(under()==='home')home();else if(under()==='topic')topicAgain();if(top_()==='mean')meaning(...meanAt);if(top_()==='play'&&P.i>=0)nowCard()}
 }
 dusk.addEventListener('change',()=>{if(S.theme==='auto')theme()});
 const veil=()=>{$('veil').style.opacity=S.dim/100;$('veil').hidden=!S.dim};

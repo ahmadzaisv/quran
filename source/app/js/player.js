@@ -169,7 +169,7 @@ function queue(list){
   return q;
 }
 function begin(list,scope,voice){ // list of [surah, ayah]; voice for this time only
-  wake();P.usual=P.usual||P.voice;P.voice=voice||P.usual;if(!voice)P.usual='';
+  if(EP.now)epStop();if(RA.on)raStop();wake();P.usual=P.usual||P.voice;P.voice=voice||P.usual;if(!voice)P.usual='';
   P.list=list;P.q=queue(list);P.scope=scope;P.rep=P.loop=0;P.quit=false;if(P.voice!=='m')times(P.rec);go(0);
 }
 const leadOf=(s,a)=>P.q.findIndex(x=>x.s===s&&x.a===Math.max(1,a)&&leads(x));

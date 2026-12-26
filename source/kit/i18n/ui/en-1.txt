@@ -1002,3 +1002,151 @@
 1001|Your bookmarks
 1002|There is no new lesson now. Choose the size of the new lesson and the juz in the settings.
 1003|Recite from memory
+1004|Editions of the Quran
+1005|From different countries
+1006|Quran radio
+1007|Day and night
+1008|My prayers
+1009|Today's and missed ones
+1010|Hijri calendar
+1011|Important days
+1012|More languages
+1013|Translation: {0}. From {1}, unchanged.
+1014|For other countries and languages
+1015|Madinah, Warsh, Qalun, Duri and Shubah
+1016|Meanings in more languages
+1017|{0} languages
+1018|Every day
+1019|Zakat calculator
+1020|Nisab and amount
+1021|Afghan mushaf
+1022|Hafs from Asim
+1023|Afghanistan, Pakistan, India, Bangladesh
+1024|Madinah mushaf
+1025|Saudi Arabia, Egypt, Syria, Iraq, Türkiye and much of the world
+1026|Warsh mushaf
+1027|Warsh from Nafi
+1028|Morocco, Algeria, Mauritania, Senegal, Mali, Niger
+1029|Qalun mushaf
+1030|Qalun from Nafi
+1031|Libya, Tunisia
+1032|Duri mushaf
+1033|Al-Duri from Abu Amr
+1034|Sudan, Chad and parts of East Africa
+1035|Shubah mushaf
+1036|Shubah from Asim
+1037|For students of the readings
+1038|This edition did not load. Check the internet and try again.
+1039|{0}, juz {1}, page {2}
+1040|Page number
+1041|Go
+1042|No bookmarks yet.
+1043|The Quran is one. Each country prints it in one of the readings handed down from the Prophet ﷺ by many unbroken chains. Choose the edition of your country.
+1044|The Madinah, Warsh, Qalun, Duri and Shubah pages are those of the King Fahd Quran Printing Complex in Madinah, unchanged.
+1045|Not finished. Try again.
+1046|Kept on this phone
+1047|Keep it on this phone
+1048|28 MB. Then it opens without internet too.
+1049|Other editions
+1050|Chosen
+1051|This surah plays from its beginning
+1052|Editions
+1053|Search for a language
+1054|The written meaning of the Quran in {0} more languages. It is shown under “Meaning” of each ayah.
+1055|Mixed stations
+1056|Main radio
+1057|Many reciters
+1058|Quran radio of Saudi Arabia
+1059|Live
+1060|Short beautiful recitations
+1061|Surah Al-Baqarah
+1062|Ruqyah
+1063|Ayahs and supplications
+1064|Morning remembrance
+1065|Evening remembrance
+1066|Stations of the reciters
+1067|Other readings
+1068|Noreen Muhammad Siddiq
+1069|Recitation with the meaning
+1070|Connecting…
+1071|This station cannot be reached now. Choose another one.
+1072|Stop the radio
+1073|Recitation goes on day and night. Choose a station and carry on with your day.
+1074|The stations are from mp3quran.net and need the internet.
+1075|Hijri new year
+1076|Tasua
+1077|Fasting is sunnah
+1078|Ashura
+1079|Birth of the Prophet ﷺ
+1080|By the well-known view
+1081|Al-Miraj
+1082|Fifteenth of Shaban
+1083|Ramadan begins
+1084|The last ten nights begin
+1085|Seek Laylat al-Qadr in the odd nights
+1086|Eid al-Fitr
+1087|Hajj begins
+1088|Arafah
+1089|Eid al-Adha
+1090|Sacrifice for three days
+1091|This phone has no Hijri calendar.
+1092|January
+1093|February
+1094|March
+1095|April
+1096|May
+1097|June
+1098|July
+1099|August
+1100|September
+1101|October
+1102|November
+1103|December
+1104|Previous month
+1105|Next month
+1106|Back to today
+1107|Coming days
+1108|{0} {1}, {2}
+1109|If the moon was seen later or earlier in your country
+1110|A day later
+1111|As usual
+1112|A day earlier
+1113|Sighting of the moon
+1114|The white days (13, 14, 15): fasting them every month is sunnah.
+1115|Witr
+1116|Ma sha Allah! You have prayed all five today.
+1117|Today's prayers
+1118|The past week
+1119|Prayers and fasts to make up
+1120|How many days?
+1121|Add the prayers of many days at once
+1122|Added
+1123|Add
+1124|When you make one up, press “−”. Witr is wajib in the Hanafi school, so it is made up too. These numbers stay on your phone only.
+1125|Cash and money in the bank
+1126|Trade goods (at today's price)
+1127|Money that people owe you
+1128|Gold (at today's price)
+1129|Silver (at today's price)
+1130|Money that you owe
+1131|for one gram
+1132|First write the price of one gram of silver, so that the nisab is known.
+1133|Nisab: {0}
+1134|Your wealth: {0}
+1135|Zakat: {0}
+1136|Your wealth is below the nisab, so no zakat is due.
+1137|Work out your zakat here. Write every price in one currency, for example all in dollars.
+1138|Price of one gram of silver
+1139|In short
+1140|The nisab is the price of 612.36 grams (52½ tolas) of silver. If you own only gold and nothing else, its nisab is 87.48 grams (7½ tolas).
+1141|When a lunar year passes over the nisab, two and a half percent (one fortieth) is due.
+1142|The home you live in, your car, clothes and household things are not counted.
+1143|Zakat goes to the poor and needy. It is not given to parents, grandparents, children, grandchildren, or a husband or wife.
+1144|By the Hanafi school. Your numbers are not sent anywhere.
+1145|An edition of the Quran
+1146|Settings of this edition
+1147|Claude (AI).
+1148|The Madinah, Warsh, Qalun, Duri and Shubah mushafs belong to the King Fahd Quran Printing Complex in Madinah, which allows them to be published free of charge. Page outlines and places of the ayahs: 
+1149| (CC BY 4.0). Text and count of the ayahs: 
+1150|. Recitations and radio: 
+1151|The translator and the source of each translation are written under the meaning. The texts are unchanged: 

@@ -19,7 +19,7 @@ async function meaning(s,a){
   $('nNo').textContent=fa(a);$('mean').querySelector('h2').textContent=sName(s);$('nSub').textContent=`آیت ${fa(a)}، سپاره ${fa(juzOf(s,a))}، صفحه ${fa(ix.ap[s-1][a-1])}`;
   $('nPrev').disabled=s===1&&a===1;$('nNext').disabled=s===114&&a===6;
   mData=null;tabs_();meanState();
-  try{const l=S.tl,[all,m]=await Promise.all([pieces(s,a),written(l,s,a)]);if(!same_()||l!==S.tl)return;mData={s,a,all,m,l};part__()}
+  try{const l=S.tl,x=S.xo||'',[all,m]=await Promise.all([pieces(s,a),x?foreign(x,s,a).then(t=>({tx:t})):written(l,s,a)]);if(!same_()||l!==S.tl||x!==(S.xo||''))return;mData={s,a,all,m,l,x};part__()}
   catch(e){if(same_())inOf('mean').replaceChildren(el('p',{className:'none'},'معنا رانغله. انټرنېټ وګورئ او بیا هڅه وکړئ.'))}
 }
 function tabs_(){
@@ -27,7 +27,8 @@ function tabs_(){
   $('nTabs').replaceChildren(...PARTS_.map(([k,t])=>el('button',{role:'tab',id:'mt-'+k,'aria-selected':String(k===S.mt),'aria-controls':'mBody',tabIndex:k===S.mt?0:-1,on:()=>go(k),
     onkeydown:e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(!d)return;e.preventDefault();const i=PARTS_.findIndex(x=>x[0]===S.mt);go(PARTS_[(i+(RTL?d:-d)+3)%3][0]);$('mt-'+S.mt).focus()}},t)));
   $('mBody').setAttribute('aria-labelledby','mt-'+S.mt);
-  $('nLang').replaceChildren(...Object.entries(TONGUE).map(([k,[t,d,c]])=>el('button',{role:'radio','aria-checked':String(k===S.tl),lang:c,on:()=>setTongue(k)},t)));
+  $('nTabs').hidden=!!S.xo;const X=S.xl&&XT(S.xl),re=()=>{if(meanAt)meaning(...meanAt)};
+  $('nLang').replaceChildren(...real([...Object.entries(TONGUE).map(([k,[t,d,c]])=>el('button',{role:'radio','aria-checked':String(k===S.tl&&!S.xo),lang:c,on:()=>{const h=S.xo;S.xo='';keep();if(k===S.tl){if(h)re()}else setTongue(k)}},t)),X&&el('button',{role:'radio','aria-checked':String(S.xo===X[0]),lang:X[0],on:()=>{S.xo=X[0];keep();re()}},X[1]),el('button',{className:'all_','aria-label':'نورې ژبې',on:()=>{const k=meanAt;tongueList(()=>k&&meaning(...k))}},el('span',{svg:'globe'}),X?'':'نورې ژبې')]));
 }
 // the ayah itself, in the colours of the page; a long one is folded
 function verse(all){
@@ -48,7 +49,9 @@ const FROM={
   tf:{ps:'المختصر في تفسیر القرآن الکریم، پښتو ژباړه ۱.۰.۰، د قرآني تفسیر مرکز. له QuranEnc.com څخه، پرته له بدلونه.',prs:'المختصر في تفسیر القرآن الکریم، فارسي ژباړه، د قرآني تفسیر مرکز.',ur:'تفسیر ابن کثیر، اردو ژباړه.',en:'المختصر في تفسیر القرآن الکریم، انګلیسي ژباړه، د قرآني تفسیر مرکز.'}
 };
 function part__(){
-  const{s,a,all,m,l}=mData,b=inOf('mean'),[,dir,lang]=TONGUE[l];wordShut();b.className='in p-'+S.mt+(l==='en'&&S.mt==='tx'?' p-en':'');
+  const{s,a,all,m,l,x}=mData,b=inOf('mean'),[,dir,lang]=TONGUE[l];wordShut();
+  if(x){const X=XT(x);b.className='in';b.replaceChildren(verse(all),el('p',{className:'tx big',lang:x,dir:X[2]},...m.tx.split(/(\[[^\]\s]{1,3}\])/).map((t,i)=>i%2?el('sup',{},t):t)),quiet__(`ژباړه: ${X[3]}. له ${X[4]} څخه، پرته له بدلونه.`));b.scrollTop=0;return}
+  b.className='in p-'+S.mt+(l==='en'&&S.mt==='tx'?' p-en':'');
   const first=l==='ps'&&s===1&&quiet__('د الفاتحې په متن کې د آیتونو نښې له «الحمد لله» پیلېږي. دلته «بسم الله» لومړی آیت شمېرل شوی، ځکه ترجمه او تشریح همداسې وېشل شوې دي.');
   if(S.mt==='ww'){
     const g=m.ww?m.ww.split('|'):[],bx=el('div',{className:'words',dir:'rtl'});let n=0;
@@ -137,5 +140,5 @@ function meanState(){
 }
 const hearIt=m=>playing(m)?P.on?pause():resume():play_([meanAt],aName(...meanAt),'one',m?'m':'q');
 put_('nPrev',ic('right'));put_('nNext',ic('left'));put_('nSize',ic('size'));
-$('nPrev').onclick=()=>step(-1);$('nNext').onclick=()=>step(1);$('nPlay').onclick=()=>hearIt(false);$('nSay').onclick=()=>hearIt(true);$('nSize').onclick=sizeOn;put_('nShare',ic('share'));$('nShare').onclick=()=>shareAyah(...meanAt);
+$('nPrev').onclick=()=>step(-1);$('nNext').onclick=()=>step(1);$('nPlay').onclick=()=>{if(under()==='edn'&&ED.B&&meanAt){const k=edBack(ED.B,...meanAt);shut();return epPlay(...k)}hearIt(false)};$('nSay').onclick=()=>hearIt(true);$('nSize').onclick=sizeOn;put_('nShare',ic('share'));$('nShare').onclick=()=>shareAyah(...meanAt);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&onWord){e.stopImmediatePropagation();const w=onWord;wordShut();w.focus({preventScroll:true})}},true);

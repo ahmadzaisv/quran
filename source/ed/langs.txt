@@ -1,0 +1,59 @@
+ar|العربية|rtl|ara-kingfahadquranc|التفسير الميسر، مجمع الملك فهد لطباعة المصحف الشريف|Tanzil.net
+az|Azərbaycanca|ltr|aze-alikhanmusayev|Əlixan Musayev|Tanzil.net
+am|አማርኛ|ltr|amh-muhammedsadiqan|ሙሐመድ ሷዲቅ እና ሙሐመድ ሣኒ ሐቢብ|Tanzil.net
+as|অসমীয়া|ltr|asm-shaykhrafeequli|শ্বেইখ ৰফিকুল ইছলাম হাবীবুৰ ৰহমান|QuranEnc.com
+bg|Български|ltr|bul-tzvetantheophan|Цветан Теофанов|Tanzil.net
+bn|বাংলা|ltr|ben-abubakrzakaria|আবু বকর মুহাম্মাদ যাকারিয়া|King Fahd Complex
+bs|Bosanski|ltr|bos-wwwislamhouseco|Centar Ruvvad|QuranEnc.com
+de|Deutsch|ltr|deu-frankbubenheima|Frank Bubenheim & Nadeem Elyas|QuranEnc.com
+dv|ދިވެހި|rtl|div-officeofthepres|ދިވެހިރާއްޖޭގެ ރައީސުލްޖުމްހޫރިއްޔާގެ އޮފީސް|Tanzil.net
+es|Español|ltr|spa-islamicfoundati|Al-Montada Al-Islami|QuranEnc.com
+fa|فارسی|rtl|fas-islamhousecompe|گروه فارسی‌زبان اسلام‌هاوس|QuranEnc.com
+ff|Fulfulde|ltr|ful-rowadtranslatio|Rowwad Translation Center|QuranEnc.com
+fil|Filipino|ltr|fil-wwwislamhouseco|Rowwad Translation Center|QuranEnc.com
+fr|Français|ltr|fra-muhammadhameedu|Muhammad Hamidullah|QuranEnc.com
+gu|ગુજરાતી|ltr|guj-rabilaalomari|રાબીલા અલ્ ઉમરી|albirr.in
+ha|Hausa|ltr|hau-abubakarmahmood|Abubakar Mahmud Gummi|QuranEnc.com
+he|עברית|rtl|heb-darusalamhousei|בית דאר א-סלאם, ירושלים|QuranEnc.com
+hi|हिन्दी|ltr|hin-maulanaazizulha|मौलाना अज़ीज़ुल हक़ उमरी|QuranEnc.com
+id|Bahasa Indonesia|ltr|ind-indonesianislam|Kementerian Agama Republik Indonesia|QuranEnc.com
+it|Italiano|ltr|ita-hamzarobertopic|Hamza Roberto Piccardo|Tanzil.net
+ja|日本語|ltr|jpn-ryoichimita|三田 了一|QuranEnc.com
+kk|Қазақша|ltr|kaz-khalifahaltai|Халифа Алтай|quran-api
+km|ខ្មែរ|ltr|khm-cambodianmuslim|សមាគមអភិវឌ្ឍន៍សហគមន៍អ៊ីស្លាមកម្ពុជា|QuranEnc.com
+ko|한국어|ltr|kor-hamidchoi|최영길|King Fahd Complex
+ku|کوردی|rtl|kur-muhammadsalehba|محەمەد صاڵح بامۆکی|QuranEnc.com
+ln|Lingala|ltr|lin-zakariyamuhamme|Zakaria Muhammad Balingongo|QuranEnc.com
+mk|Македонски|ltr|mkd-macedonianschol|Македонски преведувачи|QuranEnc.com
+ml|മലയാളം|ltr|mal-abdulhameedmada|അബ്ദുൽ ഹമീദ് മദനി, കുഞ്ഞി മുഹമ്മദ്|King Fahd Complex
+mr|मराठी|ltr|mar-muhammadshafiia|मुहम्मद शफ़ी अन्सारी|albirr.in
+ms|Bahasa Melayu|ltr|msa-abdullahmuhamma|Abdullah Muhammad Basmeih|Tanzil.net
+my|မြန်မာ|ltr|mya-ghazimohammadha|Ghazi Mohammad Hashim|quran.mmsy.info
+ne|नेपाली|ltr|nep-ahlalhadithcent|अहलुल हदीस केन्द्रीय समाज, नेपाल|quran-api
+nl|Nederlands|ltr|nld-sofianssiregar|Sofian S. Siregar|Tanzil.net
+ny|Chichewa|ltr|nya-khaledibrahimbe|Khalid Ibrahim Betala|QuranEnc.com
+om|Afaan Oromoo|ltr|orm-ghaliapapurapag|Ghali Ababor Abaghuna|QuranEnc.com
+pt|Português|ltr|por-helminasr|Helmi Nasr|QuranEnc.com
+ru|Русский|ltr|rus-elmirkuliev|Эльмир Кулиев|Tanzil.net
+rw|Kinyarwanda|ltr|kin-rwandamuslimsas|Rwanda Muslims Association|QuranEnc.com
+sd|سنڌي|rtl|snd-tajmehmoodamrot|مولانا تاج محمود امروٽي|Tanzil.net
+si|සිංහල|ltr|sin-wwwislamhouseco|IslamHouse|IslamHouse.com
+so|Soomaali|ltr|som-abdullahhasanja|Cabdullaahi Xasan Yacquub|QuranEnc.com
+sq|Shqip|ltr|sqi-hassannahi|Hasan Nahi|QuranEnc.com
+sr|Српски|ltr|srp-rowwadtranslati|Rowwad Translation Center|QuranEnc.com
+sv|Svenska|ltr|swe-knutbernstrom|Knut Bernström|Tanzil.net
+sw|Kiswahili|ltr|swa-alimuhsinalbarw|Ali Muhsin Al-Barwani|Tanzil.net
+ta|தமிழ்|ltr|tam-abdulhameedbaqa|அப்துல் ஹமீது பாகவி|QuranEnc.com
+te|తెలుగు|ltr|tel-abdulraheemmoha|అబ్దుర్రహీం ముహమ్మద్ మౌలానా|King Fahd Complex
+tg|Тоҷикӣ|ltr|tgk-wwwislamhouseco|Хоҷа Мирови Хоҷа Мир|QuranEnc.com
+th|ไทย|ltr|tha-kingfahadquranc|King Fahd Complex|Tanzil.net
+tr|Türkçe|ltr|tur-shabanbritch|Şaban Britş|QuranEnc.com
+tt|Татарча|ltr|tat-yakubibnnugman|Ногман хәзрәт|Tanzil.net
+tw|Asante Twi|ltr|twi-sheikhharounism|Sheikh Harun Ismail|QuranEnc.com
+ug|ئۇيغۇرچە|rtl|uig-shaykhmuhammads|مۇھەممەد سالىھ|QuranEnc.com
+uk|Українська|ltr|ukr-drmikhailoyaqub|Михайло Якубович|QuranEnc.com
+uz|Ўзбекча|ltr|uzb-alauddinmansour|Алоуддин Мансур|QuranEnc.com
+vi|Tiếng Việt|ltr|vie-rowwadtranslati|Rowwad Translation Center|QuranEnc.com
+yao|Chiyawo|ltr|yuw-muhammadbinabdu|Muhammad bin Abdul-Hamid Silika|QuranEnc.com
+yo|Yorùbá|ltr|yor-shaykhaburahima|Shaykh Abu Rahimah Mikael Aykyuni|QuranEnc.com
+zh|中文|ltr|zho-muhammadmakin|马坚|QuranEnc.com

@@ -17,7 +17,7 @@ const packAsk=()=>{try{navigator.serviceWorker?.controller?.postMessage({keep:FO
 const MOON=['محرم','صفر','ربیع الاول','ربیع الثاني','جمادی الاول','جمادی الثاني','رجب','شعبان','رمضان','شوال','ذوالقعده','ذوالحجه'],SUN=['وری','غویی','غبرګولی','چنګاښ','زمری','وږی','تله','لړم','لیندۍ','مرغومی','سلواغه','کب'];
 function dates(){
   const f=c=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-'+c+'-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date).map(x=>[x.type,x.value]));return[parseInt(p.day),parseInt(p.month),parseInt(p.year)]}catch(e){return null}};
-  const m=f('islamic-umalqura'),s=(LANG==='ps'||LANG==='prs')&&f('persian');
+  let m=f('islamic-umalqura');if(m&&S.hadj&&moonFmt){const h=moonOf(new Date);m=[h[2],h[1],h[0]]}const s=(LANG==='ps'||LANG==='prs')&&f('persian');
   return[m&&m[1]<=12&&`${fa(m[0])} ${MOON[m[1]-1]} ${fa(m[2])}`,s&&`${fa(s[0])} ${SUN[s[1]-1]} ${fa(s[2])}`].filter(Boolean).join('  ·  ');
 }
 
