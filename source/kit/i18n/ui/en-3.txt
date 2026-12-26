@@ -1,4 +1,0 @@
-0|{0} prayer
-1|Prayer reminders
-2|At the time of each prayer. The phone may delay it by a few minutes.
-3|Reminders were not allowed. Allow them in the phone settings.

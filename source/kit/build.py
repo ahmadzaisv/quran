@@ -12,12 +12,12 @@ def page(head,tail):
 PARTS=('lang','mushaf','player','pics','app','sound','extra','mean','voice','find','deen','learn','hadith','hifz','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
 # ---- the languages. Pashto stands in the code; tr.mjs takes the texts out of it, and every one of them must have its three translations
 def tongue():
-    old=list(json.load(open(T+'/ui/keys-1.json')));old[314]='{0} ځله';old[586]='{0} وروسته';D={l:{} for l in LANGS}
+    D={l:{} for l in LANGS}
     for l in LANGS:
         for n in range(1,15):
             f=f'{T}/ui/{l}-{n}.txt'
             if not os.path.exists(f):continue
-            ks=old if n==1 else json.load(open(f'{T}/ui/keys-{n}.json'))
+            ks=json.load(open(f'{T}/ui/keys-{n}.json'))
             for ln in open(f).read().split('\n'):
                 if '|' in ln:i,t=ln.split('|',1);D[l][ks[int(i)]]=t
     return D

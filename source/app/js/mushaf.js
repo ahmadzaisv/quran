@@ -126,7 +126,7 @@ async function draw(n){
     box.className='page'+(wide?' wide':'');ov.className='over';box.append(cv,ov);leaf.cells=cells;leaf.size=[w,H];
     leaf.el.replaceChildren(box,...wide?[turnRow(n)]:[]);leaf.el.scrollTop=0;leaf.key=key;leaf.p=p;leaf.ov=ov;leaf.cv=cv;touchPage(cv,p,leaf);highlight(n);
   }catch(e){
-    const m=document.createElement('p'),b=document.createElement('button');m.textContent='صفحه را نه غله.';b.textContent='بیا هڅه';b.className='pill';b.onclick=()=>draw(n);
+    const m=document.createElement('p'),b=document.createElement('button');m.textContent='صفحه رانغله.';b.textContent='بیا هڅه وکړئ';b.className='pill';b.onclick=()=>draw(n);
     leaf.el.replaceChildren(m,b);leaf.key='';
   }
   leaf.busy=false;if(leaf.key&&leaf.key!==viewKey())draw(n);

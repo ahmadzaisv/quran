@@ -41,7 +41,7 @@ function streak(){const d=S.days||[];let n=0,k=d[0]===today()?0:1;while(d[n]===t
 function planCard(){
   const p=planNow(),n=streak();
   if(!p)return el('button',{className:'card_ plan',on:()=>topic('+khatm')},el('span',{className:'chip',css:'--c:var(--g)',svg:'flag'}),el('span',{className:'x'},el('b',{},'د ختم پلان جوړ کړئ'),el('small',{},'هره ورځ یو څو مخونه، او ختم بشپړېږي')),el('span',{className:'go',svg:'left'}));
-  const c=el('div',{className:'card_ plan'},ringOf(p.done?1:(p.at-p.from)/(p.to-p.from+1)),el('button',{className:'x',on:()=>topic('+khatm')},el('b',{},p.end?'ختم بشپړ شو':p.done?'د نن برخه بشپړه ده':`نن: صفحه ${fa(p.at)} تر ${fa(p.to)}`),el('small',{},[`${fa(Math.round(p.all*100))}٪ د ختم`,n>1&&`${fa(n)} ورځې پرله پسې`].filter(Boolean).join('، '))),!p.end&&el('button',{className:'pill',on:()=>goTo(p.at)},p.done?'نور هم':'لوستل'));
+  const c=el('div',{className:'card_ plan'},ringOf(p.done?1:(p.at-p.from)/(p.to-p.from+1)),el('button',{className:'x',on:()=>topic('+khatm')},el('b',{},p.end?'ختم بشپړ شو':p.done?'د نن برخه بشپړه ده':`نن: صفحه ${fa(p.at)} تر ${fa(p.to)}`),el('small',{},[`د ختم ${fa(Math.round(p.all*100))}٪`,n>1&&`${fa(n)} ورځې پرله پسې`].filter(Boolean).join('، '))),!p.end&&el('button',{className:'pill',on:()=>goTo(p.at)},p.done?'نور هم':'لوستل'));
   return c;
 }
 function ringOf(v){const e=el('span',{className:'ring_','aria-hidden':'true'});e.innerHTML=`<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="${Math.round(v*100)} 100"/></svg>`;e.append(v>=1?el('i',{svg:'check'}):el('i',{},fa(Math.round(v*100))+'٪'));return e}
@@ -88,7 +88,7 @@ async function shareAyah(s,a){
     const blob=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([blob],`quran-${s}-${a}.png`,{type:'image/png'}),t=`${body}\n(${aName(s,a)})`;$('toast').hidden=true;window.lastCard=cv;
     if(await nativeShare(cv,f.name,t))return;
     if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:t})}catch(e){if(e.name==='NotAllowedError')offer(cv,f,t)}}else offer(cv,f,t);
-  }catch(e){says('انځور جوړ نه شو. بیا یې وازمویئ.')}
+  }catch(e){says('انځور جوړ نه شو. بیا هڅه وکړئ.')}
 }
 function offer(cv,f,t){ // show it, with the ways to take it along
   const u=URL.createObjectURL(f);notice('آیت شریک کړئ',el('img',{src:u,alt:t,css:'width:100%;border-radius:16px;display:block'}),el('div',{className:'two_b'},navigator.canShare?.({files:[f]})?el('button',{className:'pill',on:()=>navigator.share({files:[f],text:t}).catch(()=>{})},el('span',{svg:'share'}),'شریک کړئ'):el('a',{className:'pill',href:u,download:f.name},el('span',{svg:'down'}),'انځور وساتئ'),el('button',{className:'pill lite',on:()=>navigator.clipboard?.writeText(t).then(()=>says('متن کاپي شو'),()=>{})},'متن کاپي کړئ')));

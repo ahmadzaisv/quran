@@ -31,12 +31,12 @@ async function keepSurah(s){
       await Promise.all([0,1,2,3].map(async()=>{while(at<n){const a=++at;let b,t=0;for(;;)try{b=await grab(TALKS[l].url(code(s,a)));break}catch(e){if(++t>2)throw e}out[a-1]=b;on(++done/n)}}));
       await box('readwrite',f=>f.put({l:out},m));BOX.have.set(m,out.reduce((x,b)=>x+b.size,0));
     }
-    boxNote();says(`سورت ${sName(s)} په ټلیفون کې وساتل شو. بې انټرنېټه یې هم اورېدلی شئ.`);
-  }catch(e){says(/quota/i.test(e?.name||'')?'په ټلیفون کې ځای نشته.':'سورت راکښته نه شو. انټرنېټ وګورئ او بیا یې وازمویئ.')}
+    boxNote();says(`سورت ${sName(s)} په موبایل کې وساتل شو. بې انټرنېټه یې هم اورېدلی شئ.`);
+  }catch(e){says(/quota/i.test(e?.name||'')?'په موبایل کې ځای نشته.':'سورت راکښته نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ.')}
   BOX.busy.delete(id);boxNote();rowState(s);if(top_()==='play')playState();
 }
-async function dropSurah(s){for(const k of wants(s)){try{await box('readwrite',f=>f.delete(k))}catch(e){}BOX.have.delete(k);known.delete(S.rec+s)}boxNote();rowState(s);says('له ټلیفونه پاک شو');if(sFilter==='D'&&tab==='L')surahList()}
-async function dropAll(){try{await box('readwrite',f=>f.clear())}catch(e){}BOX.have.clear();known.clear();boxNote();surahList();says('ساتل شوي غږونه له ټلیفونه پاک شول')}
+async function dropSurah(s){for(const k of wants(s)){try{await box('readwrite',f=>f.delete(k))}catch(e){}BOX.have.delete(k);known.delete(S.rec+s)}boxNote();rowState(s);says('له موبایله پاک شو');if(sFilter==='D'&&tab==='L')surahList()}
+async function dropAll(){try{await box('readwrite',f=>f.clear())}catch(e){}BOX.have.clear();known.clear();boxNote();surahList();says('ساتل شوي غږونه له موبایله پاک شول')}
 const mb=n=>fa(n>1e9?(n/1e9).toFixed(1):Math.max(1,Math.round(n/1e6)))+(n>1e9?' GB':' MB');
 
 // ---- what was heard last, to go on from there
@@ -45,7 +45,7 @@ const heardNow=it=>{if(P.kind!=='try'&&P.kind!=='one')store.set('tq-heard',JSON.
 function playHeard(){const h=heard()||{s:1,a:1,kind:'surah'};if(h.kind==='surah')play_(run(h.s,h.a,h.s,ix.surahs[h.s-1][2]),`سورت ${sName(h.s)}`,'surah');else playOn(h.s,h.a)}
 
 // ---- the tab
-const SETS=[[67,'الملک','د خوب مخکې','moon','b'],[36,'یٰس','د قرآن زړه','heart','g'],[18,'الکهف','د جمعې ورځ','mosque','y'],[55,'الرحمن','د رب نعمتونه','flower','p'],[56,'الواقعة','د قیامت یاد','sun','o']];
+const SETS=[[67,'الملک','له خوبه مخکې','moon','b'],[36,'یٰس','د قرآن زړه','heart','g'],[18,'الکهف','د جمعې ورځ','mosque','y'],[55,'الرحمن','د رب نعمتونه','flower','p'],[56,'الواقعة','د قیامت یاد','sun','o']];
 let sFilter='A',sFind='';
 const eq=()=>{const e=el('i',{className:'eq','aria-hidden':'true'});e.innerHTML='<b></b><b></b><b></b>';return e};
 function listenTab(){
@@ -63,7 +63,7 @@ function listenTab(){
     el('button',{css:'--c:var(--y)',on:()=>{wake();play_(run(1,1,114,6),'ټول قرآن کریم','all')}},el('span',{svg:'again'}),el('b',{},'ټول قرآن'),el('small',{},'له پیله تر پایه')));
   const find=el('label',{id:'find',className:'in_'},el('input',{type:'search',id:'lQ',value:sFind,autocomplete:'off',placeholder:'سورت ولټوئ','aria-label':'سورت ولټوئ',oninput:e=>{sFind=e.target.value;surahList()}}));find.insertAdjacentHTML('afterbegin',ic('find'));
   p.replaceChildren(headOf('اورېدل','L'),el('div',{className:'wrap listen'},card,grp('قاري'),rail,grp('څنګه یې اورئ؟'),wayRow(()=>listenTab()),grp('لنډې لارې'),sets,grp('ټول سورتونه'),find,
-    seg([['A','ټول'],['F','خوښ مې دي'],['D','په ټلیفون کې']],sFilter,v=>{sFilter=v;surahList()},'د سورتونو ډول'),el('p',{id:'lHint',className:'hint'}),el('ul',{id:'lList'})));
+    seg([['A','ټول'],['F','خوښ مې دي'],['D','په موبایل کې']],sFilter,v=>{sFilter=v;surahList()},'د سورتونو ډول'),el('p',{id:'lHint',className:'hint'}),el('ul',{id:'lList'})));
   surahList();listenNow();
 }
 // recitation, recitation with the meaning, or the meaning alone; and the language of the meaning
@@ -81,7 +81,7 @@ function surahList(){
   const L_=$('lList');if(!L_)return;const w=plain(sFind),bare=t=>t.replace(/^ال/,'');
   let l=ix.surahs.map((_,i)=>i+1);if(sFilter==='F')l=l.filter(s=>favs().includes(s));if(sFilter==='D')l=l.filter(s=>BOX.have.has(S.rec+'/'+s));
   if(w)l=/^\d+$/.test(latin(sFind.trim()))?l.filter(s=>String(s).startsWith(latin(sFind.trim()))):l.filter(s=>{const n=plain(ix.surahs[s-1][0]);return n.includes(w)||bare(n).includes(bare(w))||ALIAS[s]&&plain(ALIAS[s]).includes(w)||LAT[s-1].includes(w.replace(/^al/,''))});
-  const size=[...BOX.have].reduce((n,[,b])=>n+b,0);$('lHint').hidden=sFilter!=='D';$('lHint').textContent=size?`په ټلیفون کې ساتل شوی غږ: ${mb(size)}. لاندې هغه سورتونه دي چې د ټاکل شوي قاري په غږ شته.`:'د هر سورت تر څنګ د ښکته غشي تڼۍ ووهئ، نو بې انټرنېټه به یې هم اورئ.';
+  const size=[...BOX.have].reduce((n,[,b])=>n+b,0);$('lHint').hidden=sFilter!=='D';$('lHint').textContent=size?`په موبایل کې ساتل شوی غږ: ${mb(size)}. لاندې هغه سورتونه دي چې د ټاکل شوي قاري په غږ شته.`:'د هر سورت تر څنګ د ښکته غشي تڼۍ ووهئ، نو بې انټرنېټه به یې هم اورئ.';
   if(sFilter==='D'&&size)$('lHint').append(' ',el('button',{className:'link_',css:'display:inline;margin:0;min-height:36px',on:dropAll},'ټول پاک کړئ'));
   L_.replaceChildren(...l.length?l.map(s=>{
     const li=el('li',{className:'sr','data-s':s},el('button',{className:'a',on:()=>{const it=P.q[P.i];if(it&&it.s===s&&P.kind!=='try')return P.on?pause():resume();wake();playSurah(s)}},el('span',{className:'no'}),el('span',{className:'x'},el('b',{},sName(s)),el('small',{},`${fa(ix.surahs[s-1][2])} آیتونه`)),el('span',{className:'go_p'})),el('button',{className:'ib fav',on:()=>toggleFav(s)}),el('button',{className:'ib dl',on:()=>BOX.busy.has(S.rec+'/'+s)?0:isKept(s)?dropSurah(s):keepSurah(s)}));
@@ -93,7 +93,7 @@ function rowState(s){
   r.classList.toggle('on',me);no.replaceChildren(me?eq():el('i',{className:'star'},fa(s)));no.classList.toggle('still',me&&!P.on);
   r.querySelector('.go_p').innerHTML=ic(me&&P.on?'pause':'play',!(me&&P.on));
   f.innerHTML=ic('heart',h);f.classList.toggle('on',h);f.setAttribute('aria-label',h?`سورت ${sName(s)} له خوښو لرې کړئ`:`سورت ${sName(s)} خوښ کړئ`);
-  d.classList.toggle('on',k);if(b===undefined){d.innerHTML=ic(k?'check':'down');d.setAttribute('aria-label',k?`سورت ${sName(s)} له ټلیفونه پاک کړئ`:`سورت ${sName(s)} په ټلیفون کې وساتئ`)}
+  d.classList.toggle('on',k);if(b===undefined){d.innerHTML=ic(k?'check':'down');d.setAttribute('aria-label',k?`سورت ${sName(s)} له موبایله پاک کړئ`:`سورت ${sName(s)} په موبایل کې وساتئ`)}
   else d.innerHTML=`<svg class="pr" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><circle class="v" cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="${Math.max(3,Math.round(b*100))} 100"/></svg>`;
 }
 let rowOn=0;
@@ -126,7 +126,7 @@ function playSheet(){
   const b=inOf('play'),range=el('input',{type:'range',min:0,max:1000,value:0,id:'seek','aria-label':'د تلاوت ځای',oninput:()=>{seeking=true},onchange:e=>{const v=e.target.value/1000,k=P.list.length;seeking=false;if(k>1)leap(Math.min(k-1,Math.floor(v*k)));else if(cur&&!cur.w&&cur.el.duration)cur.el.currentTime=v*cur.el.duration}});
   b.replaceChildren(
     el('div',{id:'now'},el('div',{className:'words',id:'line',dir:'rtl'}),el('p',{id:'nowTx'})),
-    el('div',{className:'ttl'},el('div',{},el('b',{id:'pName'}),el('button',{id:'pWho',on:()=>qariSheet()},el('span',{}),el('u',{},'بدلول'))),el('button',{className:'ib',id:'pFav',on:()=>{toggleFav(P.q[P.i].s);playState()}}),el('button',{className:'ib',id:'pKeep',on:()=>{const s=P.q[P.i].s;isKept(s)?says('دا سورت په ټلیفون کې ساتل شوی.'):keepSurah(s);playState()}})),
+    el('div',{className:'ttl'},el('div',{},el('b',{id:'pName'}),el('button',{id:'pWho',on:()=>qariSheet()},el('span',{}),el('u',{},'بدلول'))),el('button',{className:'ib',id:'pFav',on:()=>{toggleFav(P.q[P.i].s);playState()}}),el('button',{className:'ib',id:'pKeep',on:()=>{const s=P.q[P.i].s;isKept(s)?says('دا سورت په موبایل کې ساتل شوی.'):keepSurah(s);playState()}})),
     el('div',{},range,el('div',{className:'tms'},el('span',{id:'t0'}),el('span',{id:'t1'}))),
     el('div',{className:'keys'},el('button',{className:'sm',id:'kBack','aria-label':'۱۰ ثانیې شاته',on:()=>nudge(-10)}),el('button',{id:'kPrev','aria-label':'مخکینی آیت',svg:'prev',on:()=>hop(-1)}),el('button',{className:'big',id:'kPlay',on:()=>P.on?pause():resume()}),el('button',{id:'kNext','aria-label':'بل آیت',svg:'next',on:()=>hop(1)}),el('button',{className:'sm',id:'kFwd','aria-label':'۱۰ ثانیې مخکې',on:()=>nudge(10)})),
     wayRow(()=>{nowCard();playState()}),
@@ -142,7 +142,7 @@ function playState(){
   $('play').querySelector('h2').textContent=P.scope;put_('kPlay',ic(i,i==='play'));$('kPlay').firstChild.classList.toggle('spin',P.busy);$('kPlay').setAttribute('aria-label',P.on?'ودروئ':'دوام ورکړئ');
   $('pName').textContent=nowName(it);$('pWho').firstChild.textContent=it.m?talk().name:P.rec.name;
   put_('pFav',ic('heart',h));$('pFav').classList.toggle('on',h);$('pFav').setAttribute('aria-label',h?'له خوښو لرې کړئ':'خوښ کړئ');
-  const b=BOX.busy.get(S.rec+'/'+s);put_('pKeep',ic(b!==undefined?'wait':isKept(s)?'check':'down'));$('pKeep').firstChild.classList.toggle('spin',b!==undefined);$('pKeep').classList.toggle('on',isKept(s));$('pKeep').setAttribute('aria-label','سورت په ټلیفون کې وساتئ');
+  const b=BOX.busy.get(S.rec+'/'+s);put_('pKeep',ic(b!==undefined?'wait':isKept(s)?'check':'down'));$('pKeep').firstChild.classList.toggle('spin',b!==undefined);$('pKeep').classList.toggle('on',isKept(s));$('pKeep').setAttribute('aria-label','سورت په موبایل کې وساتئ');
   $('oRep').children[1].textContent=P.each>1||P.all!==1?`${fa(P.each)}×${P.all===0?'∞':fa(P.all)}`:'بند';$('oSpd').children[1].textContent=fa(P.rate)+'×';$('oNap').children[1].textContent=P.till?'د سورت پای':P.sleep?`${fa(Math.max(1,Math.round((P.napAt-Date.now())/6e4)))} دقیقې`:'بند';$('oMore').children[1].textContent='غوره کړئ';
   $('oRep').classList.toggle('on',P.each>1||P.all!==1);$('oSpd').classList.toggle('on',P.rate!==1);$('oNap').classList.toggle('on',!!(P.till||P.sleep));
   seekState();

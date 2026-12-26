@@ -20,7 +20,7 @@ async function meaning(s,a){
   $('nPrev').disabled=s===1&&a===1;$('nNext').disabled=s===114&&a===6;
   mData=null;tabs_();meanState();
   try{const l=S.tl,[all,m]=await Promise.all([pieces(s,a),written(l,s,a)]);if(!same_()||l!==S.tl)return;mData={s,a,all,m,l};part__()}
-  catch(e){if(same_())inOf('mean').replaceChildren(el('p',{className:'none'},'معنا را نه غله. انټرنېټ وګورئ او بیا یې وازمویئ.'))}
+  catch(e){if(same_())inOf('mean').replaceChildren(el('p',{className:'none'},'معنا رانغله. انټرنېټ وګورئ او بیا هڅه وکړئ.'))}
 }
 function tabs_(){
   const go=k=>{S.mt=k;keep();tabs_();if(mData)part__()};
@@ -33,19 +33,19 @@ function tabs_(){
 function verse(all){
   const ln=el('div',{className:'ln'}),box=el('div',{className:'verse',role:'img','aria-label':aName(...meanAt)},ln);
   for(const[,p,h]of all)for(let i=0;i<h.length-6;i++)ln.append(wordCanvas(p,h,i,1.3));
-  requestAnimationFrame(()=>{if(ln.scrollHeight>230){box.classList.add('cut');box.after(el('button',{className:'open_',on:e=>{const o=box.classList.toggle('cut');e.currentTarget.firstChild.textContent=o?'ټول آیت وښیه':'آیت بېرته راټول کړه';e.currentTarget.classList.toggle('up',!o)}},el('span',{},'ټول آیت وښیه'),el('span',{svg:'pl'})))}});
+  requestAnimationFrame(()=>{if(ln.scrollHeight>230){box.classList.add('cut');box.after(el('button',{className:'open_',on:e=>{const o=box.classList.toggle('cut');e.currentTarget.firstChild.textContent=o?'ټول آیت وښیئ':'آیت بېرته راټول کړئ';e.currentTarget.classList.toggle('up',!o)}},el('span',{},'ټول آیت وښیئ'),el('span',{svg:'pl'})))}});
   return box;
 }
 const quiet__=(...k)=>el('p',{className:'from'},...k);
 const talked=(s,a)=>{ // the words of the recorded meaning
   const d=el('details',{className:'fold'},el('summary',{},'هغه متن چې په غږ کې لوستل کېږي'),el('p',{lang:TONGUE[S.tl][2]},'…'));
-  d.ontoggle=()=>{if(d.open)spoken(s,a).then(t=>d.lastChild.textContent=t,()=>d.lastChild.textContent='متن را نه غی.')};return d;
+  d.ontoggle=()=>{if(d.open)spoken(s,a).then(t=>d.lastChild.textContent=t,()=>d.lastChild.textContent='متن رانغی.')};return d;
 };
 // where each text comes from
 const FROM={
-  tx:{ps:'ژباړه: د رواد الترجمة مرکز (پښتو ۱.۰.۱). له QuranEnc.com څخه، بې له بدلون.',prs:'دري ژباړه: مولوي محمد انور بدخشاني. له QuranEnc.com څخه، بې له بدلون. غږ د اسلام هاوس فارسي ژباړه لولي.',ur:'اردو ژباړه: مولانا فتح محمد جالندهري. له Tanzil.net څخه. شمشاد علي خان همدا ژباړه لولي.',en:'انګلیسي ژباړه: د رواد الترجمة مرکز (۱.۰.۲۱). له QuranEnc.com څخه، بې له بدلون.'},
-  ww:{ps:'ټکی په ټکی معنا Claude برابره کړې ده او لا کوم عالم نه ده کتلې. د آیت د مطلب لپاره روانه معنا او تشریح معیار وبولئ.',x:'ټکی په ټکی معنا: QuranWBW.com. د آیت د مطلب لپاره روانه معنا او تشریح معیار وبولئ.'},
-  tf:{ps:'المختصر في تفسیر القرآن الکریم، پښتو ژباړه ۱.۰.۰، د قرآني تفسیر مرکز. له QuranEnc.com څخه، بې له بدلون.',prs:'المختصر في تفسیر القرآن الکریم، فارسي ژباړه، د قرآني تفسیر مرکز.',ur:'تفسیر ابن کثیر، اردو ژباړه.',en:'المختصر في تفسیر القرآن الکریم، انګلیسي ژباړه، د قرآني تفسیر مرکز.'}
+  tx:{ps:'ژباړه: د رواد الترجمة مرکز (پښتو ۱.۰.۱). له QuranEnc.com څخه، پرته له بدلونه.',prs:'دري ژباړه: مولوي محمد انور بدخشاني. له QuranEnc.com څخه، پرته له بدلونه. غږ د اسلام هاوس فارسي ژباړه لولي.',ur:'اردو ژباړه: مولانا فتح محمد جالندهري. له Tanzil.net څخه. شمشاد علي خان همدا ژباړه لولي.',en:'انګلیسي ژباړه: د رواد الترجمة مرکز (۱.۰.۲۱). له QuranEnc.com څخه، پرته له بدلونه.'},
+  ww:{ps:'ټکی په ټکی معنا Claude برابره کړې ده، خو لا کوم عالم نه ده کتلې. د آیت د مطلب لپاره روانه معنا او تشریح معیار وبولئ.',x:'ټکی په ټکی معنا: QuranWBW.com. د آیت د مطلب لپاره روانه معنا او تشریح معیار وبولئ.'},
+  tf:{ps:'المختصر في تفسیر القرآن الکریم، پښتو ژباړه ۱.۰.۰، د قرآني تفسیر مرکز. له QuranEnc.com څخه، پرته له بدلونه.',prs:'المختصر في تفسیر القرآن الکریم، فارسي ژباړه، د قرآني تفسیر مرکز.',ur:'تفسیر ابن کثیر، اردو ژباړه.',en:'المختصر في تفسیر القرآن الکریم، انګلیسي ژباړه، د قرآني تفسیر مرکز.'}
 };
 function part__(){
   const{s,a,all,m,l}=mData,b=inOf('mean'),[,dir,lang]=TONGUE[l];wordShut();b.className='in p-'+S.mt+(l==='en'&&S.mt==='tx'?' p-en':'');
@@ -56,7 +56,7 @@ function part__(){
     b.replaceChildren(...real([bx,!g.length&&quiet__('د دې آیت ټکی په ټکی معنا په دې ژبه کې نشته.'),quiet__(FROM.ww[l]||FROM.ww.x),first]));
   }else if(S.mt==='tf'){
     const p=el('p',{className:'tx',lang,dir},m.tf||'…'),of_=quiet__('');of_.hidden=true;
-    if(l==='ur')longTaf(s,a).then(([t,k])=>{p.textContent=t||'د دې آیت تشریح نشته.';if(k!==s+':'+a){of_.hidden=false;of_.textContent=`دا تشریح د څو آیتونو لپاره ګډه ده او له آیت ${fa(k.split(':')[1])} څخه پیلېږي.`}},()=>p.textContent='تشریح را نه غله. انټرنېټ وګورئ.');
+    if(l==='ur')longTaf(s,a).then(([t,k])=>{p.textContent=t||'د دې آیت تشریح نشته.';if(k!==s+':'+a){of_.hidden=false;of_.textContent=`دا تشریح د څو آیتونو لپاره ګډه ده او له آیت ${fa(k.split(':')[1])} څخه پیلېږي.`}},()=>p.textContent='تشریح رانغله. انټرنېټ وګورئ.');
     b.replaceChildren(...real([verse(all),of_,p,quiet__(FROM.tf[l]),first]));
   }else if(l==='en'&&(LANG==='ps'||LANG==='prs'))english(b,m.tx,m.no,first);
   else b.replaceChildren(...real([verse(all),el('p',{className:'tx big',lang,dir},...marked(m.tx)),!!m.no&&notes('لمنلیک',m.no,undefined,lang,dir),(l==='ps'||l==='prs')&&talked(s,a),quiet__(FROM.tx[l]),first]));
@@ -81,7 +81,7 @@ function english(b,en,nn,first){
   const roam=n=>{for(const x of body.querySelectorAll('.w[tabindex="0"]'))x.tabIndex=-1;n.tabIndex=0};
   const w1=body.querySelector('.w');if(w1)w1.tabIndex=0;
   b.replaceChildren(...real([!S.wt&&el('p',{className:'tip'},el('span',{svg:'touch'}),el('span',{},'پر هره انګلیسي کلمه ګوته کېږدئ. پښتو او دري معنا یې سمدستي راځي.')),body,
-    quiet__('انګلیسي ترجمه: د رواد الترجمة مرکز (۱.۰.۲۱). له QuranEnc.com څخه، بې له بدلون. د کلمو پښتو او دري معنا Claude لیکلې ده او لا کوم عالم نه ده کتلې.'),first]));
+    quiet__('انګلیسي ترجمه: د رواد الترجمة مرکز (۱.۰.۲۱). له QuranEnc.com څخه، پرته له بدلونه. د کلمو پښتو او دري معنا Claude لیکلې ده، خو لا کوم عالم نه ده کتلې.'),first]));
   lexicon().catch(()=>{});
 }
 const lexicon=()=>dict?Promise.resolve(dict):load('data/words.json').then(d=>{d.at=new Map(d.h.map((h,i)=>[h,i]));return dict=d});
@@ -90,7 +90,7 @@ const SHAPE={p:'تېره بڼه',g:'د ‎-ing بڼه',s:'د he یا she بڼه'
 function wordShut(){$('wCard').hidden=true;$('mean').classList.remove('open');onWord?.classList.remove('on');onWord=null}
 async function word(w){
   if(onWord===w)return wordShut();
-  let d;try{d=await lexicon()}catch(e){return says('قاموس را نه غی. انټرنېټ وګورئ او بیا یې وازمویئ.')}
+  let d;try{d=await lexicon()}catch(e){return says('قاموس رانغی. انټرنېټ وګورئ او بیا هڅه وکړئ.')}
   if(!w.isConnected||!meanAt)return;
   onWord?.classList.remove('on');onWord=w;w.classList.add('on');if(!S.wt){S.wt=1;keep();inOf('mean').querySelector('.tip')?.remove()}
   const t=w.textContent,k=low_(t),here=meanAt.join(':'),f=d.x[(w.closest('.notes')?'n':'')+here]?.[k]??d.f[k],c=$('wCard');
@@ -116,7 +116,7 @@ function top__(t,sub,base){
 function sayWord(t){
   if(P.on)pause();
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));u.lang='en-US';const best=v.find(x=>/en.US/i.test(x.lang)&&x.localService)||v.find(x=>/en.US/i.test(x.lang))||v[0];if(best)u.voice=best;u.rate=.85;
-    u.onerror=e=>{if(!/cancel|interrupt/.test(e.error||''))says('دا ټلیفون د انګلیسي غږ نه لري.')};speechSynthesis.speak(u)}catch(e){says('دا ټلیفون د انګلیسي غږ نه لري.')}
+    u.onerror=e=>{if(!/cancel|interrupt/.test(e.error||''))says('دا موبایل د انګلیسي غږ نه لري.')};speechSynthesis.speak(u)}catch(e){says('دا موبایل د انګلیسي غږ نه لري.')}
 }
 async function meetWord(s,a,h){ // the same word in another ayah
   turnTo(s,a);await meaning(s,a);if(!mData||mData.s!==s||mData.a!==a||S.mt!=='tx'||S.tl!=='en')return;

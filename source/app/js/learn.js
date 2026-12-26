@@ -46,12 +46,12 @@ const LESSONS=()=>deen.t.filter(t=>/^tj\d/.test(t.id));
 TOOL['+tajwid']=['د تجوید درسونه',b=>{
   if(!deen){deenReady.then(()=>topicId==='+tajwid'&&draw_());b.append(el('p',{className:'none'},'لوستل کېږي…'));return}
   const l=LESSONS(),done=S.tj||{},next=l.find(t=>!(t.id in done))||l[0];
-  b.append(el('p',{className:'note'},'هره ورځ یو درس بس دی. واورئ، ورپسې یې ووایئ، بیا یې وازمویئ. که کولی شئ، له یوه قاري صاحب سره یې هم وګورئ.'),
+  b.append(el('p',{className:'note'},'هره ورځ یو درس بس دی. واورئ، ورپسې یې ووایئ، بیا ځان وازمویئ. که کولی شئ، یوه قاري صاحب ته یې هم واوروئ.'),
     el('ol',{className:'path'},...l.map((t,i)=>{const b_=el('button',{className:t===next?'nx':'',on:()=>topic(t.id)},el('span',{className:'pic_'}),el('span',{className:'x'},el('b',{},`${fa(i+1)}. ${t.t}`),el('small',{},t.d)),el('span',{className:t.id in done?'tick':'go',svg:t.id in done?'check':'left'}));b_.firstChild.innerHTML=pic('t_'+t.p);return el('li',{},b_)})));
 }];
 function lessonHead(t,cards){
   const l=cards.flatMap(c=>c.clips||[]);
-  return[l.length&&el('button',{className:'hearall two_',on:()=>tellAll(sayAfter(l),'زما پسې ووایئ')},el('span',{svg:'mic'}),el('span',{},el('b',{},'زما پسې ووایئ'),el('small',{},'قاري وایي، بیا ستاسو وار دی')))];
+  return[l.length&&el('button',{className:'hearall two_',on:()=>tellAll(sayAfter(l),'په ما پسې ووایئ')},el('span',{svg:'mic'}),el('span',{},el('b',{},'په ما پسې ووایئ'),el('small',{},'قاري وایي، بیا ستاسو وار دی')))];
 }
 function lessonFoot(t){
   const l=LESSONS(),i=l.indexOf(t),n=l[i+1];

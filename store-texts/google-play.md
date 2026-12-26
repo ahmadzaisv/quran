@@ -40,6 +40,7 @@ MEMORISE
 HADITH
 • All six books, complete: Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah
 • 34,000 hadiths in Arabic with the chain and the scholars' gradings, English and Urdu translation, and search
+• 795 chosen hadiths in Pashto and 842 in Dari, by subject, each with its explanation (HadeethEnc.com)
 
 Made so that someone who cannot read can use it by ear. No accounts, no ads, no tracking.
 

@@ -15,7 +15,7 @@ const duaClips=(k,d)=>[...d.h?[{u:[HISN+d.h+'.mp3']}]:[],...told_('d/'+k,d.p)];
 const G={q:[],i:-1,on:false,el:new Audio,name:'',n:0,t:0};
 G.el.preload='auto';G.el.preservesPitch=true;
 G.el.onended=()=>{if(!G.on)return;G.len=G.el.duration-(G.q[G.i]?.a||0);hear(G.i+1)};
-G.el.onerror=()=>{if(!G.on||!G.el.src)return;const c=G.q[G.i];if(c?.u&&++G.n<c.u.length)return sound_(c);if(!G.bad)says('ځینې غږونه را نه غلل. انټرنېټ وګورئ.',4e3);G.bad=1;hear(G.i+1)};
+G.el.onerror=()=>{if(!G.on||!G.el.src)return;const c=G.q[G.i];if(c?.u&&++G.n<c.u.length)return sound_(c);if(!G.bad)says('ځینې غږونه رانغلل. انټرنېټ وګورئ.',4e3);G.bad=1;hear(G.i+1)};
 G.el.ontimeupdate=()=>{const c=G.q[G.i];if(G.on&&c?.z&&!c.wait&&G.el.currentTime>=c.z-.08){G.len=c.z-(c.a||0);G.el.pause();hear(G.i+1)}};
 G.el.onplaying=()=>{const c=G.q[G.i];if(!c?.z)return;clearTimeout(G.t);G.t=setTimeout(()=>G.el.ontimeupdate(),Math.max(15,(c.z-G.el.currentTime)*1e3-70))};
 function sound_(c){

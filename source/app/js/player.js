@@ -114,8 +114,8 @@ async function broken(el){
   const url=el.url;el.url='';if(!live(el))return;
   if(cur.w){dead.add(cur.w.id);known.delete(cur.w.k);if(P.on)go(P.i);return}
   if(!P.on)return;
-  if(P.q[P.i].m&&P.voice==='qm'&&!fails++&&navigator.onLine!==false){says('د دې آیت د معنا غږ را نه غی');ended();return}
-  P.on=P.busy=false;tell();says('غږ را نه غی. انټرنېټ وګورئ او بیا یې وازمویئ.');
+  if(P.q[P.i].m&&P.voice==='qm'&&!fails++&&navigator.onLine!==false){says('د دې آیت د معنا غږ رانغی');ended();return}
+  P.on=P.busy=false;tell();says('غږ رانغی. انټرنېټ وګورئ او بیا هڅه وکړئ.');
 }
 async function go(i){
   if(i<0||i>=P.q.length)return;

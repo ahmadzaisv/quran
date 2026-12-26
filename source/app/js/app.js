@@ -85,7 +85,7 @@ function toHome(t){stack.length=1;if(t)setTab(t);arrive()}
 // ---- what to recite
 const firstOn=async n=>{const h=(await pageData(Math.min(LAST,Math.max(2,n)))).h[0];return[h[2],h[3]]};
 const play_=(list,scope,kind,voice)=>{quiet();P.kind=kind;begin(list,scope,voice)};
-const lost=()=>says('صفحه را نه غله. انټرنېټ وګورئ او بیا یې وازمویئ.');
+const lost=()=>says('صفحه رانغله. انټرنېټ وګورئ او بیا هڅه وکړئ.');
 async function playFrom(n){let s,a;try{[s,a]=await firstOn(n)}catch(e){return lost()}play_(run(s,a,...paraEnd(juzOf(s,a))),`سپاره ${fa(juzOf(s,a))}، له دې ځایه`,'on')}   // straight on from the top of this page
 async function playPage(n){
   if(n<2||n>LAST)n=2;
@@ -311,7 +311,7 @@ function moreSheet(){
     el('button',{className:'sw',on:eyeSheet},el('span',{},'د سترګو ارام',el('small',{},'رنګ، رڼا او د لیک لویوالی'))),
     opt('د معنا او لارښود د لیک اندازه',seg([[.9,'کوچنی'],[1,'منځنی'],[1.2,'لوی'],[1.45,'ډېر لوی']],S.z,set('z',sized),'د لیک اندازه')),
     toggle('صفحه دې له تلاوت سره واوړي','',S.follow,set('follow')),
-    toggle('لوستل کېدونکې کلمه رڼا کړه','د هغو قاریانو لپاره چې «کلمه په کلمه» ورسره لیکل شوي',S.word,set('word',()=>{lit.word=-1;relight()})),
+    toggle('هغه کلمه دې روښانه شي چې لوستل کېږي','د هغو قاریانو لپاره چې «کلمه په کلمه» ورسره لیکل شوي دي',S.word,set('word',()=>{lit.word=-1;relight()})),
     toggle('د دعاګانو ټکی په ټکی معنا','',S.ww,set('ww')),
     el('button',{className:'sw',on:help},el('span',{},'د اپ کارول')),el('button',{className:'sw',on:sources},el('span',{},'سرچینې او مننه')),el('button',{className:'sw',on:PRIVACY},el('span',{},'ستاسو محرمیت')));
   lift('more');
@@ -320,47 +320,47 @@ const sized=()=>{for(const x of['body','mean'])$(x).style.setProperty('--z',S.z)
 function notice(t,...k){$('notice').querySelector('h2').textContent=t;inOf('notice').replaceChildren(...real(k));lift('notice')}
 const paras=l=>l.flatMap(([a,...b])=>[el('h3',{},a),el('p',{},...b)]);
 const PRIVACY=()=>notice('ستاسو محرمیت',...paras([
-  ['موږ ستاسو معلومات نه ټولوو','په دې اپ کې حساب، اعلانونه او څارنه نشته. نښې، تنظیمات، د ختم پلان او ساتل شوي غږونه یوازې ستاسو په ټلیفون کې دي.'],
-  ['حفظ','ستاسو د حفظ پلان، تېروتنې او ثبت شوی غږ یوازې په همدې ټلیفون کې دي.'],
-  ['ځای','د لمانځه وختونو او قبلې لپاره ستاسو ځای یوازې په ټلیفون کې حسابېږي او چا ته نه لېږل کېږي.'],
-  ['مایک','د تلاوت مایک غږ په خپله ټلیفون پېژني. که «بې ډاونلوډه» مایک وټاکئ، غږ د ټلیفون یا براوزر د غږپېژندنې خدمت ته ځي.'],
+  ['موږ ستاسو معلومات نه ټولوو','په دې اپ کې حساب، اعلانونه او څارنه نشته. نښې، تنظیمات، د ختم پلان او ساتل شوي غږونه یوازې ستاسو په موبایل کې دي.'],
+  ['حفظ','ستاسو د حفظ پلان، تېروتنې او ثبت شوی غږ یوازې په همدې موبایل کې دي.'],
+  ['ځای','د لمانځه وختونو او قبلې لپاره ستاسو ځای یوازې په موبایل کې حسابېږي او چا ته نه لېږل کېږي.'],
+  ['مایک','د تلاوت مایک غږ په خپله موبایل پېژني. که «بې ډاونلوډه» مایک وټاکئ، غږ د موبایل یا براوزر د غږپېژندنې خدمت ته ځي.'],
   ['غږونه','تلاوت او د معنا غږ له انټرنېټه راځي، له هغو سایټونو چې په سرچینو کې لیکل شوي. دا سایټونه د هر ویب سایټ په څېر ستاسو د انټرنېټ پته ویني.']]));
 function sources(){
   notice('سرچینې او مننه',...paras([
-    ['تلاوتونه','د نوموړو قاریانو تلاوتونه بې له بدلون غږېږي. سرچینې: ',link('https://mp3quran.net','mp3quran.net'),' · ',link('https://quran.com','quran.com'),' · ',link('https://everyayah.com/','everyayah.com'),'. د کلمو وختونه: ',link('https://github.com/cpfair/quran-align','quran-align'),' (CC BY 4.0).'],
+    ['تلاوتونه','د نوموړو قاریانو تلاوتونه پرته له بدلونه غږېږي. سرچینې: ',link('https://mp3quran.net','mp3quran.net'),' · ',link('https://quran.com','quran.com'),' · ',link('https://everyayah.com/','everyayah.com'),'. د کلمو وختونه: ',link('https://github.com/cpfair/quran-align','quran-align'),' (CC BY 4.0).'],
     ['د معنا غږونه','پښتو: عمر خطاب، د قیام الدین کشاف ژباړه. فارسي او انګلیسي: QuranEnc.com. اردو: شمشاد علي خان. سرچینې: ',link('https://pushtodictionary.com','Pushto Dictionary'),' · ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://everyayah.com/','everyayah.com'),'.'],
     ['لیکلې معناوې','پښتو او انګلیسي: د رواد الترجمة مرکز. دري: مولوي محمد انور بدخشاني. اردو: مولانا فتح محمد جالندهري. سرچینې: ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://tanzil.net','Tanzil.net'),' · ',link('https://github.com/fawazahmed0/quran-api','quran-api'),'.'],
     ['تشریح','المختصر في التفسیر، د قرآني تفسیر مرکز. په اردو کې تفسیر ابن کثیر. سرچینې: ',link('https://quranenc.com','QuranEnc.com'),' · ',link('https://github.com/spa5k/tafsir_api','tafsir_api'),'.'],
-    ['ټکی په ټکی','پښتو معنا او د انګلیسي کلمو قاموس Claude برابر کړي او لا کوم عالم نه دي کتلي. فارسي، اردو او انګلیسي: ',link('https://quranwbw.com','QuranWBW.com'),' · ',link('https://qul.tarteel.ai','QUL'),'.'],
-    ['د لارښود غږ','دا غږ د کمپیوټر جوړ دی، د کوم انسان نه دی. پښتو: ',link('https://elevenlabs.io','ElevenLabs'),'. انګلیسي او اردو: ',link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),'. دري: ',link('https://huggingface.co/mah92/Musa-FA_EN-Matcha-TTS-Model','Musa'),'. متن یې Claude لیکلی.'],
-    ['د دعاګانو غږ','د حصن المسلم د عربي دعاګانو غږ د یوه انسان دی. سرچینه: ',link('https://www.hisnmuslim.com','hisnmuslim.com'),'.'],
-    ['د تجوید درسونه','قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې دي. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه. د قاعدو پرتله: ',link('https://tajweed.quranpedia.net','quranpedia.net'),'.'],
-    ['د آیت مایک','تلاوت پر خپله ټلیفون پېژندل کېږي. وسیله: ',link('https://github.com/yazinsai/tilawa','Tilawa'),' (MIT). د لټون متن: ',link('https://tanzil.net','Tanzil.net'),'.'],
-    ['لمونځ، اودس او نور احکام','د حنفي مذهب له دوو کتابونو: نور الایضاح او مختصر القدوري. نسب له صحیح البخاري. د دعاګانو عربي متن له حصن المسلم. لیکنه او ژباړې یې Claude برابرې کړې او لا کوم عالم نه دي کتلې. د خپل ځانګړي حالت لپاره له عالم وپوښتئ. عربي متنونه: ',link('https://github.com/OpenITI','OpenITI'),'.'],
-    ['احادیث','عربي متن، بابونه او انګلیسي ژباړه د Sunnah.com متن دی: ',link('https://www.npmjs.com/package/hadith-collections','hadith-collections'),'. اردو ژباړه او د محدثینو حکمونه: ',link('https://github.com/fawazahmed0/hadith-api','hadith-api'),'. عربي متن له دې نسخې سره پرتله شوی: ',link('https://github.com/mhashim6/Open-Hadith-Data','Open-Hadith-Data'),' (ODbL). د برخو نومونه Claude ژباړلي.'],
-    ['ورته آیتونه','د حافظانو لپاره راټول شوي، د قاري ادریس العاصم د کار پر بنسټ: ',link('https://github.com/Waqar144/Quran_Mutashabihat_Data','Quran_Mutashabihat_Data'),' (CC0).'],
+    ['ټکی په ټکی','پښتو معنا او د انګلیسي کلمو قاموس Claude برابر کړي دي، خو لا کوم عالم نه دي کتلي. فارسي، اردو او انګلیسي: ',link('https://quranwbw.com','QuranWBW.com'),' · ',link('https://qul.tarteel.ai','QUL'),'.'],
+    ['د لارښود غږ','دا غږ په کمپیوټر جوړ شوی، د انسان غږ نه دی. پښتو: ',link('https://elevenlabs.io','ElevenLabs'),'. انګلیسي او اردو: ',link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),'. دري: ',link('https://huggingface.co/mah92/Musa-FA_EN-Matcha-TTS-Model','Musa'),'. متن یې Claude لیکلی دی.'],
+    ['د دعاګانو غږ','د حصن المسلم عربي دعاګانې یوه انسان ویلې دي. سرچینه: ',link('https://www.hisnmuslim.com','hisnmuslim.com'),'.'],
+    ['د تجوید درسونه','قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې دي. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه دی. د قاعدو پرتله: ',link('https://tajweed.quranpedia.net','quranpedia.net'),'.'],
+    ['د آیت مایک','تلاوت په خپله په موبایل کې پېژندل کېږي. وسیله: ',link('https://github.com/yazinsai/tilawa','Tilawa'),' (MIT). د لټون متن: ',link('https://tanzil.net','Tanzil.net'),'.'],
+    ['لمونځ، اودس او نور احکام','د حنفي مذهب له دوو کتابونو څخه: نور الایضاح او مختصر القدوري. نسب له صحیح البخاري څخه. د دعاګانو عربي متن له حصن المسلم څخه. لیکنه او ژباړې Claude برابرې کړې دي، خو لا کوم عالم نه دي کتلې. د خپل ځانګړي حالت لپاره له عالم وپوښتئ. عربي متنونه: ',link('https://github.com/OpenITI','OpenITI'),'.'],
+    ['احادیث','عربي متن، بابونه او انګلیسي ژباړه د Sunnah.com متن دی: ',link('https://www.npmjs.com/package/hadith-collections','hadith-collections'),'. اردو ژباړه او د محدثینو حکمونه: ',link('https://github.com/fawazahmed0/hadith-api','hadith-api'),'. عربي متن له دې نسخې سره پرتله شوی: ',link('https://github.com/mhashim6/Open-Hadith-Data','Open-Hadith-Data'),' (ODbL). پښتو او دري ژباړه، شرحه او درسونه: ',link('https://hadeethenc.com','HadeethEnc.com'),' (پښتو 1.46.0، دري 1.30.0)، پرته له بدلونه. د برخو نومونه Claude ژباړلي دي.'],
+    ['ورته آیتونه','د حافظانو لپاره راټول شوي دي، د قاري ادریس العاصم د کار پر بنسټ: ',link('https://github.com/Waqar144/Quran_Mutashabihat_Data','Quran_Mutashabihat_Data'),' (CC0).'],
     ['د لمانځه وختونه','د خپل جومات له وخت سره یې پرتله کړئ. وسیله: ',link('https://github.com/batoulapps/adhan-js','adhan-js'),' (MIT).'],
     ['لیکبڼې','Vazirmatn، Amiri، Noto Nastaliq Urdu (SIL Open Font License).']]));
 }
 function help(){
   notice('د اپ کارول',...paras([
-    ['لوستل','صفحه په ګوته واړوئ. پر سورت نوم چې ګوته کېږدئ، بل سورت یا صفحه لټولای شئ.'],
+    ['لوستل','صفحه په ګوته واړوئ. د سورت پر نوم ګوته کېږدئ چې بل سورت یا صفحه ولټوئ.'],
     ['یو آیت','پر آیت ګوته کېږدئ: معنا، هماغه یو آیت، له هماغه ځایه روان تلاوت، یا نښه.'],
-    ['اورېدل','د «اورېدل» په برخه کې قاري وټاکئ او پر سورت ګوته کېږدئ. د زړه تڼۍ سورت خوښوي، د ښکته غشي تڼۍ یې په ټلیفون کې ساتي چې بې انټرنېټه هم غږېږي.'],
+    ['اورېدل','د «اورېدل» په برخه کې قاري وټاکئ او پر سورت ګوته کېږدئ. د زړه په تڼۍ سورت خوښولی شئ. د ښکته غشي په تڼۍ یې په موبایل کې ساتلی شئ، چې بې انټرنېټه هم وغږېږي.'],
     ['پلېر','د لاندې غږ پر کرښه ګوته کېږدئ: آیت، معنا، ۱۰ ثانیې شاته او مخکې، تکرار، چټکتیا او د خوب ټایمر.'],
     ['ژبې','د اپ ژبه په تنظیماتو کې بدلوئ: پښتو، دري، اردو او انګلیسي. د معنا ژبه په «معنا» او «غږ» کې جلا هم ټاکلی شئ.'],
     ['د آیت معنا','په «معنا» کې درې برخې دي: معنا، ټکی په ټکی او تشریح.'],
-    ['د حافظانو برخه','حفظ شوې سپارې او د ورځې سبق وټاکئ. اپ هره ورځ نوی سبق، د تېرو ورځو سبق او دور درته راوړي، او پټ شوي ټکي له یاده درسره ګوري.'],
+    ['د حافظانو برخه','حفظ شوې سپارې او د ورځې سبق وټاکئ. اپ هره ورځ نوی سبق، د تېرو ورځو سبق او دور درته راوړي. ټکي پټوي، تاسو یې له یاده وایئ، او اپ یې درسره ګوري.'],
     ['احادیث','په شپږو کتابونو کې هره کلمه یا شمېره ولټوئ. د حدیث پر حکم ګوته کېږدئ چې د محدثینو نظر وګورئ.'],
     ['د ختم پلان','ورځې وټاکئ. اپ هره ورځ ستاسو برخه ښيي او لوستل شوی مخ پخپله شمېري.'],
     ['شریکول','د آیت د معنا په پاڼه کې د شریکولو تڼۍ ووهئ، نو آیت او معنا یې په ښکلي انځور کې لېږلی شئ.'],
-    ['د آیت لټون','په لټون کې د آیت یوه یا څو کلمې په عادي لیک ولیکئ. زور، زېر او د املا وړې تېروتنې پروا نه کوي.'],
-    ['د تجوید درسونه','په کور کې «تجوید زده کړئ» ووهئ. پر کلمه ګوته کېږدئ چې قاري یې ووایي، «زما پسې ووایئ» ستاسو د ویلو لپاره وخت پرېږدي.'],
+    ['د آیت لټون','په لټون کې د آیت یوه یا څو کلمې په عادي لیک ولیکئ. زور او زېر ته اړتیا نشته، او د املا وړې تېروتنې هم پروا نه لري.'],
+    ['د تجوید درسونه','په کور کې «تجوید زده کړئ» ووهئ. پر کلمه ګوته کېږدئ چې قاري یې ووایي. «په ما پسې ووایئ» ستاسو د ویلو لپاره وخت پرېږدي.'],
     ['مایک','د مایک تڼۍ ووهئ او تلاوت وکړئ، یا د قاري غږ ورته ونیسئ. اپ هماغه آیت پرانیزي.'],
     ['د سترګو ارام','د سترګې په تڼۍ کې د مخ رنګ، رڼا او لوی لیک وټاکئ.'],
-    ['اورېدل پر ځای د لوستلو','د غوږګي تڼۍ هماغه برخه لولي. «ټول واورئ» ټوله موضوع له پیله تر پایه.'],
+    ['اورېدل پر ځای د لوستلو','د غږ تڼۍ هماغه برخه درته لولي. «ټول واورئ» ټوله موضوع له پیله تر پایه لولي.'],
     ['ټاکلي آیتونه','«ټاکل» ووهئ او پر یوه یا ډېرو آیتونو ګوته کېږدئ. که پر یوه آیت ګوته ونیسئ، له وروستي ټاکلي آیت څخه تر هغه پورې ټول ټاکل کېږي.'],
-    ['بې انټرنېټه','لوستل، معنا، لمونځ او دعاګانې له لومړي ځل وروسته بې انټرنېټه هم کار کوي. غږ انټرنېټ غواړي، که مو سورت په ټلیفون کې نه وي ساتلی.']]));
+    ['بې انټرنېټه','لوستل، معنا، لمونځ او دعاګانې له لومړي ځل وروسته بې انټرنېټه هم کار کوي. غږ انټرنېټ غواړي، که مو سورت په موبایل کې نه وي ساتلی.']]));
 }
 
 // ---- light that is easy on the eyes: a calm cream page, the original colours, or night; and a veil that dims the screen
@@ -379,7 +379,7 @@ function eyeSheet(){
   const size=el('div',{className:'sizes',role:'radiogroup','aria-label':'د لیک لویوالی'},...[[0,'ټول مخ'],[1,'لوی لیک'],[2,'ډېر لوی']].map(([v,t],i)=>el('button',{role:'radio','aria-checked':String(big===v),on:e=>{for(const b of size.children)b.setAttribute('aria-checked',b===e.currentTarget);setBig(v)}},el('i',{css:`font-size:${[20,30,42][i]}px`},'بِسْمِ'),el('b',{},t))));
   const dim=el('input',{type:'range',min:0,max:60,step:5,value:60-S.dim,'aria-label':'رڼا',oninput:e=>{S.dim=60-e.target.value;keep();veil()}});
   inOf('eye').replaceChildren(opt('د مخ رنګ',look),opt('د لیک لویوالی',size),opt('رڼا',el('div',{className:'light'},el('span',{svg:'moon'}),dim,el('span',{svg:'sun'}))),
-    toggle('د سترګو د ارام یادونه','هرې ۲۰ دقیقې: ۲۰ ثانیې لرې وګورئ',S.rest,v=>{S.rest=v;keep();readFor=0}));
+    toggle('د سترګو د ارام یادونه','په هرو ۲۰ دقیقو کې: ۲۰ ثانیې لرې وګورئ',S.rest,v=>{S.rest=v;keep();readFor=0}));
   lift('eye');
 }
 // after twenty minutes of reading, remind to look away for a moment
@@ -393,7 +393,7 @@ for(const b of document.querySelectorAll('.sheet [data-x]'))b.onclick=shut;
 $('ayahCard').querySelector('[data-x]').onclick=()=>touch();$('selCard').querySelector('[data-x]').onclick=()=>choose(false);
 put_('bBack',ic('right'));put_('tBack',ic('right'));for(const b of document.querySelectorAll('[data-down]'))b.innerHTML=ic('chev');put_('tSize',ic('size'));put_('bEye',ic('eye'));$('bEye').onclick=eyeSheet;put_('mX',ic('x'));put_('mNext',ic('next'));
 lab('dHome','home','کور');lab('dSel','select','ټاکل');lab('dMean','book','معنا');lab('dSound','sound','غږ');
-lab('aMean','book','معنا');lab('aOne','play','دا آیت',1);lab('aOn','on','له دې ځایه',1);lab('aSel','select','ټاکل');lab('sClear','bin','پاک');timesState();
+lab('aMean','book','معنا');lab('aOne','play','دا آیت',1);lab('aOn','on','له دې ځایه',1);lab('aSel','select','ټاکل');lab('sClear','bin','پاکول');timesState();
 $('bBack').onclick=$('tBack').onclick=close_;$('dHome').onclick=()=>toHome('H');$('where').onclick=()=>{toHome('Q');home(true)};$('bSave').onclick=()=>toggleMark(['p',now]);
 $('tSize').onclick=sizeOn;
 $('dSel').onclick=()=>choose(!choosing);$('dSound').onclick=()=>P.i>=0?playSheet():pickSheet();
@@ -427,5 +427,5 @@ async function start_(){
     jump(m&&fresh?+m[1]:was||2);if(!was&&!(m&&fresh))store.set('tq-page','');
     if(m&&fresh){stack=['home','reader'];paint()}else{stack=['home'];arrive()}
     if(!window.LANG_)tongueSheet(1);setTimeout(()=>{packAsk();if(S.bell)bells()},4e3);
-  }catch(e){$('load').replaceChildren('قرآن کریم را نه غی. ',el('button',{className:'pill',on:()=>location.reload()},'بیا هڅه'))}
+  }catch(e){$('load').replaceChildren('قرآن کریم رانغی. ',el('button',{className:'pill',on:()=>location.reload()},'بیا هڅه وکړئ'))}
 }

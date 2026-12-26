@@ -74,7 +74,7 @@ function hearSheet(){
 }
 function hearAsk(note){
   hearBox(ring(),note&&el('p',{className:'note'},note),el('p',{},'مایک ووهئ او تلاوت وکړئ، یا د قاري غږ ورته ونیسئ. اپ به هماغه آیت پرانیزي.'),
-    canOwn()&&el('button',{className:'hearall',on:hearOwn},el('span',{svg:'mic'}),el('span',{},el('b',{},'د تلاوت مایک'),el('small',{},'یو ځل ۳۲ MB راکښته کوي. بیا بې انټرنېټه کار کوي، او غږ له ټلیفونه نه وځي.'))),
+    canOwn()&&el('button',{className:'hearall',on:hearOwn},el('span',{svg:'mic'}),el('span',{},el('b',{},'د تلاوت مایک'),el('small',{},'یو ځل ۳۲ MB راکښته کوي. بیا بې انټرنېټه کار کوي، او غږ له موبایله نه وځي.'))),
     SR&&el('button',{className:'hearall two_',on:hearSys},el('span',{svg:'mic'}),el('span',{},el('b',{},'سمدلاسه، بې ډاونلوډه'),el('small',{},'د سورت نوم هم اوري. غږ د براوزر د غږپېژندنې خدمت ته ځي.'))));
 }
 function hearLive(line,sub){
@@ -88,7 +88,7 @@ function hearFound(s,a){hearStop();if(navigator.vibrate)try{navigator.vibrate(60
 function hearChoice(l,t){ // several ayahs begin alike
   const box=$('hList');if(!box)return;$('hLine').textContent=t;box.replaceChildren(el('ul',{className:'rows'},...l.slice(0,12).map(([s,a])=>{const b=el('b',{className:'ar',lang:'ar'},(book_?.ayahs.find(x=>x[0]===s&&x[1]===a)?.[2]||'').split(' ').slice(0,9).join(' '));return el('li',{},el('button',{on:()=>hearFound(s,a)},el('span',{className:'x'},b,el('small',{},aName(s,a))),el('span',{className:'go',svg:'left'})))})));
 }
-const micFail=e=>hearAsk(/NotAllowed|Permission|Security/.test(e?.name||'')?'مایک ته اجازه نه ده ورکړل شوې. د براوزر په تنظیماتو کې مایک ته اجازه ورکړئ، بیا یې وازمویئ.':/NotFound/.test(e?.name||'')?'مایک ونه موندل شو.':'مایک پیل نه شو. انټرنېټ وګورئ او بیا یې وازمویئ.');
+const micFail=e=>hearAsk(/NotAllowed|Permission|Security/.test(e?.name||'')?'مایک ته اجازه نه ده ورکړل شوې. د براوزر په تنظیماتو کې مایک ته اجازه ورکړئ، بیا هڅه وکړئ.':/NotFound/.test(e?.name||'')?'مایک ونه موندل شو.':'مایک پیل نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ.');
 async function hearOwn(){
   EAR.way='own';let ctx,stream,done=false,tap;const end=()=>{done=true;tap&&(tap.port.onmessage=null);stream?.getTracks().forEach(t=>t.stop());ctx?.close().catch(()=>{});EAR.session?.then?.(s=>s.dispose()).catch(()=>{});EAR.session=null};
   EAR.stop=end;
@@ -110,7 +110,7 @@ async function hearOwn(){
       busy++;ses.pushAudio(x,ctx.sampleRate).then(evs=>{busy--;if(done)return;for(const o of evs)if(o.type==='position'){const r=J.take(o);if(r){end();return hearFound(...r)}}
         const quiet_=t-last;if(began&&quiet_>2200&&!busy){const r=J.rest();if(r?.length===1){end();return hearFound(...r[0])}if(r?.length>1&&r.length<=40){hearChoice(r,'دا کلمې په څو ځایو کې دي. نور یې هم ولولئ، یا یو غوره کړئ:')}}
         if(began&&t-began>9000&&!$('hList')?.childElementCount){const r=J.rest();if(r?.length>1&&r.length<=12)hearChoice(r,'دا کلمې په څو ځایو کې دي. نور یې هم ولولئ، یا یو غوره کړئ:')}
-        if(!began&&t-J.born>9000)$('hSub').textContent='غږ نه اورم. ټلیفون خولې ته نژدې ونیسئ.'},e=>{busy--;if(!done){hearStop();micFail(e)}});
+        if(!began&&t-J.born>9000)$('hSub').textContent='غږ نه اورم. موبایل خولې ته نژدې ونیسئ.'},e=>{busy--;if(!done){hearStop();micFail(e)}});
     };
   }catch(e){if(!done){hearStop();micFail(e)}}
 }
@@ -132,7 +132,7 @@ function hearSys(){
   r.onresult=e=>{text=[...e.results].map(x=>x[0].transcript).join(' ');$('hSub').textContent=text;look(e.results[e.results.length-1].isFinal)};
   r.onspeechstart=()=>level(.7);r.onspeechend=()=>level(0);
   r.onerror=e=>{if(done||e.error==='no-speech'||e.error==='aborted')return;hearStop();micFail({name:/not-allowed|service/.test(e.error)?'NotAllowedError':e.error==='audio-capture'?'NotFoundError':''})};
-  r.onend=()=>{if(done)return;look(true).then(()=>{if(done||!EAR.on||$('hList').childElementCount)return;$('hLine').textContent=text?'ومې نه موند. بیا یې ووایئ':'څه مې وانه ورېدل';$('hList').replaceChildren(el('button',{className:'hearall',on:hearSys},el('span',{svg:'mic'}),el('span',{},el('b',{},'بیا ووایئ'))))})};
+  r.onend=()=>{if(done)return;look(true).then(()=>{if(done||!EAR.on||$('hList').childElementCount)return;$('hLine').textContent=text?'ومې نه موند. بیا یې ووایئ':'هېڅ مې وانه ورېدل';$('hList').replaceChildren(el('button',{className:'hearall',on:hearSys},el('span',{svg:'mic'}),el('span',{},el('b',{},'بیا ووایئ'))))})};
   hearLive('اورم… آیت یا د سورت نوم ووایئ','');try{r.start()}catch(e){hearStop();micFail(e)}
 }
 // what was heard, as text: the name of a surah, or words of an ayah
