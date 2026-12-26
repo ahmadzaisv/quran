@@ -721,7 +721,7 @@
 720|Arabic
 721|Arabic only
 722|Language of the translation
-723|A reliable Pashto translation is there for {0} hadiths. The others are shown in Urdu.
+723|The Pashto translation is ready for {0} hadiths so far. More are being added.
 724|Intention
 725|Mother and father
 726|Patience
@@ -784,7 +784,7 @@
 783|The Companions
 784|More hadiths
 785|In the books:
-786|Translation, explanation and lessons are from HadeethEnc.com, unchanged. Version: 
+786|The explanations and lessons are from HadeethEnc.com, unchanged. The translation is theirs too, unless another name stands below the hadith. Version: 
 787|On questions of fiqh the schools differ. For practice, ask a scholar you trust.
 788|Hadiths in Pashto
 789|Congratulations! Juz {0} is complete.
@@ -983,3 +983,5 @@
 982|Parts of the meaning
 983|Meaning of the word
 984|Notice
+985|Claude (AI). Not yet checked by a scholar.
+986|The Pashto translation of this hadith is not ready yet.
