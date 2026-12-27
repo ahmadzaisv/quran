@@ -37,7 +37,7 @@ const TALKS={
   ur:{name:'شمشاد علي خان',mark:RAW('ش'),url:c=>'https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/'+c+'.mp3'},
   en:{name:'انګلیسي غږ، د رواد مرکز ژباړه',mark:'E',url:c=>'https://d.quranenc.com/data/audio/english_rwwad/'+c+'.mp3'}
 };
-const talk=()=>TALKS[S.tl]||TALKS.ps;
+const talk=(it=P.q[P.i])=>TALKS[it?.m&&it.l||S.tl]||TALKS.ps;   // the voice of the meaning that sounds now, or of the language in use
 // q: what is played, in order: {s,a} a recited ayah (a 0 is the basmala before a surah), {s,a,m:1} its meaning
 const P={q:[],list:[],voice:'q',i:-1,on:false,busy:false,scope:'',rep:0,loop:0,each:1,all:1,rate:1,rec:QARI[0],sleep:0,quit:false};
 
@@ -45,7 +45,7 @@ const P={q:[],list:[],voice:'q',i:-1,on:false,busy:false,scope:'',rep:0,loop:0,e
 const LIVE='https://everyayah.com/data/',COPY='https://huggingface.co/datasets/maqra-project/';
 function files(it){
   const r=P.rec,c=code(it.a?it.s:1,it.a||1);
-  if(it.m)return[talk().url(c)];
+  if(it.m)return[talk(it).url(c)];
   if(r.id==='ajmi'&&(c==='050009'||c==='050010'))return[LIVE+'Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com/'+c+'.mp3',COPY+'ahmed-al-ajmi-64kbps-quranexplorer/resolve/main/'+c+'.mp3']; // these two are cut short in the other set
   return[LIVE+r.dir+'/'+c+'.mp3',COPY+r.mirror+'/resolve/main/'+c+'.mp3'];
 }
@@ -159,18 +159,18 @@ function ended(){
   else if(P.kind==='surah'&&S.onward&&here.s<114)playSurah(here.s+1);
   else halt();
 }
-const leads=x=>x&&x.a&&(!x.m||P.voice==='m');       // the item that stands for its ayah in the queue
+const leads=x=>x&&x.a&&(!x.m||P.voice==='m'&&!x.n2);       // the item that stands for its ayah in the queue
 function queue(list){
   const q=[];
   for(const[s,a]of list){
     if(P.voice!=='m'){if(a===1&&s!==1&&s!==9)q.push({s,a:0});q.push({s,a})}
-    if(P.voice!=='q')q.push({s,a,m:1});
+    if(P.voice!=='q')(P.langs||['']).forEach((l,i)=>q.push({s,a,m:1,l,n2:i>0}));   // one after the other, when the meaning is wanted in more than one language
   }
   return q;
 }
-function begin(list,scope,voice){ // list of [surah, ayah]; voice for this time only
+function begin(list,scope,voice,langs){ // list of [surah, ayah]; voice for this time only
   if(EP.now)epStop();if(RA.on)raStop();wake();P.usual=P.usual||P.voice;P.voice=voice||P.usual;if(!voice)P.usual='';
-  P.list=list;P.q=queue(list);P.scope=scope;P.rep=P.loop=0;P.quit=false;if(P.voice!=='m')times(P.rec);go(0);
+  P.langs=langs||null;P.list=list;P.q=queue(list);P.scope=scope;P.rep=P.loop=0;P.quit=false;if(P.voice!=='m')times(P.rec);go(0);
 }
 const leadOf=(s,a)=>P.q.findIndex(x=>x.s===s&&x.a===Math.max(1,a)&&leads(x));
 function restart(i){if(P.on)go(i);else{P.i=i;turn++;if(cur)cur.el.pause();cur=null;tell()}}   // the same place, with another sound

@@ -9,7 +9,7 @@ const boxNote=()=>store.set('tq-kept',JSON.stringify([...BOX.have]));
 const boxGet=async k=>{if(!BOX.have.has(k))return null;try{const v=await box('readonly',f=>f.get(k));if(v)return v}catch(e){return null}BOX.have.delete(k);boxNote();return null};
 const soundOf=k=>boxGet(k);
 async function talkOf(it){
-  const k=`m-${S.tl}/${it.s}`;if(!BOX.have.has(k))return'';
+  const k=`m-${it.l||S.tl}/${it.s}`;if(!BOX.have.has(k))return'';
   const id=k+':'+it.a;if(!BOX.urls.has(id)){const v=await boxGet(k),b=v?.l[Math.max(1,it.a)-1];if(!b)return'';if(BOX.urls.size>40){const[o,u]=BOX.urls.entries().next().value;URL.revokeObjectURL(u);BOX.urls.delete(o)}BOX.urls.set(id,URL.createObjectURL(b))}
   return BOX.urls.get(id);
 }
@@ -69,11 +69,11 @@ function listenTab(){
 // recitation, recitation with the meaning, or the meaning alone; and the language of the meaning
 function wayRow(done){
   const w=el('div',{className:'way'},seg(VOICE,P.usual||P.voice,v=>{S.voice=v;keep();setVoice(v);langs.hidden=v==='q';done?.()},'د اورېدو ډول'));
-  const langs=el('div',{className:'langs',role:'radiogroup','aria-label':'د معنا ژبه',hidden:S.voice==='q'},...Object.entries(TONGUE).map(([k,[t,d,c]])=>el('button',{role:'radio','aria-checked':String(k===S.tl),lang:c,on:()=>{setTongue(k);done?.()}},t)),el('small',{},'د معنا غږ: '+talk().name));
+  const langs=el('div',{className:'langs',role:'radiogroup','aria-label':'د معنا ژبه',hidden:S.voice==='q'},...Object.entries(TONGUE).map(([k,[t,d,c]])=>el('button',{role:'radio','aria-checked':String(k===S.tl),lang:c,on:()=>{setTongue(k);done?.()}},t)),el('small',{},'د معنا غږ: '+talk(null).name));
   w.append(langs);return w;
 }
 function setTongue(k){ // the language of the meaning: read and heard
-  if(k===S.tl)return;S.tl=k;keep();packAsk();const it=P.q[P.i];if(it&&P.voice!=='q'){if(it.m)restart(P.i);else tell()}if(meanAt&&top_()==='mean')meaning(...meanAt);
+  if(k===S.tl)return;S.tl=k;keep();packAsk();const it=P.q[P.i];P.langs=null;if(it&&P.voice!=='q'){P.q=queue(P.list);const i=leadOf(it.s,it.a);if(it.m)restart(i+(P.voice==='qm'?1:0));else{P.i=i;tell()}}
 }
 const favs=()=>S.fav||[];
 function toggleFav(s){const h=favs().includes(s);S.fav=h?favs().filter(x=>x!==s):[...favs(),s];keep();rowState(s);says(h?'له خوښو لرې شو':'په خوښو کې وساتل شو');if(sFilter==='F'&&tab==='L'&&under()==='home')surahList()}
@@ -117,7 +117,7 @@ function qariSheet(){
 
 // ---- the full player
 // the words that are read in the recording of the meaning
-const spoken=async(s,a)=>{if(S.tl==='ps')return(await load(`data/k${String(juzOf(s,a)).padStart(2,'0')}.json`))[s+':'+a];const x=await written(S.tl,s,a);return(x.he||x.tx).replace(/\[\d+\]/g,'')};
+const spoken=async(s,a,l=S.tl)=>{if(l==='ps')return(await load(`data/k${String(juzOf(s,a)).padStart(2,'0')}.json`))[s+':'+a];const x=await written(l,s,a);return(x.he||x.tx).replace(/\[\d+\]/g,'')};
 let seeking=false,cells=[],ret='';
 const clock=t=>isFinite(t)?`${fa(Math.floor(t/60))}:${fa(String(Math.floor(t%60)).padStart(2,'0'))}`:fa('0:00');
 const loopText=n=>n===0?'پرله پسې':fa(n);
@@ -151,9 +151,9 @@ function seekState(){if(!$('seek'))return;const[t,d]=pos(),k=P.list.length,f=d?t
 async function nowCard(){
   const it=P.q[P.i],ln=$('line');if(!it||!ln)return;const mine=shown,tx=$('nowTx');cells=[];
   for(const[,p,h]of runBits)for(let i=0;i<h.length-6;i++)cells.push(el('div',{},wordCanvas(p,h,i,1.7)));
-  ln.replaceChildren(...cells);ln.scrollTop=0;wordCard();tx.className=it.m?'said':'';tx.lang=TONGUE[S.tl][2];tx.dir=TONGUE[S.tl][1];
+  ln.replaceChildren(...cells);ln.scrollTop=0;wordCard();const l=it.m&&it.l||S.tl;tx.className=it.m?'said':'';tx.lang=TONGUE[l][2];tx.dir=TONGUE[l][1];
   if(!it.a){tx.textContent='';return}
-  try{const t=P.voice==='q'?(await written(S.tl,it.s,it.a)).tx.replace(/\[\d+\]/g,''):await spoken(it.s,it.a);if(mine===shown&&$('nowTx')===tx){tx.textContent=t;$('now').scrollTop=0}}catch(e){tx.textContent=''}
+  try{const t=P.voice==='q'?(await written(l,it.s,it.a)).tx.replace(/\[\d+\]/g,''):await spoken(it.s,it.a,l);if(mine===shown&&$('nowTx')===tx){tx.textContent=t;$('now').scrollTop=0}}catch(e){tx.textContent=''}
 }
 function wordCard(){cells.forEach((c,i)=>c.classList.toggle('on',i===lit.word));if(lit.word>0){const c=cells[lit.word],n=$('now');if(c&&n){const r=c.getBoundingClientRect(),q=n.getBoundingClientRect();if(r.bottom>q.top+q.height*.62||r.top<q.top)n.scrollBy({top:r.top-q.top-q.height*.2,behavior:'smooth'})}}}
 

@@ -9,7 +9,7 @@ function tongueSheet(first){
     !first&&el('p',{className:'hint'},'د معنا ژبه په «معنا» او «غږ» کې جلا هم بدلولی شئ.')]));
   lift('tongue');
 }
-function setLang(k){store.set('tq-lang',k);S.tl=k;keep();if(k===LANG&&window.LANG_)return shut();if(P.on)pause();try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()}
+function setLang(k){store.set('tq-lang',k);S.tl=k;S.tls=null;keep();if(k===LANG&&window.LANG_)return shut();if(P.on)pause();try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()}
 // ask the service worker to keep the texts of this language on the phone
 const packAsk=()=>{try{navigator.serviceWorker?.controller?.postMessage({keep:FOLDER[S.tl]||''})}catch(e){}};
 
@@ -33,7 +33,7 @@ function planNow(){ // today's part: from, to, and how much of it is done
 let readT=0;
 function readPage(n){ // a page counts as read when it has been open for some seconds
   clearTimeout(readT);readT=setTimeout(()=>{
-    if(document.hidden||under()!=='reader'||now!==n)return;const d=today();if(S.days?.[0]!==d){S.days=[d,...S.days||[]].slice(0,400)}
+    if(document.hidden||under()!=='reader'||now!==n)return;rbPage(n);const d=today();if(S.days?.[0]!==d){S.days=[d,...S.days||[]].slice(0,400)}
     const k=S.khatm;if(k&&n===k.at){planNow();k.at=n+1;const p=planNow();if(p.end)says('مبارک! د قرآن کریم ختم مو بشپړ شو. الله دې قبول کړي.',7000);else if(p.at===p.to+1)says('شاباس! د نن ورځې برخه مو بشپړه شوه.',5000)}keep();
   },9000);
 }
@@ -64,27 +64,27 @@ function khatmView(b){
 const DAY_=[[2,152],[2,153],[2,186],[2,216],[2,261],[2,286],[3,8],[3,31],[3,103],[3,133],[3,139],[3,159],[3,200],[4,36],[5,2],[6,162],[7,55],[7,56],[7,156],[8,2],[9,51],[10,57],[10,62],[11,6],[11,114],[13,11],[13,28],[14,7],[14,40],[15,9],[16,90],[16,97],[16,128],[17,9],[17,23],[17,24],[17,80],[18,10],[18,46],[20,14],[20,25],[20,114],[21,87],[22,77],[23,1],[23,118],[24,35],[25,63],[25,74],[28,24],[29,45],[29,69],[30,21],[31,17],[31,18],[33,41],[33,56],[33,70],[35,15],[39,10],[39,53],[40,60],[41,30],[41,34],[42,19],[46,15],[47,7],[49,10],[49,12],[49,13],[50,16],[51,56],[55,60],[57,4],[59,18],[59,22],[63,9],[64,11],[65,2],[65,3],[66,8],[67,2],[73,8],[76,8],[87,14],[93,5],[94,5],[99,7],[103,3]];
 function dayCard(){
   const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),[s,a]=DAY_[n%DAY_.length],w=el('div',{className:'words',dir:'rtl'}),t=el('p',{lang:TONGUE[S.tl][2],dir:TONGUE[S.tl][1]},'…');
-  const c=el('section',{className:'card_ day'},el('header',{},el('b',{},'د نن ورځې آیت'),el('small',{},aName(s,a))),el('button',{className:'open__','aria-label':aName(s,a),on:()=>{goAyah(s,a);meaning(s,a)}},w,t),
-    el('div',{className:'three'},el('button',{on:()=>{wake();play_([[s,a]],aName(s,a),'one','qm')}},el('span',{svg:['play',1]}),'واورئ'),el('button',{on:()=>{goAyah(s,a);meaning(s,a)}},el('span',{svg:'book'}),'معنا'),el('button',{on:()=>shareAyah(s,a)},el('span',{svg:'share'}),'شریکول')));
+  const c=el('section',{className:'card_ day'},el('header',{},el('b',{},'د نن ورځې آیت'),el('small',{},aName(s,a))),el('button',{className:'open__','aria-label':aName(s,a),on:()=>meaning(s,a)},w,t),
+    el('div',{className:'three'},el('button',{on:()=>{wake();play_([[s,a]],aName(s,a),'one','qm')}},el('span',{svg:['play',1]}),'واورئ'),el('button',{on:()=>meaning(s,a)},el('span',{svg:'book'}),'معنا'),el('button',{on:()=>shareAyah(s,a)},el('span',{svg:'share'}),'شریکول')));
   Promise.all([pieces(s,a),written(S.tl,s,a)]).then(([all,m])=>{for(const[,p,h]of all)for(let i=0;i<h.length-6;i++)w.append(el('div',{},wordCanvas(p,h,i,all.reduce((x,b)=>x+b[2].length-6,0)>16?1.12:1.35)));t.textContent=m.tx.replace(/\[\d+\]/g,'')},()=>c.remove());
   return c;
 }
 
 // ---- an ayah as a picture to send: its whole text as it stands in the mushaf, the meaning, and where it is
-async function shareAyah(s,a){
+async function shareAyah(s,a,tls=[S.tl]){ // the picture of an ayah, with the meaning in one or more languages
   says('انځور جوړېږي…');
   try{
-    const[all,m]=await Promise.all([pieces(s,a),written(S.tl,s,a)]),W=1080,pad=84,was=pal;pal=CALM;let words=[];try{for(const[,p,h]of all)for(let i=0;i<h.length-6;i++)words.push(wordCanvas(p,h,i,1.7))}finally{pal=was}
+    const[all,m]=await Promise.all([pieces(s,a),Promise.all(tls.map(l=>textIn(l,s,a)))]),W=1080,pad=84,was=pal;pal=CALM;let words=[];try{for(const[,p,h]of all)for(let i=0;i<h.length-6;i++)words.push(wordCanvas(p,h,i,1.7))}finally{pal=was}
     const n=words.length,k=(n>90?.8:n>45?1:n>22?1.25:1.6)*2.1/ratio(),gap=10*k,rows_=[[]];let x=0;
     for(const c of words){const w=c.width*k*.62;if(x+w>W-2*pad&&rows_[rows_.length-1].length){rows_.push([]);x=0}rows_[rows_.length-1].push([c,w,c.height*k*.62]);x+=w+gap}
-    const rh=Math.max(...words.map(c=>c.height*k*.62))+6,cv=document.createElement('canvas'),c=cv.getContext('2d'),fnt=(z,b)=>`${b||400} ${z}px ${S.tl==='ur'?'Nastaliq,':''}Vazirmatn,sans-serif`,body=m.tx.replace(/\[\d+\]/g,''),fs=body.length>900?26:body.length>420?31:37,lh=fs*(S.tl==='ur'?2.15:1.75);
-    await document.fonts.load(fnt(fs),body.slice(0,40));c.font=fnt(fs);
-    const lines=[];let ln='';for(const w of body.split(/\s+/)){const t=ln?ln+' '+w:w;if(c.measureText(t).width>W-2*pad&&ln){lines.push(ln);ln=w}else ln=t}lines.push(ln);
-    const H=Math.round(120+rows_.length*rh+70+lines.length*lh+190);cv.width=W;cv.height=H;
+    const rh=Math.max(...words.map(c=>c.height*k*.62))+6,cv=document.createElement('canvas'),c=cv.getContext('2d'),fnt=(z,b,l)=>`${b||400} ${z}px ${l==='ur'?'Nastaliq,':''}Vazirmatn,sans-serif`,T_=m.map((x,i)=>({l:tls[i],t:x.tx.replace(/\[\w+\]/g,''),r:[]})),body=T_.map(x=>x.t).join('\n\n'),fs=body.length>1100?26:body.length>480?31:37;
+    for(const x of T_){await document.fonts.load(fnt(fs,400,x.l),x.t.slice(0,40));x.h=fs*(x.l==='ur'?2.15:1.75)}
+    for(const x of T_){c.font=fnt(fs,400,x.l);let ln='';for(const w of x.t.split(/\s+/)){const t=ln?ln+' '+w:w;if(c.measureText(t).width>W-2*pad&&ln){x.r.push(ln);ln=w}else ln=t}x.r.push(ln)}
+    const H=Math.round(120+rows_.length*rh+70+T_.reduce((n,x)=>n+x.r.length*x.h+26,-26)+190);cv.width=W;cv.height=H;
     c.fillStyle='#f5ebd7';c.fillRect(0,0,W,H);c.strokeStyle='#c9af4c';c.lineWidth=5;c.strokeRect(28,28,W-56,H-56);c.lineWidth=1.500;c.strokeRect(42,42,W-84,H-84);
     c.save();c.globalCompositeOperation='multiply';let y=100;for(const r of rows_){const tot=r.reduce((q,z)=>q+z[1]+gap,-gap);let X=(W+tot)/2;for(const[i,w,h]of r){c.drawImage(i,X-w,y,w,h);X-=w+gap}y+=rh}c.restore();
-    y+=34;c.fillStyle='#c9af4c';c.fillRect(W/2-60,y,120,3);y+=26;c.fillStyle='#33272f';c.font=fnt(fs);c.textAlign='center';c.direction=TONGUE[S.tl][1];c.textBaseline='middle';for(const t of lines){c.fillText(t,W/2,y+lh/2);y+=lh}
-    y+=44;c.fillStyle='#7a2b35';c.font=`700 32px Vazirmatn,sans-serif`;c.direction=RTL?'rtl':'ltr';c.fillText(`سورت ${aName(s,a)}`,W/2,y);y+=46;c.fillStyle='#6b5d63';c.font='400 22px Vazirmatn,sans-serif';c.direction='ltr';c.fillText(S.tl==='ur'?'Tanzil.net':'QuranEnc.com',W/2,y);
+    y+=34;c.fillStyle='#c9af4c';c.fillRect(W/2-60,y,120,3);y+=26;c.fillStyle='#33272f';c.textAlign='center';c.textBaseline='middle';for(const x of T_){c.font=fnt(fs,400,x.l);c.direction=tong(x.l).d;for(const t of x.r){c.fillText(t,W/2,y+x.h/2);y+=x.h}y+=26}y-=26;
+    y+=44;c.fillStyle='#7a2b35';c.font=`700 32px Vazirmatn,sans-serif`;c.direction=RTL?'rtl':'ltr';c.fillText(`سورت ${aName(s,a)}`,W/2,y);y+=46;c.fillStyle='#6b5d63';c.font='400 22px Vazirmatn,sans-serif';c.direction='ltr';c.fillText([...new Set(tls.map(l=>l==='ur'?'Tanzil.net':TONGUE[l]?'QuranEnc.com':XT(l)[4]))].join(' · '),W/2,y);
     const blob=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([blob],`quran-${s}-${a}.png`,{type:'image/png'}),t=`${body}\n(${aName(s,a)})`;$('toast').hidden=true;window.lastCard=cv;
     if(await nativeShare(cv,f.name,t))return;
     if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:t})}catch(e){if(e.name==='NotAllowedError')offer(cv,f,t)}}else offer(cv,f,t);

@@ -1150,3 +1150,66 @@
 1149| (CC BY 4.0). Text and count of the ayahs: 
 1150|. Recitations and radio: 
 1151|The translator and the source of each translation are written under the meaning. The texts are unchanged: 
+1152|The meaning page shows the ayahs of a surah one after another. With the Languages button you can show up to three languages together. Touch an ayah to hear it, see its words, read the explanation, mark it or share it.
+1153|Two ribbons remember how far you have come: one for recitation, one for the translation. When you continue from My marks, the ribbon moves ahead with you. Other ayahs and pages can be kept with a colour and a note.
+1154|Actions for ayah {0}
+1155|This translation did not load.
+1156|{0} ayahs, juz {1}
+1157|In this mushaf the ayah signs of Al-Fatihah begin at Alhamdulillah. Here Bismillah counts as the first ayah, because the translation and explanation are divided that way.
+1158|End of Surah {0}
+1159|Words
+1160|Mushaf
+1161|Language of the explanation
+1162|Close the explanation
+1163|{0}: {1}. From {2}, unchanged.
+1164|Ayah {0} of {1}, juz {2}
+1165|At least one language is needed.
+1166|Up to three languages at a time.
+1167|Languages of the meaning
+1168|The number shows the order in which the languages stand.
+1169|Languages and layout
+1170|Languages, up to three at a time
+1171|Arabic text of the Quran
+1172|The meaning of each word beneath it
+1173|Page colour and brightness
+1174|Sources of the translations
+1175|The Pashto and Dari meanings of the English words were written by Claude and have not been checked by a scholar yet.
+1176|What to choose?
+1177|Where to?
+1178|Back to the recitation
+1179|My marks
+1180|Recitation, translation and kept ayahs
+1181|Translation
+1182|Important
+1183|Question
+1184|Recitation mark: {0}
+1185|Translation mark: {0}
+1186|Recited to here
+1187|Translation to here
+1188|Mark: 
+1189|Write your note here
+1190|Note
+1191|I have read up to here
+1192|The mark is here
+1193|Now: {0}
+1194|No mark yet
+1195|Keep this page
+1196|Keep this ayah
+1197|Colour of the mark
+1198|All marks
+1199|Not started yet
+1200|How far?
+1201|Continue from here and the mark moves ahead with you. To change it, touch an ayah and tap Mark.
+1202|Kept ayahs and pages
+1203|Nothing kept yet. Touch an ayah, tap Mark, choose a colour and, if you like, write a note.
+1204|All {0}
+1205|Newest first
+1206|In Quran order
+1207|Page {0}, {1}
+1208|Change the mark
+1209|Remove the mark
+1210|Start
+1211|All
+1212|Meaning of the Quran
+1213|Another surah or ayah
+1214|Listen from here

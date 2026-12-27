@@ -2,14 +2,14 @@
 import os,re,shutil,json,hashlib,sys,subprocess
 A='/home/claude/app';O='/home/claude/out3'
 def page(head,tail):
-    s=open(A+'/index.html').read().replace('/*LISTEN*/',open('/home/claude/kit/css/listen.css').read()+open('/home/claude/kit/css/more.css').read())
+    s=open(A+'/index.html').read().replace('/*LISTEN*/',open('/home/claude/kit/css/listen.css').read()+open('/home/claude/kit/css/more.css').read()+open('/home/claude/kit/css/mean.css').read())
     js='\n'.join(tr(f).replace("'use strict';\n",'') for f in PARTS);assert '</script' not in js
     js=re.sub(r"'data/voice-\w+\.json'",lambda m:m[0] if m[0][6:-6] in NAMED else "''",js)
     for f in NAMED:assert f"'data/{f}.json'" in js;js=js.replace(f"'data/{f}.json'",f"'{NAMED[f]}'")
     assert "'js/listen.js'" in js;js=js.replace("'js/listen.js'","'"+LISTEN+"'");assert 'HVER_' in js;js=js.replace('HVER_',HVER)
     s,n=re.subn(r'(<script src="js/\w+\.js"></script>\s*)+<script>start_\(\)</script>\s*',lambda m:"<script>\n'use strict';\n"+js+'\nstart_();\n</script>\n'+tail,s);assert n==1
     return s.replace('<!--web-->\n',head)
-PARTS=('lang','mushaf','player','pics','app','zoom','sound','extra','mean','voice','find','deen','learn','hadith','hifz','editions','world','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
+PARTS=('lang','mushaf','player','pics','app','zoom','sound','extra','mean','voice','find','deen','marks','learn','hadith','hifz','editions','world','native');T='/home/claude/kit/i18n';LANGS=('en','prs','ur')
 # ---- the languages. Pashto stands in the code; tr.mjs takes the texts out of it, and every one of them must have its three translations
 def tongue():
     D={l:{} for l in LANGS}
