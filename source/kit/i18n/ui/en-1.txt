@@ -1213,3 +1213,7 @@
 1212|Meaning of the Quran
 1213|Another surah or ayah
 1214|Listen from here
+1215|The maker of the app
+1216|The earlier voice
+1217|In Pashto, Dari and English it is the voice of the maker of this app. A computer made it from his own recording, with his permission: 
+1218| (MIT). The reading underneath is by computer too. Pashto: 

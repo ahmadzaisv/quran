@@ -8,7 +8,10 @@ const natural=()=>{try{return speechSynthesis.getVoices().find(v=>({ps:/^ps/i,pr
 try{speechSynthesis.getVoices()}catch(e){}
 const HISN='https://www.hisnmuslim.com/audio/ar/';
 // clips: {u:[addresses],a:from,z:to} or {t:text}
-const told_=(key,t)=>{const v=PACK?.clips[key];return v?[{u:[PACK.files[v[0]]],a:v[1],z:v[2]}]:t&&natural()?[{t}]:[]};
+// `mine`: the same narration in the voice of the maker of the app, cut at the same moments; the other voice stands in when one does not come
+const byWhom=i=>{const l=[PACK.mine?.[i],PACK.files[i]].filter(Boolean);return S.gv==='old'?l.reverse():l};
+const told_=(key,t)=>{const v=PACK?.clips[key];return v?[{u:byWhom(v[0]),a:v[1],z:v[2]}]:t&&natural()?[{t}]:[]};
+const guideVoice=v=>{S.gv=v;keep();quiet();under()==='topic'?topicAgain():under()==='home'&&home();tellAll(told_('ui/M',''),'لارښود')};
 const ayahClips=(s,a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push({u:files({s,a:i})},{u:files({s,a:i,m:1})});return o};
 const duaClips=(k,d)=>[...d.h?[{u:[HISN+d.h+'.mp3']}]:[],...told_('d/'+k,d.p)];
 
