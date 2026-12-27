@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قرآن کریم او لمونځ</title>
-<script>(function(){var d=document,F={"en":"lang/en-44f50f02.js","prs":"lang/prs-94035376.js","ur":"lang/ur-70693188.js"},l='',n=(navigator.languages||[navigator.language||'']).join().toLowerCase();try{l=localStorage.getItem('tq-lang')||(localStorage.getItem('tq-set')||localStorage.getItem('tq-page')?'ps':'')}catch(e){}
+<script>(function(){var d=document,F={"en":"lang/en-b608515c.js","prs":"lang/prs-562db037.js","ur":"lang/ur-47500312.js"},l='',n=(navigator.languages||[navigator.language||'']).join().toLowerCase();try{l=localStorage.getItem('tq-lang')||(localStorage.getItem('tq-set')||localStorage.getItem('tq-page')?'ps':'')}catch(e){}
 window.LANG_=l;d.documentElement.lang={prs:'fa-AF'}[l]||l||'ps';d.documentElement.dir=l==='en'?'ltr':'rtl';if(F[l])d.write('<script src="'+F[l]+'"><\/script>')})()</script>
 <meta name="description" content="Color-coded tajweed Quran with 20 reciters and spoken meanings in Pashto, Dari, Urdu and English. رنګه تجویدي قرآن کریم د شلو قاریانو له تلاوت او په څلورو ژبو له معنا سره.">
 <meta name="theme-color" content="#2a1638"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
@@ -1390,6 +1390,7 @@ function moreSheet(){
     el('button',{className:'sw',on:()=>tongueSheet()},el('span',{},L("ژبه"),el('small',{},TONGUE[LANG][0]))),
     el('button',{className:'sw',on:eyeSheet},el('span',{},L("د سترګو ارام"),el('small',{},L("رنګ، رڼا او د لیک لویوالی")))),
     opt(L("د معنا او لارښود د لیک اندازه"),seg([[.9,L("کوچنی")],[1,L("منځنی")],[1.2,L("لوی")],[1.45,L("ډېر لوی")]],S.z,set('z',sized),L("د لیک اندازه"))),
+    ...real([PACK?.mine&&opt(L("د لارښود غږ"),seg([['me',L("د اپ د جوړوونکي")],['old',L("پخوانی غږ")]],S.gv==='old'?'old':'me',guideVoice,L("د لارښود غږ")))]),
     toggle(L("صفحه دې له تلاوت سره واوړي"),'',S.follow,set('follow')),
     toggle(L("هغه کلمه دې روښانه شي چې لوستل کېږي"),L("د هغو قاریانو لپاره چې «کلمه په کلمه» ورسره لیکل شوي دي"),S.word,set('word',()=>{lit.word=-1;relight()})),
     toggle(L("د دعاګانو ټکی په ټکی معنا"),'',S.ww,set('ww')),
@@ -1414,7 +1415,7 @@ function sources(){
     [L("د معنا نورې ژبې"),L("د هرې ژباړې د ژباړن نوم او سرچینه د معنا لاندې لیکل شوي دي. متنونه پرته له بدلونه دي: "),link('https://quranenc.com','QuranEnc.com'),' · ',link('https://tanzil.net','Tanzil.net'),' · ',link('https://github.com/fawazahmed0/quran-api','quran-api'),'.'],
     [L("تشریح"),L("المختصر في التفسیر، د قرآني تفسیر مرکز. په اردو کې تفسیر ابن کثیر. سرچینې: "),link('https://quranenc.com','QuranEnc.com'),' · ',link('https://github.com/spa5k/tafsir_api','tafsir_api'),'.'],
     [L("ټکی په ټکی"),L("پښتو معنا او د انګلیسي کلمو قاموس Claude برابر کړي دي، خو لا کوم عالم نه دي کتلي. فارسي، اردو او انګلیسي: "),link('https://quranwbw.com','QuranWBW.com'),' · ',link('https://qul.tarteel.ai','QUL'),'.'],
-    [L("د لارښود غږ"),L("دا غږ په کمپیوټر جوړ شوی، د انسان غږ نه دی. پښتو: "),link('https://elevenlabs.io','ElevenLabs'),L(". انګلیسي او اردو: "),link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),L(". دري: "),link('https://huggingface.co/mah92/Musa-FA_EN-Matcha-TTS-Model','Musa'),L(". متن یې Claude لیکلی دی.")],
+    [L("د لارښود غږ"),L("په پښتو، دري او انګلیسي کې د دې اپ د جوړوونکي غږ دی. کمپیوټر د هغه له خپل ثبت شوي غږ څخه جوړ کړی، د هغه په اجازه: "),link('https://github.com/bshall/knn-vc','kNN-VC'),L(" (MIT). اصلي ویل هم د کمپیوټر دي. پښتو: "),link('https://elevenlabs.io','ElevenLabs'),L(". انګلیسي او اردو: "),link('https://huggingface.co/hexgrad/Kokoro-82M','Kokoro'),L(". دري: "),link('https://huggingface.co/mah92/Musa-FA_EN-Matcha-TTS-Model','Musa'),L(". متن یې Claude لیکلی دی.")],
     [L("د دعاګانو غږ"),L("د حصن المسلم عربي دعاګانې یوه انسان ویلې دي. سرچینه: "),link('https://www.hisnmuslim.com','hisnmuslim.com'),'.'],
     [L("د تجوید درسونه"),L("قاعدې د تحفة الاطفال او المقدمة الجزریة له مخې دي. د کلمو غږ د محمود خلیل الحصري له ښوونیز مصحف څخه دی. د قاعدو پرتله: "),link('https://tajweed.quranpedia.net','quranpedia.net'),'.'],
     [L("د آیت مایک"),L("تلاوت په خپله په موبایل کې پېژندل کېږي. وسیله: "),link('https://github.com/yazinsai/tilawa','Tilawa'),L(" (MIT). د لټون متن: "),link('https://tanzil.net','Tanzil.net'),'.'],
@@ -2132,14 +2133,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&onWord){e.stopImmediatePropa
 
 // Hearing instead of reading: any card, or a whole topic from top to bottom. Arabic and the Quran are recordings of people;
 // Pashto comes from the recorded narration in data/voice.json, when it is there.
-const VOICES={ps:'data/voice-3871813a.json',prs:'data/voice-prs-67e19ded.json',ur:'data/voice-ur-f217002a.json',en:'data/voice-en-c606a99b.json'};
+const VOICES={ps:'data/voice-1b83ae71.json',prs:'data/voice-prs-75002df8.json',ur:'data/voice-ur-f217002a.json',en:'data/voice-en-1c4485ac.json'};
 let PACK=null;const voiceReady=(VOICES[LANG]?load(VOICES[LANG]):Promise.reject()).then(o=>{PACK=o},()=>{});
 // a natural Pashto voice that the phone or browser itself has (never the mechanical ones)
 const natural=()=>{try{return speechSynthesis.getVoices().find(v=>({ps:/^ps/i,prs:/^(fa|prs)/i,ur:/^ur/i,en:/^en/i})[LANG].test(v.lang)&&/natural|neural|online|premium|enhanced/i.test(v.name))}catch(e){}};
 try{speechSynthesis.getVoices()}catch(e){}
 const HISN='https://www.hisnmuslim.com/audio/ar/';
 // clips: {u:[addresses],a:from,z:to} or {t:text}
-const told_=(key,t)=>{const v=PACK?.clips[key];return v?[{u:[PACK.files[v[0]]],a:v[1],z:v[2]}]:t&&natural()?[{t}]:[]};
+// `mine`: the same narration in the voice of the maker of the app, cut at the same moments; the other voice stands in when one does not come
+const byWhom=i=>{const l=[PACK.mine?.[i],PACK.files[i]].filter(Boolean);return S.gv==='old'?l.reverse():l};
+const told_=(key,t)=>{const v=PACK?.clips[key];return v?[{u:byWhom(v[0]),a:v[1],z:v[2]}]:t&&natural()?[{t}]:[]};
+const guideVoice=v=>{S.gv=v;keep();quiet();under()==='topic'?topicAgain():under()==='home'&&home();tellAll(told_('ui/M',''),L("لارښود"))};
 const ayahClips=(s,a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push({u:files({s,a:i})},{u:files({s,a:i,m:1})});return o};
 const duaClips=(k,d)=>[...d.h?[{u:[HISN+d.h+'.mp3']}]:[],...told_('d/'+k,d.p)];
 
