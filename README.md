@@ -5,7 +5,9 @@
 A 16-line colour-coded tajweed mushaf for the browser and the phone. The whole app is in four languages: Pashto, Dari, Urdu and English.
 
 - **Listen:** 20 reciters, whole surahs without a break, the spoken meaning after each ayah in any of the four languages, favourites, repeat, speed, sleep timer, and surahs kept on the phone for listening without internet.
-- **Read:** meaning, word by word and tafsir in four languages, a reading plan, an ayah for each day, sharing an ayah as a picture.
+- **Read with meaning:** a surah as one flowing page, the Arabic with up to three languages under it at once (Pashto and English from the start for Pashto readers), word by word and tafsir in four languages, and sound that recites and then reads the meaning in each language shown.
+- **Marks:** one ribbon for recitation and one for the translation remember how far you have come and move ahead as you read; other ayahs and pages can be kept with a colour and a note. All of it stays on the phone.
+- **Also:** a reading plan, an ayah for each day, sharing an ayah as a picture.
 - **Editions of other countries:** the Madinah (Hafs), Warsh, Qalun, Duri and Shubah mushafs of the King Fahd Complex, each with reciters of the same reading and the mark on the ayah that is read.
 - **59 more languages** for the written meaning, a Quran radio, a Hijri calendar, a prayer tracker and a zakat calculator.
 - **Learn:** prayer and wudu step by step (Hanafi), twelve tajweed lessons, the Prophet's lineage, supplications, prayer times and qibla.
